@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MUNVERSE // SECRETARIAT ADMIN DASHBOARD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Space+Grotesk:wght@700;900&family=Syne:wght@800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #05070c;
+      --panel: #0d111a;
+      --panel-light: #161c28;
+      --gold: #ffd700;
+      --cyan: #00f0ff;
+      --acid: #ccff00;
+      --crimson: #ff0055;
+      --white: #ffffff;
+      --muted: #8a96a8;
+      --border-gold: 3px solid #ffd700;
+      --border-cyan: 3px solid #00f0ff;
+      --border-acid: 3px solid #ccff00;
+      --shadow-gold: 5px 5px 0px #ffd700;
+      --shadow-cyan: 5px 5px 0px #00f0ff;
+      --shadow-dark: 6px 6px 0px #000;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Space Grotesk', sans-serif;
+      padding: 30px;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: var(--border-gold);
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .admin-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .admin-title span {
+      background: var(--crimson);
+      color: var(--white);
+      padding: 0 8px;
+    }
+
+    .nav-btn {
+      background: var(--panel);
+      border: 2px solid var(--cyan);
+      color: var(--cyan);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 10px 18px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 4px 4px 0px #000;
+    }
+    .nav-btn:hover {
+      background: var(--cyan);
+      color: #000;
+    }
+
+    /* Stats Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+    .stat-card {
+      background: var(--panel);
+      border: 3px solid #1f293d;
+      padding: 24px;
+      position: relative;
+    }
+    .stat-card.gold-card { border-color: var(--gold); box-shadow: var(--shadow-gold); }
+    .stat-card.cyan-card { border-color: var(--cyan); box-shadow: var(--shadow-cyan); }
+    .stat-card.acid-card { border-color: var(--acid); box-shadow: 5px 5px 0px var(--acid); }
+
+    .stat-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+    }
+    .stat-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      border-bottom: 3px solid #1f293d;
+      padding-bottom: 12px;
+    }
+    .tab-btn {
+      background: var(--panel);
+      border: 2px solid var(--muted);
+      color: var(--white);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 12px 24px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+    .tab-btn.active {
+      background: var(--gold);
+      color: #000;
+      border-color: #000;
+      box-shadow: 4px 4px 0px var(--cyan);
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .search-input {
+      background: var(--panel);
+      border: 2px solid var(--cyan);
+      color: var(--white);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      padding: 10px 16px;
+      outline: none;
+      width: 300px;
+    }
+    .export-btn {
+      background: var(--acid);
+      color: #000;
+      border: 2px solid #000;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 10px 18px;
+      cursor: pointer;
+      box-shadow: 4px 4px 0px var(--cyan);
+    }
+    .export-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Table */
+    .table-container {
+      background: var(--panel);
+      border: 3px solid #1f293d;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.83rem;
+      text-align: left;
+    }
+    th {
+      background: #000;
+      color: var(--gold);
+      padding: 14px 18px;
+      border-bottom: 2px solid var(--gold);
+      text-transform: uppercase;
+    }
+    td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--panel-light);
+      color: var(--white);
+    }
+    tr:hover td {
+      background: rgba(0, 240, 255, 0.04);
+    }
+
+    .badge-role {
+      background: var(--cyan);
+      color: #000;
+      font-weight: 800;
+      padding: 2px 8px;
+      font-size: 0.72rem;
+      display: inline-block;
+    }
+    .badge-rating {
+      background: var(--acid);
+      color: #000;
+      font-weight: 900;
+      padding: 2px 8px;
+      font-size: 0.75rem;
+    }
+
+    .empty-state {
+      padding: 40px;
+      text-align: center;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="admin-title">MUNVERSE // <span>SECRETARIAT ADMIN</span></div>
+    <div style="display:flex; gap:12px;">
+      <a href="/" class="nav-btn">← BACK TO WEBSITE</a>
+      <button class="export-btn" onclick="refreshData()">🔄 REFRESH DATA</button>
+    </div>
+  </header>
+
+  <!-- Stats Strip -->
+  <div class="stats-strip">
+    <div class="stat-card gold-card">
+      <div class="stat-num" id="statWaitlist">0</div>
+      <div class="stat-label">ALPHA WAITLIST SUBSCRIBERS</div>
+    </div>
+
+    <div class="stat-card cyan-card">
+      <div class="stat-num" id="statFeedback">0</div>
+      <div class="stat-label">FEEDBACK SUBMISSIONS</div>
+    </div>
+
+    <div class="stat-card acid-card">
+      <div class="stat-num" id="statStorage">data/*.json</div>
+      <div class="stat-label">STORAGE PATH (PER USER LOGGED)</div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" id="tabWaitlistBtn" onclick="switchTab('waitlist')">📋 WAITLIST SUBSCRIBERS</button>
+    <button class="tab-btn" id="tabFeedbackBtn" onclick="switchTab('feedback')">💬 FEEDBACK & REQUESTS</button>
+  </div>
+
+  <div class="toolbar">
+    <input type="text" id="searchInput" class="search-input" placeholder="Search by email, role, or text..." oninput="renderTables()" />
+    <button class="export-btn" onclick="exportCSV()">📥 EXPORT CURRENT LIST TO CSV</button>
+  </div>
+
+  <!-- Table Container -->
+  <div class="table-container">
+    <div id="tableContent">
+      <div class="empty-state">Loading submissions from backend server...</div>
+    </div>
+  </div>
+
+  <script>
+    let activeTab = 'waitlist';
+    let waitlistData = [];
+    let feedbackData = [];
+
+    async function loadData() {
+      try {
+        const [wRes, fRes] = await Promise.all([
+          fetch('/api/admin/waitlist'),
+          fetch('/api/admin/feedback')
+        ]);
+        const wJson = await wRes.json();
+        const fJson = await fRes.json();
+
+        if (wJson.success) waitlistData = wJson.data;
+        if (fJson.success) feedbackData = fJson.data;
+
+        document.getElementById('statWaitlist').textContent = waitlistData.length;
+        document.getElementById('statFeedback').textContent = feedbackData.length;
+
+        renderTables();
+      } catch (err) {
+        console.error('Error loading admin data:', err);
+      }
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.getElementById('tabWaitlistBtn').classList.toggle('active', tab === 'waitlist');
+      document.getElementById('tabFeedbackBtn').classList.toggle('active', tab === 'feedback');
+      renderTables();
+    }
+
+    function renderTables() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const container = document.getElementById('tableContent');
+
+      if (activeTab === 'waitlist') {
+        const filtered = waitlistData.filter(d => 
+          d.email.toLowerCase().includes(q) || 
+          (d.role && d.role.toLowerCase().includes(q)) ||
+          (d.ip && d.ip.includes(q))
+        );
+
+        if (filtered.length === 0) {
+          container.innerHTML = `<div class="empty-state">No waitlist entries found.</div>`;
+          return;
+        }
+
+        let html = `
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>EMAIL ADDRESS</th>
+                <th>ROLE</th>
+                <th>COUNTRY PREFERENCE</th>
+                <th>IP ADDRESS</th>
+                <th>TIMESTAMP</th>
+              </tr>
+            </thead>
+            <tbody>
+        `;
+
+        filtered.forEach(d => {
+          html += `
+            <tr>
+              <td style="color:var(--gold);">${d.id}</td>
+              <td style="font-weight:700;">${d.email}</td>
+              <td><span class="badge-role">${d.role || 'Delegate'}</span></td>
+              <td>${d.preferredCountry || 'General'}</td>
+              <td style="color:var(--cyan);">${d.ip || '127.0.0.1'}</td>
+              <td style="color:var(--muted);">${new Date(d.createdAt).toLocaleString()}</td>
+            </tr>
+          `;
+        });
+
+        html += `</tbody></table>`;
+        container.innerHTML = html;
+
+      } else {
+        const filtered = feedbackData.filter(d => 
+          d.email.toLowerCase().includes(q) || 
+          (d.category && d.category.toLowerCase().includes(q)) ||
+          (d.message && d.message.toLowerCase().includes(q))
+        );
+
+        if (filtered.length === 0) {
+          container.innerHTML = `<div class="empty-state">No feedback entries found.</div>`;
+          return;
+        }
+
+        let html = `
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>RATING</th>
+                <th>CATEGORY</th>
+                <th>EMAIL</th>
+                <th>MESSAGE / REQUEST</th>
+                <th>IP ADDRESS</th>
+                <th>TIMESTAMP</th>
+              </tr>
+            </thead>
+            <tbody>
+        `;
+
+        filtered.forEach(d => {
+          html += `
+            <tr>
+              <td style="color:var(--gold);">${d.id}</td>
+              <td><span class="badge-rating">${'⭐'.repeat(d.rating || 5)}</span></td>
+              <td style="color:var(--acid); font-weight:700;">${d.category || 'General'}</td>
+              <td>${d.email}</td>
+              <td style="max-width:350px;">${d.message}</td>
+              <td style="color:var(--cyan);">${d.ip || '127.0.0.1'}</td>
+              <td style="color:var(--muted);">${new Date(d.createdAt).toLocaleString()}</td>
+            </tr>
+          `;
+        });
+
+        html += `</tbody></table>`;
+        container.innerHTML = html;
+      }
+    }
+
+    function refreshData() {
+      loadData();
+    }
+
+    function exportCSV() {
+      const data = activeTab === 'waitlist' ? waitlistData : feedbackData;
+      if (data.length === 0) return alert('No data to export!');
+
+      const headers = Object.keys(data[0]);
+      let csv = headers.join(',') + '\n';
+
+      data.forEach(row => {
+        const values = headers.map(h => `"${String(row[h] || '').replace(/"/g, '""')}"`);
+        csv += values.join(',') + '\n';
+      });
+
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `munverse_${activeTab}_${Date.now()}.csv`;
+      a.click();
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
