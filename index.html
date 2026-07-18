@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MUNVERSE // LAUNCHING SOON — BRUTAL ONLINE MUN PLATFORM</title>
+  <meta name="description" content="MUNverse is launching soon. The raw, unadulterated future of Model United Nations with real-time WebRTC video chambers and instant debate archiving." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Space+Grotesk:wght@500;700;900&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #05070c;
+      --panel: #0d111a;
+      --panel-light: #161c28;
+      --gold: #ffd700;
+      --cyan: #00f0ff;
+      --acid: #ccff00;
+      --crimson: #ff0055;
+      --white: #ffffff;
+      --muted: #8a96a8;
+      --border-gold: 3px solid #ffd700;
+      --border-cyan: 3px solid #00f0ff;
+      --border-acid: 3px solid #ccff00;
+      --shadow-gold: 6px 6px 0px #ffd700;
+      --shadow-cyan: 6px 6px 0px #00f0ff;
+      --shadow-dark: 8px 8px 0px #000000;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    body {
+      overflow-x: hidden;
+      cursor: crosshair;
+      min-height: 100vh;
+      background-image: 
+        radial-gradient(rgba(0, 240, 255, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(255, 215, 0, 0.05) 1px, transparent 0);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    #cursor-follower {
+      position: fixed;
+      width: 28px;
+      height: 28px;
+      border: 2px solid var(--gold);
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.08s ease-out;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #cursor-follower::after {
+      content: '';
+      width: 4px;
+      height: 4px;
+      background: var(--cyan);
+    }
+
+    .scanline {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+      background-size: 100% 4px;
+      pointer-events: none;
+      z-index: 900;
+      opacity: 0.6;
+    }
+
+    /* ── TOP LAUNCH BANNER ── */
+    .top-launch-bar {
+      background: var(--crimson);
+      color: var(--white);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      text-align: center;
+      letter-spacing: 0.05em;
+      border-bottom: 2px solid #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .top-launch-bar span {
+      background: #000;
+      color: var(--gold);
+      padding: 2px 8px;
+      border: 1px solid var(--gold);
+    }
+
+    /* ── NAVIGATION ── */
+    nav {
+      position: fixed;
+      top: 35px; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 32px;
+      background: rgba(5, 7, 12, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: var(--border-gold);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+    .brand-logo-img {
+      width: 44px;
+      height: 44px;
+      border: 2px solid var(--gold);
+      box-shadow: 4px 4px 0px var(--cyan);
+      object-fit: cover;
+    }
+    .brand-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+    }
+    .brand-title span {
+      color: var(--gold);
+      background: var(--crimson);
+      padding: 0 8px;
+    }
+
+    .nav-launch-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #000;
+      background: var(--acid);
+      border: 2px solid #000;
+      padding: 6px 14px;
+      box-shadow: 4px 4px 0px var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+    }
+    .status-pulse {
+      width: 10px;
+      height: 10px;
+      background: var(--crimson);
+      box-shadow: 0 0 8px var(--crimson);
+      border-radius: 50%;
+      animation: blink 0.8s infinite alternate;
+    }
+    @keyframes blink { 0% { opacity: 0.2; } 100% { opacity: 1; } }
+
+    .sound-toggle-btn {
+      background: var(--panel);
+      border: 2px solid var(--cyan);
+      color: var(--cyan);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px #000;
+    }
+
+    /* ── MARQUEE TICKER ── */
+    .brutal-ticker {
+      background: var(--gold);
+      color: #000;
+      font-family: 'Syne', sans-serif;
+      font-weight: 900;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      padding: 10px 0;
+      border-bottom: 3px solid #000;
+      overflow: hidden;
+      white-space: nowrap;
+      margin-top: 95px;
+    }
+    .ticker-track {
+      display: inline-block;
+      animation: marquee 25s linear infinite;
+    }
+    .ticker-item {
+      display: inline-block;
+      padding: 0 30px;
+    }
+    .ticker-item span {
+      background: #000;
+      color: var(--gold);
+      padding: 2px 8px;
+      margin-left: 10px;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── HERO SECTION ── */
+    .hero {
+      position: relative;
+      padding: 50px 24px 70px;
+      max-width: 1300px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+    @media (max-width: 992px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+
+    .launch-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--acid);
+      color: #000;
+      border: 2px solid #000;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 6px 16px;
+      box-shadow: 4px 4px 0px var(--gold);
+      margin-bottom: 24px;
+      text-transform: uppercase;
+    }
+
+    h1.hero-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 6vw, 5.2rem);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    h1.hero-title .highlight-launch {
+      color: var(--crimson);
+      background: var(--gold);
+      padding: 0 10px;
+      border: 3px solid #000;
+      box-shadow: 5px 5px 0px var(--cyan);
+      display: inline-block;
+    }
+
+    .hero-desc {
+      font-size: 1.15rem;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 36px;
+      font-weight: 500;
+    }
+    .hero-desc strong {
+      color: var(--white);
+      background: rgba(255, 215, 0, 0.15);
+      padding: 2px 6px;
+    }
+
+    /* ── COUNTDOWN CLOCK BOX ── */
+    .countdown-card {
+      background: var(--panel);
+      border: var(--border-gold);
+      box-shadow: var(--shadow-cyan);
+      padding: 24px;
+      margin-bottom: 32px;
+      position: relative;
+    }
+    .countdown-card::before {
+      content: '[ OFFICIAL LAUNCH COUNTDOWN ]';
+      position: absolute;
+      top: -14px;
+      left: 20px;
+      background: var(--gold);
+      color: #000;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 900;
+      padding: 2px 10px;
+      border: 2px solid #000;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .timer-block {
+      background: #000;
+      border: 2px solid var(--cyan);
+      padding: 14px 8px;
+      text-align: center;
+    }
+    .timer-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 900;
+      color: var(--acid);
+      line-height: 1;
+    }
+    .timer-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    /* ── FORM ── */
+    .cta-box {
+      background: var(--panel);
+      border: var(--border-acid);
+      box-shadow: var(--shadow-dark);
+      padding: 28px;
+      position: relative;
+    }
+    .cta-box::before {
+      content: '[ CLAIM EARLY ALPHA ACCESS ]';
+      position: absolute;
+      top: -14px;
+      left: 20px;
+      background: var(--acid);
+      color: #000;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 900;
+      padding: 2px 10px;
+      border: 2px solid #000;
+    }
+    .form-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    @media (max-width: 576px) {
+      .form-group { flex-direction: column; }
+    }
+    .cta-input {
+      flex: 1;
+      background: var(--bg);
+      border: 3px solid var(--muted);
+      color: var(--white);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem;
+      padding: 16px 20px;
+      outline: none;
+    }
+    .cta-input:focus {
+      border-color: var(--cyan);
+    }
+    .cta-btn {
+      background: var(--gold);
+      color: #000;
+      border: 3px solid #000;
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 900;
+      padding: 16px 28px;
+      cursor: pointer;
+      text-transform: uppercase;
+      box-shadow: 4px 4px 0px var(--cyan);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .cta-btn:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 7px 7px 0px var(--acid);
+      background: var(--acid);
+    }
+
+    .form-note {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .form-note span { color: var(--acid); font-weight: 700; }
+
+    /* ── SIMULATOR ── */
+    .simulator-card {
+      background: var(--panel);
+      border: var(--border-cyan);
+      box-shadow: var(--shadow-gold);
+      padding: 24px;
+    }
+    .sim-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--panel-light);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .sim-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sim-timer {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--gold);
+      background: #000;
+      border: 2px solid var(--gold);
+      padding: 4px 14px;
+    }
+    .speaker-stage {
+      background: #000;
+      border: 2px solid var(--panel-light);
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .speaker-avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 4px solid var(--cyan);
+      background: linear-gradient(135deg, var(--panel), var(--panel-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      box-shadow: 0 0 25px rgba(0, 240, 255, 0.4);
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .speaker-hud {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(13, 17, 26, 0.85);
+      border: 1px solid var(--cyan);
+      padding: 8px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+    }
+    .speaker-flag {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .speaker-mic-badge {
+      background: var(--crimson);
+      color: var(--white);
+      padding: 2px 8px;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .sim-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .sim-btn {
+      background: var(--panel-light);
+      border: 2px solid var(--muted);
+      color: var(--white);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 12px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+    .sim-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: #000;
+    }
+
+    /* ── LAUNCH ROADMAP SECTION ── */
+    .section-wrap {
+      padding: 90px 24px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    .section-header {
+      border-left: 8px solid var(--acid);
+      padding-left: 20px;
+      margin-bottom: 60px;
+    }
+    .section-header h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+    }
+    .section-header p {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--cyan);
+      font-size: 0.95rem;
+      margin-top: 8px;
+      text-transform: uppercase;
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .roadmap-card {
+      background: var(--panel);
+      border: 3px solid #1f293d;
+      padding: 32px 24px;
+      position: relative;
+    }
+    .roadmap-card.active-phase {
+      border-color: var(--acid);
+      box-shadow: 6px 6px 0px var(--acid);
+    }
+    .phase-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 900;
+      padding: 4px 10px;
+      background: #000;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+    .roadmap-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .roadmap-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── BRUTAL FEATURE GRID ── */
+    .grid-brutal {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 32px;
+    }
+
+    .b-card {
+      background: var(--panel);
+      border: 3px solid #1f293d;
+      padding: 36px 28px;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+    .b-card:hover {
+      transform: translate(-6px, -6px);
+      border-color: var(--gold);
+      box-shadow: 8px 8px 0px var(--gold);
+    }
+    .b-card.highlight-card {
+      border: 3px solid var(--cyan);
+      box-shadow: 6px 6px 0px var(--cyan);
+    }
+
+    .b-card-num {
+      position: absolute;
+      top: -18px;
+      right: 20px;
+      background: #000;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 4px 12px;
+    }
+    .b-card-icon {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+    .b-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      color: var(--white);
+    }
+    .b-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+    .b-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+    .b-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border: 1px solid var(--muted);
+      color: var(--white);
+    }
+    .b-tag.gold { border-color: var(--gold); color: var(--gold); background: rgba(255, 215, 0, 0.1); }
+    .b-tag.cyan { border-color: var(--cyan); color: var(--cyan); background: rgba(0, 240, 255, 0.1); }
+    .b-tag.acid { border-color: var(--acid); color: var(--acid); background: rgba(204, 255, 0, 0.1); }
+
+    /* FOOTER */
+    footer {
+      border-top: var(--border-gold);
+      background: #020306;
+      padding: 60px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .footer-brand {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+    .footer-copy {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .toast-brutal {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--acid);
+      color: #000;
+      border: 3px solid #000;
+      padding: 18px 28px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 900;
+      font-size: 1rem;
+      box-shadow: 6px 6px 0px #000;
+      z-index: 99999;
+      transform: translateY(150%);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .toast-brutal.show {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scanline"></div>
+  <div id="cursor-follower"></div>
+
+  <!-- TOP LAUNCH BANNER -->
+  <div class="top-launch-bar">
+    🚨 OFFICIAL ANNOUNCEMENT: MUNVERSE PLATFORM IS <span>LAUNCHING SOON</span> IN Q3 2026!
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="#" class="brand">
+      <img src="logo.png" alt="MUNverse Logo" class="brand-logo-img" />
+      <div class="brand-title">MUN<span>VERSE</span></div>
+    </a>
+
+    <div style="display:flex; align-items:center; gap:16px;">
+      <button class="sound-toggle-btn" id="soundBtn" onclick="toggleSound()">🔊 AUDIO: ON</button>
+      <div class="nav-launch-badge">
+        <div class="status-pulse"></div>
+        LAUNCHING SOON
+      </div>
+    </div>
+  </nav>
+
+  <!-- MARQUEE TICKER -->
+  <div class="brutal-ticker">
+    <div class="ticker-track">
+      <div class="ticker-item">🚀 LAUNCHING SOON <span>CLAIM EARLY DELEGATE ACCESS</span></div>
+      <div class="ticker-item">LIVE WEBRTC CHAMBERS <span>NO ZOOM LINKS</span></div>
+      <div class="ticker-item">MUNTUBE ARCHIVE <span>AUTO RECORDED</span></div>
+      <div class="ticker-item">GSL QUEUE ENGINE <span>193 NATIONS</span></div>
+      <div class="ticker-item">🚀 LAUNCHING SOON <span>CLAIM EARLY DELEGATE ACCESS</span></div>
+      <div class="ticker-item">LIVE WEBRTC CHAMBERS <span>NO ZOOM LINKS</span></div>
+      <div class="ticker-item">MUNTUBE ARCHIVE <span>AUTO RECORDED</span></div>
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div>
+      <div class="launch-tag">⚡ OFFICIAL LAUNCH COUNTDOWN</div>
+
+      <h1 class="hero-title">
+        THE FUTURE OF<br>
+        DIPLOMACY IS<br>
+        <span class="highlight-launch">LAUNCHING SOON.</span>
+      </h1>
+
+      <p class="hero-desc">
+        Stop patching together <strong>Zoom + Google Docs + WhatsApp</strong>. MUNverse is launching soon — the first all-in-one WebRTC platform where live video, General Speakers List, motion votes, and resolution drafting exist in <strong>one brutal interface</strong>.
+      </p>
+
+      <!-- COUNTDOWN CLOCK -->
+      <div class="countdown-card">
+        <div class="timer-grid">
+          <div class="timer-block">
+            <div class="timer-val" id="cdDays">42</div>
+            <div class="timer-label">DAYS</div>
+          </div>
+          <div class="timer-block">
+            <div class="timer-val" id="cdHours">14</div>
+            <div class="timer-label">HOURS</div>
+          </div>
+          <div class="timer-block">
+            <div class="timer-val" id="cdMins">38</div>
+            <div class="timer-label">MINUTES</div>
+          </div>
+          <div class="timer-block">
+            <div class="timer-val" id="cdSecs">52</div>
+            <div class="timer-label">SECONDS</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WAITLIST FORM -->
+      <div class="cta-box">
+        <form onsubmit="handleWaitlist(event)">
+          <div style="font-family:'JetBrains Mono', monospace; font-size:0.85rem; color:var(--acid); font-weight:800; margin-bottom:8px;">
+            > REGISTER_FOR_ALPHA_LAUNCH --EARLY_SPOT
+          </div>
+          <div class="form-group">
+            <input type="email" id="emailInput" class="cta-input" placeholder="delegate@un.org" required />
+            <button type="submit" class="cta-btn">CLAIM MY SEAT →</button>
+          </div>
+          <div class="form-note">
+            <div>RESERVED: <span>2,940 DELEGATES</span></div>
+            <div>STATUS: <span>LAUNCHING SOON</span></div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE SIMULATOR -->
+    <div class="simulator-card">
+      <div class="sim-header">
+        <div class="sim-title">
+          <span style="color:var(--crimson);">● PREVIEW</span> UNSC CHAMBER
+        </div>
+        <div class="sim-timer" id="simTimer">01:30</div>
+      </div>
+
+      <div class="speaker-stage">
+        <div class="speaker-avatar" id="simAvatar">🇫🇷</div>
+        <div class="speaker-hud">
+          <div class="speaker-flag" id="simSpeakerName">
+            <span>🇫🇷</span> DELEGATE OF FRANCE
+          </div>
+          <div class="speaker-mic-badge" id="simStatusBadge">SPEAKING</div>
+        </div>
+      </div>
+
+      <div class="sim-controls">
+        <button class="sim-btn" onclick="simTrigger('placard')">✋ RAISE PLACARD</button>
+        <button class="sim-btn" onclick="simTrigger('gavel')">🔨 CHAIR GAVEL</button>
+        <button class="sim-btn" onclick="simTrigger('vote')">🗳️ CAST VOTE</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAUNCH ROADMAP -->
+  <section class="section-wrap">
+    <div class="section-header">
+      <h2>LAUNCH ROADMAP & MILESTONES</h2>
+      <p>// STAGED RELEASE SCHEDULE</p>
+    </div>
+
+    <div class="roadmap-grid">
+      <div class="roadmap-card active-phase">
+        <div class="phase-badge">PHASE 01 — CURRENT</div>
+        <h3>PRIVATE ALPHA TESTING</h3>
+        <p>Invite-only delegate testing of WebRTC video chambers, GSL queueing, and gavel controls with key MUN organizers.</p>
+      </div>
+
+      <div class="roadmap-card">
+        <div class="phase-badge">PHASE 02 — UPCOMING</div>
+        <h3>PUBLIC BETA LAUNCH</h3>
+        <p>Opening public registration for MUN conferences worldwide. First live open-topic debate rooms unlocked.</p>
+      </div>
+
+      <div class="roadmap-card">
+        <div class="phase-badge">PHASE 03 — GLOBAL RELEASE</div>
+        <h3>MUNTUBE ARCHIVE PLATFORM</h3>
+        <p>Full rollout of auto-recorded debate indexing, verified digital certificates, and global delegate ranking leaderboards.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE GRID -->
+  <section class="section-wrap" style="padding-top: 0;">
+    <div class="section-header">
+      <h2>BUILT FOR DIPLOMATS. NOT ZOOM CALLS.</h2>
+      <p>// PLATFORM CAPABILITIES READY AT LAUNCH</p>
+    </div>
+
+    <div class="grid-brutal">
+      <div class="b-card highlight-card">
+        <div class="b-card-num">MODULE 01</div>
+        <div class="b-card-icon">🎙️</div>
+        <h3>WEBRTC CHAMBER MATRIX</h3>
+        <p>No downloads. No external links. Up to 100 live video feeds synchronized with automatic Chair speaker spotlights and GSL queue control.</p>
+        <div class="b-tag-list">
+          <span class="b-tag gold">ZERO LATENCY</span>
+          <span class="b-tag cyan">AUTO SPOTLIGHT</span>
+        </div>
+      </div>
+
+      <div class="b-card">
+        <div class="b-card-num">MODULE 02</div>
+        <div class="b-card-icon">📜</div>
+        <h3>COLLABORATIVE RESOLUTION PAD</h3>
+        <p>Draft working papers directly alongside live debate video. Lock sponsor edits, auto-format preamble clauses, and vote in real-time.</p>
+        <div class="b-tag-list">
+          <span class="b-tag acid">CRDT SYNC</span>
+          <span class="b-tag gold">CLAUSE LOCK</span>
+        </div>
+      </div>
+
+      <div class="b-card">
+        <div class="b-card-num">MODULE 03</div>
+        <div class="b-card-icon">🎬</div>
+        <h3>MUNTUBE ARCHIVE ENGINE</h3>
+        <p>Every debate session is automatically recorded on cloud servers and indexed. Search speeches by country or voting record.</p>
+        <div class="b-tag-list">
+          <span class="b-tag cyan">AUTO RECORD</span>
+          <span class="b-tag acid">SEARCHABLE TRANSCRIPTS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">MUNVERSE//</div>
+    <div class="footer-copy">© 2026 MUNVERSE PLATFORM. LAUNCHING SOON WORLDWIDE.</div>
+  </footer>
+
+  <div class="toast-brutal" id="toast">✅ ACCESS GRANTED. YOU ARE ON THE ALPHA LAUNCH LIST.</div>
+
+  <script>
+    // Audio Synth Context
+    let soundEnabled = true;
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playTone(freq, type = 'sine', duration = 0.1) {
+      if (!soundEnabled) return;
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundBtn').textContent = soundEnabled ? '🔊 AUDIO: ON' : '🔇 AUDIO: OFF';
+      if (soundEnabled) playTone(440, 'square', 0.1);
+    }
+
+    // Cursor Follower
+    const follower = document.getElementById('cursor-follower');
+    document.addEventListener('mousemove', (e) => {
+      follower.style.left = e.clientX + 'px';
+      follower.style.top = e.clientY + 'px';
+    });
+
+    // Countdown Logic
+    const targetDate = new Date();
+    targetDate.setDate(targetDate.getDate() + 42); // 42 days out
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = targetDate - now;
+
+      if (diff <= 0) return;
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / 1000 / 60) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Simulator Interaction
+    const countries = [
+      { flag: '🇫🇷', name: 'DELEGATE OF FRANCE' },
+      { flag: '🇺🇸', name: 'DELEGATE OF USA' },
+      { flag: '🇮🇳', name: 'DELEGATE OF INDIA' },
+      { flag: '🇩🇪', name: 'DELEGATE OF GERMANY' }
+    ];
+    let currIdx = 0;
+    let timerVal = 90;
+    let timerInterval;
+
+    function startSimTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        timerVal--;
+        if (timerVal <= 0) {
+          timerVal = 90;
+          currIdx = (currIdx + 1) % countries.length;
+          document.getElementById('simAvatar').textContent = countries[currIdx].flag;
+          document.getElementById('simSpeakerName').innerHTML = `<span>${countries[currIdx].flag}</span> ${countries[currIdx].name}`;
+          playTone(600, 'triangle', 0.15);
+        }
+        const m = String(Math.floor(timerVal / 60)).padStart(2, '0');
+        const s = String(timerVal % 60).padStart(2, '0');
+        document.getElementById('simTimer').textContent = `${m}:${s}`;
+      }, 1000);
+    }
+    startSimTimer();
+
+    function simTrigger(action) {
+      const avatar = document.getElementById('simAvatar');
+      const status = document.getElementById('simStatusBadge');
+
+      if (action === 'placard') {
+        playTone(520, 'square', 0.1);
+        status.textContent = 'PLACARD RAISED';
+        status.style.background = 'var(--gold)';
+        status.style.color = '#000';
+        setTimeout(() => {
+          status.textContent = 'SPEAKING';
+          status.style.background = 'var(--crimson)';
+          status.style.color = '#fff';
+        }, 1500);
+      } else if (action === 'gavel') {
+        playTone(150, 'sawtooth', 0.25);
+        avatar.style.transform = 'scale(1.2)';
+        setTimeout(() => avatar.style.transform = 'none', 200);
+        status.textContent = 'GAVEL STRUCK!';
+      } else if (action === 'vote') {
+        playTone(880, 'sine', 0.2);
+        status.textContent = 'VOTE: IN FAVOR';
+        status.style.background = 'var(--acid)';
+        status.style.color = '#000';
+      }
+    }
+
+    // Waitlist Form Handler
+    function handleWaitlist(e) {
+      e.preventDefault();
+      playTone(800, 'square', 0.2);
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      document.getElementById('emailInput').value = '';
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
