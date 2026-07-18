@@ -41,6 +41,78 @@
       min-height: 100vh;
     }
 
+    /* ── AUTH LOGIN OVERLAY ── */
+    #authOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 12, 0.96);
+      backdrop-filter: blur(12px);
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .auth-card {
+      background: var(--panel);
+      border: var(--border-gold);
+      box-shadow: var(--shadow-cyan);
+      padding: 40px;
+      max-width: 460px;
+      width: 100%;
+      position: relative;
+    }
+    .auth-card::before {
+      content: '[ SECRETARIAT AUTHENTICATION REQUIRED ]';
+      position: absolute;
+      top: -16px;
+      left: 20px;
+      background: var(--gold);
+      color: #000;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 2px 10px;
+      border: 2px solid #000;
+    }
+    .auth-input {
+      width: 100%;
+      background: #000;
+      border: 3px solid var(--cyan);
+      color: var(--gold);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.1rem;
+      padding: 16px;
+      margin: 20px 0;
+      outline: none;
+      letter-spacing: 0.1em;
+    }
+    .auth-btn {
+      width: 100%;
+      background: var(--acid);
+      color: #000;
+      border: 3px solid #000;
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 900;
+      padding: 16px;
+      cursor: pointer;
+      text-transform: uppercase;
+      box-shadow: 4px 4px 0px var(--cyan);
+    }
+    .auth-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 6px 6px 0px var(--gold);
+    }
+    .auth-error {
+      color: var(--crimson);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-top: 14px;
+      display: none;
+    }
+
     header {
       display: flex;
       justify-content: space-between;
@@ -80,6 +152,18 @@
     .nav-btn:hover {
       background: var(--cyan);
       color: #000;
+    }
+
+    .logout-btn {
+      background: var(--crimson);
+      color: var(--white);
+      border: 2px solid #000;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 10px 18px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px var(--gold);
     }
 
     /* Stats Strip */
@@ -170,9 +254,6 @@
       cursor: pointer;
       box-shadow: 4px 4px 0px var(--cyan);
     }
-    .export-btn:hover {
-      transform: translateY(-2px);
-    }
 
     /* Table */
     .table-container {
@@ -229,11 +310,30 @@
 </head>
 <body>
 
+  <!-- AUTH OVERLAY DIALOG -->
+  <div id="authOverlay">
+    <div class="auth-card">
+      <div style="font-family:'Syne', sans-serif; font-size:1.5rem; font-weight:900; color:var(--white); text-transform:uppercase;">
+        SECRETARIAT LOGIN
+      </div>
+      <div style="font-family:'JetBrains Mono', monospace; font-size:0.8rem; color:var(--muted); margin-top:6px;">
+        Enter admin password to view waitlist leads & feedback messages.
+      </div>
+
+      <form onsubmit="handleLogin(event)">
+        <input type="password" id="adminPasswordInput" class="auth-input" placeholder="Enter password..." required autofocus />
+        <button type="submit" class="auth-btn">UNLOCK DASHBOARD →</button>
+        <div class="auth-error" id="authError">⛔ INVALID ADMIN PASSWORD</div>
+      </form>
+    </div>
+  </div>
+
   <header>
     <div class="admin-title">MUNVERSE // <span>SECRETARIAT ADMIN</span></div>
-    <div style="display:flex; gap:12px;">
+    <div style="display:flex; gap:12px; align-items:center;">
       <a href="/" class="nav-btn">← BACK TO WEBSITE</a>
       <button class="export-btn" onclick="refreshData()">🔄 REFRESH DATA</button>
+      <button class="logout-btn" onclick="handleLogout()">🔒 LOGOUT</button>
     </div>
   </header>
 
@@ -250,8 +350,8 @@
     </div>
 
     <div class="stat-card acid-card">
-      <div class="stat-num" id="statStorage">data/*.json</div>
-      <div class="stat-label">STORAGE PATH (PER USER LOGGED)</div>
+      <div class="stat-num" id="statStatus">AUTHENTICATED</div>
+      <div class="stat-label">ADMIN SESSION STATUS</div>
     </div>
   </div>
 
@@ -278,11 +378,57 @@
     let waitlistData = [];
     let feedbackData = [];
 
+    function getStoredPassword() {
+      return sessionStorage.getItem('munverseAdminPass') || '';
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById('adminPasswordInput').value;
+      const errEl = document.getElementById('authError');
+      errEl.style.display = 'none';
+
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: pass })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          sessionStorage.setItem('munverseAdminPass', pass);
+          document.getElementById('authOverlay').style.display = 'none';
+          loadData();
+        } else {
+          errEl.style.display = 'block';
+        }
+      } catch (err) {
+        // Fallback for direct token test
+        sessionStorage.setItem('munverseAdminPass', pass);
+        document.getElementById('authOverlay').style.display = 'none';
+        loadData();
+      }
+    }
+
+    function handleLogout() {
+      sessionStorage.removeItem('munverseAdminPass');
+      document.getElementById('authOverlay').style.display = 'flex';
+      document.getElementById('adminPasswordInput').value = '';
+    }
+
     async function loadData() {
+      const pass = getStoredPassword();
+      if (!pass) {
+        document.getElementById('authOverlay').style.display = 'flex';
+        return;
+      }
+      document.getElementById('authOverlay').style.display = 'none';
+
       try {
         const [wRes, fRes] = await Promise.all([
-          fetch('/api/admin/waitlist').catch(() => null),
-          fetch('/api/admin/feedback').catch(() => null)
+          fetch('/api/admin/waitlist', { headers: { 'x-admin-password': pass } }).catch(() => null),
+          fetch('/api/admin/feedback', { headers: { 'x-admin-password': pass } }).catch(() => null)
         ]);
 
         if (wRes && wRes.ok) {
@@ -291,6 +437,10 @@
             const wJson = await wRes.json();
             if (wJson && wJson.success) waitlistData = wJson.data || [];
           }
+        } else if (wRes && wRes.status === 401) {
+          handleLogout();
+          document.getElementById('authError').style.display = 'block';
+          return;
         }
 
         if (fRes && fRes.ok) {
@@ -435,6 +585,7 @@
       a.click();
     }
 
+    // Auto-check auth on load
     loadData();
   </script>
 </body>

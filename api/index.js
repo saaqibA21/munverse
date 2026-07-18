@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 
 const app = express();
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'munverse2026';
 
 // Middleware
 app.use(cors());
@@ -38,6 +39,25 @@ function writeData(filePath, data) {
     fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf8');
   } catch (err) {}
 }
+
+// Admin Auth Middleware
+function requireAdminAuth(req, res, next) {
+  const authHeader = req.headers['x-admin-password'] || req.headers['authorization'] || req.query.password;
+  if (!authHeader || authHeader !== ADMIN_PASSWORD) {
+    return res.status(401).json({ success: false, message: 'Unauthorized: Admin password required.' });
+  }
+  next();
+}
+
+// Admin Login Check
+app.post('/api/admin/login', (req, res) => {
+  const { password } = req.body;
+  if (password === ADMIN_PASSWORD) {
+    return res.json({ success: true, message: 'Authentication successful.' });
+  } else {
+    return res.status(401).json({ success: false, message: 'Incorrect admin password.' });
+  }
+});
 
 // API: Waitlist Submit
 app.post('/api/waitlist', (req, res) => {
@@ -103,14 +123,13 @@ app.get('/api/stats', (req, res) => {
   return res.json({ success: true, waitlistCount: 2940 + waitlist.length, rawWaitlistCount: waitlist.length, feedbackCount: feedbackList.length });
 });
 
-// API: Admin Waitlist
-app.get('/api/admin/waitlist', (req, res) => {
+// Protected Admin API Endpoints
+app.get('/api/admin/waitlist', requireAdminAuth, (req, res) => {
   let waitlist = readData(WAITLIST_FILE, inMemoryWaitlist);
   res.json({ success: true, count: waitlist.length, data: waitlist });
 });
 
-// API: Admin Feedback
-app.get('/api/admin/feedback', (req, res) => {
+app.get('/api/admin/feedback', requireAdminAuth, (req, res) => {
   let feedbackList = readData(FEEDBACK_FILE, inMemoryFeedback);
   res.json({ success: true, count: feedbackList.length, data: feedbackList });
 });

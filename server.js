@@ -5,6 +5,7 @@ const path = require('path');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'munverse2026';
 
 // Trust proxy for IP tracking
 app.set('trust proxy', true);
@@ -47,58 +48,35 @@ function writeData(filePath, data) {
   }
 }
 
-// Per-User / Per-IP Rate Limiting & Tracking
-const requestHistory = {}; // ip -> [{ timestamp, endpoint }]
-
-function checkRateLimit(ip, endpoint, maxRequests = 5, windowMs = 15 * 60 * 1000) {
-  const now = Date.now();
-  if (!requestHistory[ip]) requestHistory[ip] = [];
-
-  // Filter timestamps within window
-  requestHistory[ip] = requestHistory[ip].filter(item => (now - item.timestamp) < windowMs);
-
-  const endpointRequests = requestHistory[ip].filter(item => item.endpoint === endpoint);
-  if (endpointRequests.length >= maxRequests) {
-    return false; // Rate limit exceeded
-  }
-
-  requestHistory[ip].push({ timestamp: now, endpoint });
-  return true;
-}
-
-// Log Request Metadata per User
-function logUserRequest(req, type, details) {
-  const logs = readData(LOGS_FILE);
-  const clientIp = req.headers['x-forwarded-for'] || req.socket.remoteAddress || '127.0.0.1';
+// Admin Auth Middleware
+function requireAdminAuth(req, res, next) {
+  const authHeader = req.headers['x-admin-password'] || req.headers['authorization'] || req.query.password;
   
-  const logEntry = {
-    id: Date.now().toString(36) + Math.random().toString(36).substring(2, 5),
-    timestamp: new Date().toISOString(),
-    ip: clientIp,
-    userAgent: req.headers['user-agent'] || 'Unknown Browser',
-    type: type,
-    details: details
-  };
-
-  logs.push(logEntry);
-  writeData(LOGS_FILE, logs);
+  if (!authHeader || authHeader !== ADMIN_PASSWORD) {
+    return res.status(401).json({ 
+      success: false, 
+      message: 'Unauthorized: Secret admin password required.' 
+    });
+  }
+  next();
 }
 
 // Serve Static Frontend Files
 app.use(express.static(__dirname));
 
+// API Endpoint: Admin Password Login Verification
+app.post('/api/admin/login', (req, res) => {
+  const { password } = req.body;
+  if (password === ADMIN_PASSWORD) {
+    return res.json({ success: true, message: 'Authentication successful.' });
+  } else {
+    return res.status(401).json({ success: false, message: 'Incorrect admin password.' });
+  }
+});
+
 // API Endpoint: Submit Waitlist
 app.post('/api/waitlist', (req, res) => {
   const clientIp = req.headers['x-forwarded-for'] || req.socket.remoteAddress || '127.0.0.1';
-
-  // Check rate limit: max 5 signups per IP per 15 min
-  if (!checkRateLimit(clientIp, 'waitlist', 5)) {
-    return res.status(429).json({ 
-      success: false, 
-      message: 'Too many requests from this IP. Please try again in a few minutes.' 
-    });
-  }
-
   const { email, role, preferredCountry } = req.body;
 
   if (!email || !email.includes('@')) {
@@ -108,7 +86,6 @@ app.post('/api/waitlist', (req, res) => {
   const waitlist = readData(WAITLIST_FILE);
   const normalizedEmail = email.toLowerCase().trim();
   
-  // Check if already subscribed
   const existing = waitlist.find(entry => entry.email === normalizedEmail);
   if (existing) {
     return res.json({ 
@@ -131,9 +108,8 @@ app.post('/api/waitlist', (req, res) => {
 
   waitlist.push(newEntry);
   writeData(WAITLIST_FILE, waitlist);
-  logUserRequest(req, 'WAITLIST_SUBMIT', { email: normalizedEmail, role });
 
-  console.log(`[WAITLIST NEW] ${newEntry.email} (${newEntry.role}) from IP: ${clientIp}`);
+  console.log(`[WAITLIST NEW] ${newEntry.email} (${newEntry.role})`);
 
   return res.status(201).json({
     success: true,
@@ -146,15 +122,6 @@ app.post('/api/waitlist', (req, res) => {
 // API Endpoint: Submit Feedback
 app.post('/api/feedback', (req, res) => {
   const clientIp = req.headers['x-forwarded-for'] || req.socket.remoteAddress || '127.0.0.1';
-
-  // Check rate limit: max 5 feedback submissions per IP per 15 min
-  if (!checkRateLimit(clientIp, 'feedback', 5)) {
-    return res.status(429).json({ 
-      success: false, 
-      message: 'Feedback limit reached for this session. Please try again later.' 
-    });
-  }
-
   const { email, rating, category, message, userRole } = req.body;
 
   if (!message || message.trim().length < 3) {
@@ -176,19 +143,18 @@ app.post('/api/feedback', (req, res) => {
 
   feedbackList.push(newFeedback);
   writeData(FEEDBACK_FILE, feedbackList);
-  logUserRequest(req, 'FEEDBACK_SUBMIT', { rating: newFeedback.rating, category });
 
-  console.log(`[FEEDBACK NEW] Rating: ${newFeedback.rating}/5 | Category: ${newFeedback.category} | IP: ${clientIp}`);
+  console.log(`[FEEDBACK NEW] Rating: ${newFeedback.rating}/5 | Category: ${newFeedback.category}`);
 
   return res.status(201).json({
     success: true,
-    message: 'Thank you for your feedback! The Secretariat has received your submission.',
+    message: 'Thank you for your feedback! Secretariat has received your submission.',
     totalCount: feedbackList.length,
     entry: newFeedback
   });
 });
 
-// API Endpoint: Get Platform Stats
+// API Endpoint: Get Platform Stats (Public)
 app.get('/api/stats', (req, res) => {
   const waitlist = readData(WAITLIST_FILE);
   const feedbackList = readData(FEEDBACK_FILE);
@@ -202,13 +168,13 @@ app.get('/api/stats', (req, res) => {
   });
 });
 
-// Admin API Endpoints
-app.get('/api/admin/waitlist', (req, res) => {
+// Admin Protected API Endpoints
+app.get('/api/admin/waitlist', requireAdminAuth, (req, res) => {
   const waitlist = readData(WAITLIST_FILE);
   res.json({ success: true, count: waitlist.length, data: waitlist });
 });
 
-app.get('/api/admin/feedback', (req, res) => {
+app.get('/api/admin/feedback', requireAdminAuth, (req, res) => {
   const feedbackList = readData(FEEDBACK_FILE);
   res.json({ success: true, count: feedbackList.length, data: feedbackList });
 });
@@ -227,7 +193,6 @@ app.get('*', (req, res) => {
 app.listen(PORT, () => {
   console.log(`\n==================================================`);
   console.log(`🚀 MUNverse Server running on http://localhost:${PORT}`);
-  console.log(`📁 Data Storage Path: ${DATA_DIR}`);
-  console.log(`📊 Admin Dashboard: http://localhost:${PORT}/admin`);
+  console.log(`🔑 Admin Password: ${ADMIN_PASSWORD}`);
   console.log(`==================================================\n`);
 });
