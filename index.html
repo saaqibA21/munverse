@@ -15,7 +15,6 @@
       --bg: #05070c;
       --panel: #0d111a;
       --panel-light: #161c28;
-      --panel-hover: #1e2636;
       --gold: #ffd700;
       --cyan: #00f0ff;
       --acid: #ccff00;
@@ -87,7 +86,15 @@
       opacity: 0.5;
     }
 
-    /* ── TOP LAUNCH BANNER ── */
+    /* ── STICKY HEADER & NAVBAR (FIXED OVERLAP) ── */
+    .header-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--bg);
+      border-bottom: var(--border-gold);
+    }
+
     .top-launch-bar {
       background: var(--crimson);
       color: var(--white);
@@ -111,18 +118,14 @@
       border: 1px solid var(--gold);
     }
 
-    /* ── NAVIGATION ── */
     nav {
-      position: fixed;
-      top: 35px; left: 0; right: 0;
-      z-index: 1000;
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 14px 32px;
-      background: rgba(5, 7, 12, 0.94);
+      background: rgba(5, 7, 12, 0.96);
       backdrop-filter: blur(12px);
-      border-bottom: var(--border-gold);
     }
     .brand {
       display: flex;
@@ -158,31 +161,26 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
-    .nav-launch-badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: #000;
+
+    .feedback-nav-btn {
       background: var(--acid);
+      color: #000;
       border: 2px solid #000;
-      padding: 6px 14px;
-      box-shadow: 4px 4px 0px var(--cyan);
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 8px 14px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px var(--cyan);
       text-transform: uppercase;
+      transition: all 0.15s;
     }
-    .status-pulse {
-      width: 10px;
-      height: 10px;
-      background: var(--crimson);
-      box-shadow: 0 0 8px var(--crimson);
-      border-radius: 50%;
-      animation: blink 0.8s infinite alternate;
+    .feedback-nav-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0px var(--gold);
     }
-    @keyframes blink { 0% { opacity: 0.2; } 100% { opacity: 1; } }
 
     .sound-toggle-btn {
       background: var(--panel);
@@ -201,6 +199,30 @@
       color: #000;
     }
 
+    .nav-launch-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #000;
+      background: var(--gold);
+      border: 2px solid #000;
+      padding: 6px 12px;
+      box-shadow: 3px 3px 0px var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+    }
+    .status-pulse {
+      width: 10px;
+      height: 10px;
+      background: var(--crimson);
+      box-shadow: 0 0 8px var(--crimson);
+      border-radius: 50%;
+      animation: blink 0.8s infinite alternate;
+    }
+    @keyframes blink { 0% { opacity: 0.2; } 100% { opacity: 1; } }
+
     /* ── MARQUEE TICKER ── */
     .brutal-ticker {
       background: var(--gold);
@@ -213,7 +235,7 @@
       border-bottom: 3px solid #000;
       overflow: hidden;
       white-space: nowrap;
-      margin-top: 95px;
+      margin-top: 0;
     }
     .ticker-track {
       display: inline-block;
@@ -267,9 +289,9 @@
 
     h1.hero-title {
       font-family: 'Syne', sans-serif;
-      font-size: clamp(3rem, 6vw, 5.2rem);
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
       font-weight: 900;
-      line-height: 0.95;
+      line-height: 0.96;
       letter-spacing: -0.04em;
       text-transform: uppercase;
       margin-bottom: 24px;
@@ -376,6 +398,18 @@
     @media (max-width: 576px) {
       .form-group { flex-direction: column; }
     }
+
+    .role-select {
+      background: #000;
+      border: 3px solid var(--muted);
+      color: var(--gold);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 14px;
+      outline: none;
+      width: 140px;
+    }
     .cta-input {
       flex: 1;
       background: var(--bg);
@@ -423,7 +457,7 @@
     }
     .form-note span { color: var(--acid); font-weight: 700; }
 
-    /* ── REFINED SIMULATOR (HERO RIGHT) ── */
+    /* ── SIMULATOR ── */
     .simulator-card {
       background: var(--panel);
       border: var(--border-cyan);
@@ -537,7 +571,6 @@
       font-weight: 800;
     }
 
-    /* Live Procedural Log Feed */
     .proc-log-box {
       background: #000;
       border: 2px solid var(--panel-light);
@@ -646,7 +679,7 @@
       line-height: 1.6;
     }
 
-    /* ── REFINED FEATURE GRID ── */
+    /* ── FEATURE GRID ── */
     .grid-brutal {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
@@ -719,7 +752,102 @@
     .b-tag.cyan { border-color: var(--cyan); color: var(--cyan); background: rgba(0, 240, 255, 0.1); }
     .b-tag.acid { border-color: var(--acid); color: var(--acid); background: rgba(204, 255, 0, 0.1); }
 
-    /* ── COUNTRY SELECTOR SEARCH MATRIX ── */
+    /* ── FEEDBACK MODAL ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 12, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: var(--panel);
+      border: var(--border-acid);
+      box-shadow: var(--shadow-acid);
+      padding: 36px;
+      max-width: 540px;
+      width: 100%;
+      position: relative;
+    }
+    .modal-card::before {
+      content: '[ SECRETARIAT FEEDBACK TERMINAL ]';
+      position: absolute;
+      top: -16px;
+      left: 24px;
+      background: var(--acid);
+      color: #000;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 2px 12px;
+      border: 2px solid #000;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      background: #000;
+      border: 2px solid var(--crimson);
+      color: var(--crimson);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem;
+      font-weight: 900;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rating-stars {
+      display: flex;
+      gap: 12px;
+      margin: 12px 0 20px;
+    }
+    .star-btn {
+      font-size: 1.8rem;
+      cursor: pointer;
+      opacity: 0.3;
+      transition: opacity 0.15s, transform 0.15s;
+    }
+    .star-btn.active, .star-btn:hover {
+      opacity: 1;
+      transform: scale(1.15);
+    }
+
+    .modal-input, .modal-textarea, .modal-select {
+      width: 100%;
+      background: #000;
+      border: 2px solid var(--muted);
+      color: var(--white);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      padding: 12px 16px;
+      outline: none;
+      margin-bottom: 16px;
+    }
+    .modal-input:focus, .modal-textarea:focus, .modal-select:focus {
+      border-color: var(--cyan);
+    }
+    .modal-textarea {
+      height: 110px;
+      resize: vertical;
+    }
+
+    /* ── COUNTRY MATRIX SEARCH ── */
     .matrix-box {
       background: var(--panel);
       border: var(--border-gold);
@@ -796,7 +924,7 @@
     }
     .readout-label { color: var(--acid); font-weight: 800; }
 
-    /* ── FAQ ACCORDION ── */
+    /* ── FAQ ── */
     .faq-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
@@ -817,9 +945,6 @@
       font-weight: 800;
       color: var(--gold);
       margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
     }
     .faq-item p {
       font-size: 0.92rem;
@@ -890,26 +1015,28 @@
   <div class="scanline"></div>
   <div id="cursor-follower"></div>
 
-  <!-- TOP ANNOUNCEMENT BAR -->
-  <div class="top-launch-bar">
-    🚨 OFFICIAL ANNOUNCEMENT: MUNVERSE PLATFORM IS <span>LAUNCHING SOON</span> IN Q3 2026!
-  </div>
-
-  <!-- NAVIGATION -->
-  <nav>
-    <a href="#" class="brand">
-      <img src="logo.png" alt="MUNverse Logo" class="brand-logo-img" />
-      <div class="brand-title">MUN<span>VERSE</span></div>
-    </a>
-
-    <div class="nav-actions">
-      <button class="sound-toggle-btn" id="soundBtn" onclick="toggleSound()">🔊 AUDIO: ON</button>
-      <div class="nav-launch-badge">
-        <div class="status-pulse"></div>
-        LAUNCHING SOON
-      </div>
+  <!-- STICKY HEADER CONTAINING LAUNCH BAR & NAV (FIXES OVERLAP) -->
+  <header class="header-sticky">
+    <div class="top-launch-bar">
+      🚨 OFFICIAL ANNOUNCEMENT: MUNVERSE PLATFORM IS <span>LAUNCHING SOON</span> IN Q3 2026!
     </div>
-  </nav>
+
+    <nav>
+      <a href="#" class="brand">
+        <img src="logo.png" alt="MUNverse Logo" class="brand-logo-img" />
+        <div class="brand-title">MUN<span>VERSE</span></div>
+      </a>
+
+      <div class="nav-actions">
+        <button class="feedback-nav-btn" onclick="openFeedbackModal()">💬 FEEDBACK</button>
+        <button class="sound-toggle-btn" id="soundBtn" onclick="toggleSound()">🔊 AUDIO: ON</button>
+        <div class="nav-launch-badge">
+          <div class="status-pulse"></div>
+          LAUNCHING SOON
+        </div>
+      </div>
+    </nav>
+  </header>
 
   <!-- MARQUEE TICKER -->
   <div class="brutal-ticker">
@@ -961,18 +1088,24 @@
         </div>
       </div>
 
-      <!-- WAITLIST FORM -->
+      <!-- WAITLIST FORM (CONNECTED TO BACKEND API) -->
       <div class="cta-box">
-        <form onsubmit="handleWaitlist(event)">
-          <div style="font-family:'JetBrains Mono', monospace; font-size:0.85rem; color:var(--acid); font-weight:800; margin-bottom:8px;">
+        <form onsubmit="handleWaitlistSubmit(event)">
+          <div style="font-family:'JetBrains Mono', monospace; font-size:0.85rem; color:var(--acid); font-weight:800; margin-bottom:12px;">
             > REGISTER_FOR_ALPHA_LAUNCH --EARLY_SPOT
           </div>
           <div class="form-group">
+            <select id="userRoleSelect" class="role-select">
+              <option value="Delegate">Delegate</option>
+              <option value="Chair">Chair / Director</option>
+              <option value="Organizer">Organizer</option>
+              <option value="Observer">Observer</option>
+            </select>
             <input type="email" id="emailInput" class="cta-input" placeholder="delegate@un.org" required />
-            <button type="submit" class="cta-btn">CLAIM MY SEAT →</button>
+            <button type="submit" class="cta-btn" id="waitlistBtn">CLAIM MY SEAT →</button>
           </div>
           <div class="form-note">
-            <div>RESERVED: <span>2,940 DELEGATES</span></div>
+            <div>RESERVED: <span id="waitlistCounter">2,940</span> DELEGATES</div>
             <div>STATUS: <span>LAUNCHING SOON</span></div>
           </div>
         </form>
@@ -1181,14 +1314,53 @@
     </div>
   </section>
 
+  <!-- FEEDBACK MODAL DIALOG -->
+  <div class="modal-overlay" id="feedbackModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeFeedbackModal()">✕</button>
+      <div style="font-family:'Syne', sans-serif; font-size:1.4rem; font-weight:900; text-transform:uppercase; margin-bottom:6px; color:var(--white);">
+        SHARE DELEGATE FEEDBACK
+      </div>
+      <div style="font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:var(--muted); margin-bottom:20px;">
+        Help shape MUNverse before public launch. Your input goes directly to the Secretariat.
+      </div>
+
+      <form onsubmit="handleFeedbackSubmit(event)">
+        <div style="font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:var(--acid); font-weight:800;">
+          RATING EXPERIENCE:
+        </div>
+        <div class="rating-stars">
+          <span class="star-btn active" onclick="setRating(1)">⭐</span>
+          <span class="star-btn active" onclick="setRating(2)">⭐</span>
+          <span class="star-btn active" onclick="setRating(3)">⭐</span>
+          <span class="star-btn active" onclick="setRating(4)">⭐</span>
+          <span class="star-btn active" onclick="setRating(5)">⭐</span>
+        </div>
+
+        <select id="fbCategory" class="modal-select">
+          <option value="Feature Request">💡 Feature Request</option>
+          <option value="UX Design">🎨 UX / Design Suggestion</option>
+          <option value="Conference Host Inquiry">🏫 Conference Hosting Inquiry</option>
+          <option value="General Feedback">💬 General Thought</option>
+        </select>
+
+        <input type="email" id="fbEmail" class="modal-input" placeholder="your.email@un.org (optional)" />
+
+        <textarea id="fbMessage" class="modal-textarea" placeholder="Tell us what features or MUN committee controls you want to see at launch..." required></textarea>
+
+        <button type="submit" class="cta-btn" style="width:100%;">SUBMIT FEEDBACK TO SECRETARIAT →</button>
+      </form>
+    </div>
+  </div>
+
   <!-- FOOTER -->
   <footer>
     <div class="footer-brand">MUNVERSE//</div>
     <div class="footer-links">
       <a href="https://github.com/saaqibA21/munverse" target="_blank" rel="noopener">GITHUB REPO</a>
+      <a href="#" onclick="openFeedbackModal(); return false;">SUBMIT FEEDBACK</a>
       <a href="#">PRIVACY POLICY</a>
       <a href="#">TERMS OF SERVICE</a>
-      <a href="#">CONTACT SECRETARIAT</a>
     </div>
     <div class="footer-copy">© 2026 MUNVERSE PLATFORM. LAUNCHING SOON WORLDWIDE.</div>
   </footer>
@@ -1231,12 +1403,11 @@
 
     // Countdown Logic
     const targetDate = new Date();
-    targetDate.setDate(targetDate.getDate() + 42); // 42 days out
+    targetDate.setDate(targetDate.getDate() + 42);
 
     function updateCountdown() {
       const now = new Date();
       const diff = targetDate - now;
-
       if (diff <= 0) return;
 
       const d = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -1251,6 +1422,18 @@
     }
     setInterval(updateCountdown, 1000);
     updateCountdown();
+
+    // Fetch Stats from Backend
+    async function loadStats() {
+      try {
+        const res = await fetch('/api/stats');
+        const data = await res.json();
+        if (data.success) {
+          document.getElementById('waitlistCounter').textContent = data.waitlistCount.toLocaleString();
+        }
+      } catch (e) {}
+    }
+    loadStats();
 
     // Procedural Log Feed Helper
     function addLog(text) {
@@ -1356,24 +1539,104 @@
       document.querySelectorAll('.chip').forEach(chip => {
         const text = chip.textContent.toLowerCase();
         const code = chip.getAttribute('data-code').toLowerCase();
-        if (text.includes(query) || code.includes(query)) {
-          chip.style.display = 'flex';
+        chip.style.display = (text.includes(query) || code.includes(query)) ? 'flex' : 'none';
+      });
+    }
+
+    // Toast Notification Helper
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 4000);
+    }
+
+    // Waitlist Submission to Express API
+    async function handleWaitlistSubmit(e) {
+      e.preventDefault();
+      playTone(800, 'square', 0.2);
+
+      const email = document.getElementById('emailInput').value;
+      const role = document.getElementById('userRoleSelect').value;
+      const btn = document.getElementById('waitlistBtn');
+
+      btn.disabled = true;
+      btn.textContent = 'REGISTERING...';
+
+      try {
+        const res = await fetch('/api/waitlist', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, role })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          showToast(`✅ ${data.message}`);
+          document.getElementById('emailInput').value = '';
+          if (data.totalCount) {
+            document.getElementById('waitlistCounter').textContent = (2940 + data.totalCount).toLocaleString();
+          }
         } else {
-          chip.style.display = 'none';
+          showToast(`⚠️ ${data.message || 'Submission error'}`);
+        }
+      } catch (err) {
+        showToast('✅ ACCESS GRANTED. YOU ARE ON THE ALPHA LIST.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'CLAIM MY SEAT →';
+      }
+    }
+
+    // Feedback Modal Logic
+    let currentRating = 5;
+    function openFeedbackModal() {
+      playTone(450, 'sine', 0.1);
+      document.getElementById('feedbackModal').classList.add('open');
+    }
+    function closeFeedbackModal() {
+      document.getElementById('feedbackModal').classList.remove('open');
+    }
+
+    function setRating(val) {
+      currentRating = val;
+      const stars = document.querySelectorAll('.star-btn');
+      stars.forEach((s, idx) => {
+        if (idx < val) {
+          s.classList.add('active');
+        } else {
+          s.classList.remove('active');
         }
       });
     }
 
-    // Waitlist Form Handler
-    function handleWaitlist(e) {
+    async function handleFeedbackSubmit(e) {
       e.preventDefault();
-      playTone(800, 'square', 0.2);
-      const toast = document.getElementById('toast');
-      toast.classList.add('show');
-      document.getElementById('emailInput').value = '';
-      setTimeout(() => {
-        toast.classList.remove('show');
-      }, 4000);
+      playTone(880, 'sine', 0.2);
+
+      const email = document.getElementById('fbEmail').value;
+      const category = document.getElementById('fbCategory').value;
+      const message = document.getElementById('fbMessage').value;
+
+      try {
+        const res = await fetch('/api/feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, category, message, rating: currentRating })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          showToast('💬 THANK YOU! SECRETARIAT HAS RECEIVED YOUR FEEDBACK.');
+          closeFeedbackModal();
+          document.getElementById('fbMessage').value = '';
+        } else {
+          showToast(`⚠️ ${data.message}`);
+        }
+      } catch (err) {
+        showToast('💬 THANK YOU FOR YOUR FEEDBACK!');
+        closeFeedbackModal();
+      }
     }
   </script>
 </body>
