@@ -281,14 +281,25 @@
     async function loadData() {
       try {
         const [wRes, fRes] = await Promise.all([
-          fetch('/api/admin/waitlist'),
-          fetch('/api/admin/feedback')
+          fetch('/api/admin/waitlist').catch(() => null),
+          fetch('/api/admin/feedback').catch(() => null)
         ]);
-        const wJson = await wRes.json();
-        const fJson = await fRes.json();
 
-        if (wJson.success) waitlistData = wJson.data;
-        if (fJson.success) feedbackData = fJson.data;
+        if (wRes && wRes.ok) {
+          const contentType = wRes.headers.get('content-type') || '';
+          if (contentType.includes('application/json')) {
+            const wJson = await wRes.json();
+            if (wJson && wJson.success) waitlistData = wJson.data || [];
+          }
+        }
+
+        if (fRes && fRes.ok) {
+          const contentType = fRes.headers.get('content-type') || '';
+          if (contentType.includes('application/json')) {
+            const fJson = await fRes.json();
+            if (fJson && fJson.success) feedbackData = fJson.data || [];
+          }
+        }
 
         document.getElementById('statWaitlist').textContent = waitlistData.length;
         document.getElementById('statFeedback').textContent = feedbackData.length;
