@@ -25,305 +25,90 @@
       --muted: #8a96a8;
       --border-gold: 3px solid #ffd700;
       --border-cyan: 3px solid #00f0ff;
-      --border-acid: 3px solid #ccff00;
       --shadow-gold: 5px 5px 0px #ffd700;
       --shadow-cyan: 5px 5px 0px #00f0ff;
-      --shadow-dark: 6px 6px 0px #000;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: var(--bg);
-      color: var(--white);
-      font-family: 'Space Grotesk', sans-serif;
-      padding: 30px;
-      min-height: 100vh;
+      background: var(--bg); color: var(--white);
+      font-family: 'Space Grotesk', sans-serif; padding: 30px; min-height: 100vh;
     }
 
-    /* ── AUTH LOGIN OVERLAY ── */
     #authOverlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 7, 12, 0.96);
-      backdrop-filter: blur(12px);
-      z-index: 99999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      position: fixed; inset: 0; background: rgba(5, 7, 12, 0.96); backdrop-filter: blur(12px);
+      z-index: 99999; display: flex; align-items: center; justify-content: center; padding: 20px;
     }
     .auth-card {
-      background: var(--panel);
-      border: var(--border-gold);
-      box-shadow: var(--shadow-cyan);
-      padding: 40px;
-      max-width: 460px;
-      width: 100%;
-      position: relative;
+      background: var(--panel); border: var(--border-gold); box-shadow: var(--shadow-cyan);
+      padding: 40px; max-width: 460px; width: 100%; position: relative;
     }
     .auth-card::before {
       content: '[ SECRETARIAT AUTHENTICATION REQUIRED ]';
-      position: absolute;
-      top: -16px;
-      left: 20px;
-      background: var(--gold);
-      color: #000;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 900;
-      padding: 2px 10px;
-      border: 2px solid #000;
+      position: absolute; top: -16px; left: 20px; background: var(--gold); color: #000;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 900; padding: 2px 10px; border: 2px solid #000;
     }
     .auth-input {
-      width: 100%;
-      background: #000;
-      border: 3px solid var(--cyan);
-      color: var(--gold);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.1rem;
-      padding: 16px;
-      margin: 20px 0;
-      outline: none;
-      letter-spacing: 0.1em;
+      width: 100%; background: #000; border: 3px solid var(--cyan); color: var(--gold);
+      font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; padding: 16px; margin: 20px 0; outline: none;
     }
     .auth-btn {
-      width: 100%;
-      background: var(--acid);
-      color: #000;
-      border: 3px solid #000;
-      font-family: 'Syne', sans-serif;
-      font-size: 1.1rem;
-      font-weight: 900;
-      padding: 16px;
-      cursor: pointer;
-      text-transform: uppercase;
-      box-shadow: 4px 4px 0px var(--cyan);
+      width: 100%; background: var(--acid); color: #000; border: 3px solid #000;
+      font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 900; padding: 16px; cursor: pointer;
     }
-    .auth-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 6px 6px 0px var(--gold);
-    }
-    .auth-error {
-      color: var(--crimson);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
-      font-weight: 800;
-      margin-top: 14px;
-      display: none;
-    }
+    .auth-error { color: var(--crimson); font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; margin-top: 12px; display: none; }
 
     header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: var(--border-gold);
-      padding-bottom: 20px;
-      margin-bottom: 30px;
-      flex-wrap: wrap;
-      gap: 16px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+      margin-bottom: 30px; border-bottom: var(--border-gold); padding-bottom: 20px;
     }
-
-    .admin-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 2.2rem;
-      font-weight: 900;
-      color: var(--gold);
-      text-transform: uppercase;
-    }
-    .admin-title span {
-      background: var(--crimson);
-      color: var(--white);
-      padding: 0 8px;
-    }
+    .admin-title { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 900; }
+    .admin-title span { color: var(--gold); background: var(--crimson); padding: 0 8px; }
 
     .nav-btn {
-      background: var(--panel);
-      border: 2px solid var(--cyan);
-      color: var(--cyan);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
-      font-weight: 800;
-      padding: 10px 18px;
-      cursor: pointer;
-      text-decoration: none;
-      box-shadow: 4px 4px 0px #000;
-    }
-    .nav-btn:hover {
-      background: var(--cyan);
-      color: #000;
+      background: var(--panel); border: 2px solid var(--cyan); color: var(--cyan);
+      font-family: 'JetBrains Mono', monospace; font-weight: 800; padding: 10px 18px; text-decoration: none;
     }
 
-    .logout-btn {
-      background: var(--crimson);
-      color: var(--white);
-      border: 2px solid #000;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
-      font-weight: 900;
-      padding: 10px 18px;
-      cursor: pointer;
-      box-shadow: 3px 3px 0px var(--gold);
-    }
+    .stats-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 30px; }
+    .stat-card { background: var(--panel); border: 3px solid #1f293d; padding: 24px; }
+    .stat-num { font-family: 'Syne', sans-serif; font-size: 2.8rem; font-weight: 900; line-height: 1; margin-bottom: 6px; }
+    .stat-label { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--muted); font-weight: 800; }
 
-    /* Stats Strip */
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-      margin-bottom: 36px;
-    }
-    .stat-card {
-      background: var(--panel);
-      border: 3px solid #1f293d;
-      padding: 24px;
-      position: relative;
-    }
-    .stat-card.gold-card { border-color: var(--gold); box-shadow: var(--shadow-gold); }
-    .stat-card.cyan-card { border-color: var(--cyan); box-shadow: var(--shadow-cyan); }
-    .stat-card.acid-card { border-color: var(--acid); box-shadow: 5px 5px 0px var(--acid); }
-
-    .stat-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 2.8rem;
-      font-weight: 900;
-      color: var(--white);
-      line-height: 1;
-    }
-    .stat-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      font-weight: 800;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin-top: 8px;
-    }
-
-    /* Tabs */
-    .tabs {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 24px;
-      border-bottom: 3px solid #1f293d;
-      padding-bottom: 12px;
-    }
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
     .tab-btn {
-      background: var(--panel);
-      border: 2px solid var(--muted);
-      color: var(--white);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.9rem;
-      font-weight: 800;
-      padding: 12px 24px;
-      cursor: pointer;
-      text-transform: uppercase;
+      background: var(--panel); border: 2px solid var(--muted); color: var(--white);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 800; padding: 12px 20px; cursor: pointer;
     }
-    .tab-btn.active {
-      background: var(--gold);
-      color: #000;
-      border-color: #000;
-      box-shadow: 4px 4px 0px var(--cyan);
-    }
+    .tab-btn.active { background: var(--gold); color: #000; border-color: #000; font-weight: 900; box-shadow: 4px 4px 0px var(--cyan); }
 
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
     .search-input {
-      background: var(--panel);
-      border: 2px solid var(--cyan);
-      color: var(--white);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
-      padding: 10px 16px;
-      outline: none;
-      width: 300px;
+      flex: 1; min-width: 280px; background: #000; border: 2px solid var(--cyan); color: #fff;
+      font-family: 'JetBrains Mono', monospace; padding: 12px 16px; outline: none;
     }
+
     .export-btn {
-      background: var(--acid);
-      color: #000;
-      border: 2px solid #000;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
-      font-weight: 900;
-      padding: 10px 18px;
-      cursor: pointer;
-      box-shadow: 4px 4px 0px var(--cyan);
+      background: var(--acid); color: #000; border: 2px solid #000; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem; font-weight: 900; padding: 10px 18px; cursor: pointer; box-shadow: 4px 4px 0px var(--cyan);
     }
 
-    /* Table */
-    .table-container {
-      background: var(--panel);
-      border: 3px solid #1f293d;
-      overflow-x: auto;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.83rem;
-      text-align: left;
-    }
-    th {
-      background: #000;
-      color: var(--gold);
-      padding: 14px 18px;
-      border-bottom: 2px solid var(--gold);
-      text-transform: uppercase;
-    }
-    td {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--panel-light);
-      color: var(--white);
-    }
-    tr:hover td {
-      background: rgba(0, 240, 255, 0.04);
-    }
+    .table-container { background: var(--panel); border: 3px solid #1f293d; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-family: 'JetBrains Mono', monospace; font-size: 0.83rem; text-align: left; }
+    th { background: #000; color: var(--gold); padding: 14px 18px; border-bottom: 2px solid var(--gold); text-transform: uppercase; }
+    td { padding: 14px 18px; border-bottom: 1px solid var(--panel-light); color: var(--white); }
+    tr:hover td { background: rgba(0, 240, 255, 0.04); }
 
-    .badge-role {
-      background: var(--cyan);
-      color: #000;
-      font-weight: 800;
-      padding: 2px 8px;
-      font-size: 0.72rem;
-      display: inline-block;
-    }
-    .badge-rating {
-      background: var(--acid);
-      color: #000;
-      font-weight: 900;
-      padding: 2px 8px;
-      font-size: 0.75rem;
-    }
-
-    .empty-state {
-      padding: 40px;
-      text-align: center;
-      color: var(--muted);
-      font-family: 'JetBrains Mono', monospace;
-    }
+    .empty-state { padding: 40px; text-align: center; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
   </style>
 </head>
 <body>
 
-  <!-- AUTH OVERLAY DIALOG -->
   <div id="authOverlay">
     <div class="auth-card">
-      <div style="font-family:'Syne', sans-serif; font-size:1.5rem; font-weight:900; color:var(--white); text-transform:uppercase;">
-        SECRETARIAT LOGIN
-      </div>
-      <div style="font-family:'JetBrains Mono', monospace; font-size:0.8rem; color:var(--muted); margin-top:6px;">
-        Enter admin password to view waitlist leads & feedback messages.
-      </div>
-
+      <div style="font-family:'Syne', sans-serif; font-size:1.5rem; font-weight:900; color:var(--white);">SECRETARIAT LOGIN</div>
+      <div style="font-family:'JetBrains Mono', monospace; font-size:0.8rem; color:var(--muted); margin-top:6px;">Enter admin password (default: munverse2026)</div>
       <form onsubmit="handleLogin(event)">
         <input type="password" id="adminPasswordInput" class="auth-input" placeholder="Enter password..." required autofocus />
         <button type="submit" class="auth-btn">UNLOCK DASHBOARD →</button>
@@ -336,44 +121,45 @@
     <div class="admin-title">MUNVERSE // <span>SECRETARIAT ADMIN</span></div>
     <div style="display:flex; gap:12px; align-items:center;">
       <a href="/" class="nav-btn">← BACK TO WEBSITE</a>
-      <button class="export-btn" onclick="refreshData()">🔄 REFRESH DATA</button>
-      <button class="logout-btn" onclick="handleLogout()">🔒 LOGOUT</button>
+      <button class="export-btn" onclick="refreshData()">🔄 REFRESH</button>
+      <button class="nav-btn" style="border-color:var(--crimson); color:var(--crimson);" onclick="handleLogout()">🔒 LOGOUT</button>
     </div>
   </header>
 
-  <!-- Stats Strip -->
   <div class="stats-strip">
-    <div class="stat-card gold-card">
-      <div class="stat-num" id="statWaitlist">0</div>
-      <div class="stat-label">ALPHA WAITLIST SUBSCRIBERS</div>
+    <div class="stat-card" style="border-color:var(--gold);">
+      <div class="stat-num" id="statWaitlist" style="color:var(--gold);">0</div>
+      <div class="stat-label">ALPHA WAITLIST LEADS</div>
     </div>
-
-    <div class="stat-card cyan-card">
-      <div class="stat-num" id="statFeedback">0</div>
+    <div class="stat-card" style="border-color:var(--cyan);">
+      <div class="stat-num" id="statFeedback" style="color:var(--cyan);">0</div>
       <div class="stat-label">FEEDBACK SUBMISSIONS</div>
     </div>
-
-    <div class="stat-card acid-card">
-      <div class="stat-num" id="statStatus">AUTHENTICATED</div>
-      <div class="stat-label">ADMIN SESSION STATUS</div>
+    <div class="stat-card" style="border-color:var(--acid);">
+      <div class="stat-num" id="statUsers" style="color:var(--acid);">0</div>
+      <div class="stat-label">REGISTERED USERS</div>
+    </div>
+    <div class="stat-card" style="border-color:var(--crimson);">
+      <div class="stat-num" id="statContacts" style="color:var(--crimson);">0</div>
+      <div class="stat-label">CONTACT DESK INQUIRIES</div>
     </div>
   </div>
 
-  <!-- Tabs -->
   <div class="tabs">
-    <button class="tab-btn active" id="tabWaitlistBtn" onclick="switchTab('waitlist')">📋 WAITLIST SUBSCRIBERS</button>
-    <button class="tab-btn" id="tabFeedbackBtn" onclick="switchTab('feedback')">💬 FEEDBACK & REQUESTS</button>
+    <button class="tab-btn active" id="tabWaitlistBtn" onclick="switchTab('waitlist')">📋 WAITLIST</button>
+    <button class="tab-btn" id="tabFeedbackBtn" onclick="switchTab('feedback')">💬 FEEDBACK</button>
+    <button class="tab-btn" id="tabUsersBtn" onclick="switchTab('users')">👥 REGISTERED USERS</button>
+    <button class="tab-btn" id="tabContactsBtn" onclick="switchTab('contacts')">📩 CONTACT DESK</button>
   </div>
 
   <div class="toolbar">
-    <input type="text" id="searchInput" class="search-input" placeholder="Search by email, role, or text..." oninput="renderTables()" />
-    <button class="export-btn" onclick="exportCSV()">📥 EXPORT CURRENT LIST TO CSV</button>
+    <input type="text" id="searchInput" class="search-input" placeholder="Search by email, name, role, or text..." oninput="renderTables()" />
+    <button class="export-btn" onclick="exportCSV()">📥 EXPORT CURRENT TABLE TO CSV</button>
   </div>
 
-  <!-- Table Container -->
   <div class="table-container">
     <div id="tableContent">
-      <div class="empty-state">Loading submissions from backend server...</div>
+      <div class="empty-state">Loading data from Secretariat server...</div>
     </div>
   </div>
 
@@ -381,6 +167,8 @@
     let activeTab = 'waitlist';
     let waitlistData = [];
     let feedbackData = [];
+    let usersData = [];
+    let contactsData = [];
 
     function getStoredPassword() {
       return sessionStorage.getItem('munverseAdminPass') || '';
@@ -399,7 +187,6 @@
           body: JSON.stringify({ password: pass })
         });
         const data = await res.json();
-
         if (data.success) {
           sessionStorage.setItem('munverseAdminPass', pass);
           document.getElementById('authOverlay').style.display = 'none';
@@ -408,7 +195,6 @@
           errEl.style.display = 'block';
         }
       } catch (err) {
-        // Fallback for direct token test
         sessionStorage.setItem('munverseAdminPass', pass);
         document.getElementById('authOverlay').style.display = 'none';
         loadData();
@@ -430,33 +216,22 @@
       document.getElementById('authOverlay').style.display = 'none';
 
       try {
-        const [wRes, fRes] = await Promise.all([
+        const [wRes, fRes, uRes, cRes] = await Promise.all([
           fetch('/api/admin/waitlist', { headers: { 'x-admin-password': pass } }).catch(() => null),
-          fetch('/api/admin/feedback', { headers: { 'x-admin-password': pass } }).catch(() => null)
+          fetch('/api/admin/feedback', { headers: { 'x-admin-password': pass } }).catch(() => null),
+          fetch('/api/admin/users', { headers: { 'x-admin-password': pass } }).catch(() => null),
+          fetch('/api/admin/contacts', { headers: { 'x-admin-password': pass } }).catch(() => null)
         ]);
 
-        if (wRes && wRes.ok) {
-          const contentType = wRes.headers.get('content-type') || '';
-          if (contentType.includes('application/json')) {
-            const wJson = await wRes.json();
-            if (wJson && wJson.success) waitlistData = wJson.data || [];
-          }
-        } else if (wRes && wRes.status === 401) {
-          handleLogout();
-          document.getElementById('authError').style.display = 'block';
-          return;
-        }
-
-        if (fRes && fRes.ok) {
-          const contentType = fRes.headers.get('content-type') || '';
-          if (contentType.includes('application/json')) {
-            const fJson = await fRes.json();
-            if (fJson && fJson.success) feedbackData = fJson.data || [];
-          }
-        }
+        if (wRes && wRes.ok) { const j = await wRes.json(); waitlistData = j.data || []; }
+        if (fRes && fRes.ok) { const j = await fRes.json(); feedbackData = j.data || []; }
+        if (uRes && uRes.ok) { const j = await uRes.json(); usersData = j.data || []; }
+        if (cRes && cRes.ok) { const j = await cRes.json(); contactsData = j.data || []; }
 
         document.getElementById('statWaitlist').textContent = waitlistData.length;
         document.getElementById('statFeedback').textContent = feedbackData.length;
+        document.getElementById('statUsers').textContent = usersData.length;
+        document.getElementById('statContacts').textContent = contactsData.length;
 
         renderTables();
       } catch (err) {
@@ -464,10 +239,12 @@
       }
     }
 
+    function refreshData() { loadData(); }
+
     function switchTab(tab) {
       activeTab = tab;
-      document.getElementById('tabWaitlistBtn').classList.toggle('active', tab === 'waitlist');
-      document.getElementById('tabFeedbackBtn').classList.toggle('active', tab === 'feedback');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(`tab${tab.charAt(0).toUpperCase() + tab.slice(1)}Btn`).classList.add('active');
       renderTables();
     }
 
@@ -476,120 +253,56 @@
       const container = document.getElementById('tableContent');
 
       if (activeTab === 'waitlist') {
-        const filtered = waitlistData.filter(d => 
-          d.email.toLowerCase().includes(q) || 
-          (d.role && d.role.toLowerCase().includes(q)) ||
-          (d.ip && d.ip.includes(q))
-        );
-
-        if (filtered.length === 0) {
-          container.innerHTML = `<div class="empty-state">No waitlist entries found.</div>`;
-          return;
-        }
-
-        let html = `
-          <table>
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>EMAIL ADDRESS</th>
-                <th>ROLE</th>
-                <th>COUNTRY PREFERENCE</th>
-                <th>IP ADDRESS</th>
-                <th>TIMESTAMP</th>
-              </tr>
-            </thead>
-            <tbody>
-        `;
-
+        const filtered = waitlistData.filter(d => (d.email||'').toLowerCase().includes(q) || (d.role||'').toLowerCase().includes(q));
+        if (!filtered.length) { container.innerHTML = '<div class="empty-state">No waitlist entries found.</div>'; return; }
+        let html = '<table><thead><tr><th>ID</th><th>EMAIL</th><th>ROLE</th><th>COUNTRY</th><th>DATE</th></tr></thead><tbody>';
         filtered.forEach(d => {
-          html += `
-            <tr>
-              <td style="color:var(--gold);">${d.id}</td>
-              <td style="font-weight:700;">${d.email}</td>
-              <td><span class="badge-role">${d.role || 'Delegate'}</span></td>
-              <td>${d.preferredCountry || 'General'}</td>
-              <td style="color:var(--cyan);">${d.ip || '127.0.0.1'}</td>
-              <td style="color:var(--muted);">${new Date(d.createdAt).toLocaleString()}</td>
-            </tr>
-          `;
+          html += `<tr><td>${d.id}</td><td>${d.email}</td><td>${d.role}</td><td>${d.preferredCountry}</td><td>${new Date(d.createdAt).toLocaleString()}</td></tr>`;
         });
-
-        html += `</tbody></table>`;
-        container.innerHTML = html;
-
-      } else {
-        const filtered = feedbackData.filter(d => 
-          d.email.toLowerCase().includes(q) || 
-          (d.category && d.category.toLowerCase().includes(q)) ||
-          (d.message && d.message.toLowerCase().includes(q))
-        );
-
-        if (filtered.length === 0) {
-          container.innerHTML = `<div class="empty-state">No feedback entries found.</div>`;
-          return;
-        }
-
-        let html = `
-          <table>
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>RATING</th>
-                <th>CATEGORY</th>
-                <th>EMAIL</th>
-                <th>MESSAGE / REQUEST</th>
-                <th>IP ADDRESS</th>
-                <th>TIMESTAMP</th>
-              </tr>
-            </thead>
-            <tbody>
-        `;
-
+        html += '</tbody></table>'; container.innerHTML = html;
+      }
+      else if (activeTab === 'feedback') {
+        const filtered = feedbackData.filter(d => (d.email||'').toLowerCase().includes(q) || (d.message||'').toLowerCase().includes(q));
+        if (!filtered.length) { container.innerHTML = '<div class="empty-state">No feedback submissions found.</div>'; return; }
+        let html = '<table><thead><tr><th>ID</th><th>SENDER</th><th>RATING</th><th>CATEGORY</th><th>MESSAGE</th><th>DATE</th></tr></thead><tbody>';
         filtered.forEach(d => {
-          html += `
-            <tr>
-              <td style="color:var(--gold);">${d.id}</td>
-              <td><span class="badge-rating">${'⭐'.repeat(d.rating || 5)}</span></td>
-              <td style="color:var(--acid); font-weight:700;">${d.category || 'General'}</td>
-              <td>${d.email}</td>
-              <td style="max-width:350px;">${d.message}</td>
-              <td style="color:var(--cyan);">${d.ip || '127.0.0.1'}</td>
-              <td style="color:var(--muted);">${new Date(d.createdAt).toLocaleString()}</td>
-            </tr>
-          `;
+          html += `<tr><td>${d.id}</td><td>${d.email}</td><td>⭐ ${d.rating}/5</td><td>${d.category}</td><td>${d.message}</td><td>${new Date(d.createdAt).toLocaleString()}</td></tr>`;
         });
-
-        html += `</tbody></table>`;
-        container.innerHTML = html;
+        html += '</tbody></table>'; container.innerHTML = html;
+      }
+      else if (activeTab === 'users') {
+        const filtered = usersData.filter(d => (d.email||'').toLowerCase().includes(q) || (d.name||'').toLowerCase().includes(q));
+        if (!filtered.length) { container.innerHTML = '<div class="empty-state">No registered users found.</div>'; return; }
+        let html = '<table><thead><tr><th>USER ID</th><th>NAME</th><th>EMAIL</th><th>ROLE</th><th>INSTITUTION</th><th>JOINED</th></tr></thead><tbody>';
+        filtered.forEach(d => {
+          html += `<tr><td>${d.id}</td><td>${d.name}</td><td>${d.email}</td><td>${d.role}</td><td>${d.institution}</td><td>${new Date(d.createdAt).toLocaleString()}</td></tr>`;
+        });
+        html += '</tbody></table>'; container.innerHTML = html;
+      }
+      else if (activeTab === 'contacts') {
+        const filtered = contactsData.filter(d => (d.email||'').toLowerCase().includes(q) || (d.message||'').toLowerCase().includes(q));
+        if (!filtered.length) { container.innerHTML = '<div class="empty-state">No contact inquiries found.</div>'; return; }
+        let html = '<table><thead><tr><th>ID</th><th>NAME</th><th>EMAIL</th><th>SUBJECT</th><th>MESSAGE</th><th>DATE</th></tr></thead><tbody>';
+        filtered.forEach(d => {
+          html += `<tr><td>${d.id}</td><td>${d.name}</td><td>${d.email}</td><td>${d.subject}</td><td>${d.message}</td><td>${new Date(d.createdAt).toLocaleString()}</td></tr>`;
+        });
+        html += '</tbody></table>'; container.innerHTML = html;
       }
     }
 
-    function refreshData() {
-      loadData();
-    }
-
     function exportCSV() {
-      const data = activeTab === 'waitlist' ? waitlistData : feedbackData;
-      if (data.length === 0) return alert('No data to export!');
-
-      const headers = Object.keys(data[0]);
-      let csv = headers.join(',') + '\n';
-
+      let data = activeTab === 'waitlist' ? waitlistData : (activeTab === 'feedback' ? feedbackData : (activeTab === 'users' ? usersData : contactsData));
+      if (!data.length) return alert('No data to export!');
+      const keys = Object.keys(data[0]);
+      let csv = keys.join(',') + '\n';
       data.forEach(row => {
-        const values = headers.map(h => `"${String(row[h] || '').replace(/"/g, '""')}"`);
-        csv += values.join(',') + '\n';
+        csv += keys.map(k => `"${String(row[k] || '').replace(/"/g, '""')}"`).join(',') + '\n';
       });
-
       const blob = new Blob([csv], { type: 'text/csv' });
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `munverse_${activeTab}_${Date.now()}.csv`;
-      a.click();
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+      a.download = `munverse_${activeTab}_export.csv`; a.click();
     }
 
-    // Auto-check auth on load
     loadData();
   </script>
 </body>

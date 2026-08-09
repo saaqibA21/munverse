@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MUNVERSE // AUTHENTICATION — LOGIN & SIGN UP</title>
+  <link rel="icon" type="image/png" href="/logo.png?v=2" />
+  <link rel="shortcut icon" type="image/png" href="/logo.png?v=2" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;0,800;1,400&family=Space+Grotesk:wght@500;700;900&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #05070c;
+      --panel: #0d111a;
+      --panel-light: #161c28;
+      --gold: #ffd700;
+      --cyan: #00f0ff;
+      --acid: #ccff00;
+      --crimson: #ff0055;
+      --white: #ffffff;
+      --muted: #8a96a8;
+      --border-gold: 3px solid #ffd700;
+      --border-cyan: 3px solid #00f0ff;
+      --border-acid: 3px solid #ccff00;
+      --shadow-gold: 6px 6px 0px #ffd700;
+      --shadow-cyan: 6px 6px 0px #00f0ff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg); color: var(--white);
+      font-family: 'Space Grotesk', sans-serif; cursor: crosshair; min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: space-between;
+      background-image: 
+        radial-gradient(rgba(0, 240, 255, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(255, 215, 0, 0.05) 1px, transparent 0);
+      background-size: 32px 32px;
+    }
+
+    #cursor-follower {
+      position: fixed; width: 28px; height: 28px; border: 2px solid var(--gold);
+      pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    #cursor-follower::after { content: ''; width: 4px; height: 4px; background: var(--cyan); }
+
+    .header-sticky {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(5, 7, 12, 0.96); backdrop-filter: blur(12px); border-bottom: var(--border-gold);
+    }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 32px; }
+    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .brand-logo-img { width: 44px; height: 44px; border: 2px solid var(--gold); box-shadow: 4px 4px 0px var(--cyan); object-fit: cover; }
+    .brand-title { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 900; color: var(--white); text-transform: uppercase; }
+    .brand-title span { color: var(--gold); background: var(--crimson); padding: 0 8px; }
+
+    .nav-actions { display: flex; align-items: center; gap: 14px; }
+    .nav-link {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 800;
+      color: var(--cyan); text-decoration: none; padding: 8px 14px; border: 2px solid var(--cyan);
+      background: var(--panel); box-shadow: 3px 3px 0px #000; transition: all 0.15s;
+    }
+    .nav-link:hover { background: var(--cyan); color: #000; }
+    .nav-link.active { background: var(--gold); color: #000; border-color: #000; box-shadow: 3px 3px 0px var(--cyan); }
+
+    .auth-container {
+      max-width: 520px; margin: 60px auto; padding: 0 20px; width: 100%;
+    }
+
+    .auth-card {
+      background: var(--panel); border: var(--border-gold); box-shadow: var(--shadow-cyan);
+      padding: 36px; position: relative;
+    }
+    .auth-card::before {
+      content: '[ DELEGATE AUTHENTICATION PORTAL ]';
+      position: absolute; top: -14px; left: 24px;
+      background: var(--gold); color: #000; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem; font-weight: 900; padding: 2px 10px; border: 2px solid #000;
+    }
+
+    .auth-tabs { display: flex; gap: 10px; margin-bottom: 28px; border-bottom: 2px solid var(--panel-light); padding-bottom: 12px; }
+    .auth-tab-btn {
+      flex: 1; background: transparent; border: 2px solid var(--muted); color: var(--white);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 800;
+      padding: 12px; cursor: pointer; text-transform: uppercase; transition: all 0.15s;
+    }
+    .auth-tab-btn.active { background: var(--acid); color: #000; border-color: #000; font-weight: 900; box-shadow: 3px 3px 0px var(--cyan); }
+
+    .form-group { margin-bottom: 18px; display: flex; flex-direction: column; gap: 6px; }
+    .form-label { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 800; color: var(--cyan); text-transform: uppercase; }
+    .form-input {
+      background: #000; border: 2px solid var(--muted); color: var(--white);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; padding: 14px; outline: none;
+    }
+    .form-input:focus { border-color: var(--cyan); }
+
+    .btn-submit {
+      width: 100%; background: var(--gold); color: #000; border: 3px solid #000;
+      font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 900; padding: 16px;
+      cursor: pointer; text-transform: uppercase; box-shadow: 4px 4px 0px var(--cyan); margin-top: 10px;
+    }
+    .btn-submit:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--acid); background: var(--acid); }
+
+    .error-msg {
+      background: rgba(255, 0, 85, 0.15); border: 2px solid var(--crimson); color: var(--crimson);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; padding: 12px; margin-bottom: 18px; display: none;
+    }
+    .success-msg {
+      background: rgba(204, 255, 0, 0.15); border: 2px solid var(--acid); color: var(--acid);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; padding: 12px; margin-bottom: 18px; display: none;
+    }
+
+    footer { border-top: var(--border-gold); background: #020306; padding: 40px 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .footer-brand { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 900; color: var(--gold); }
+    .footer-copy { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <div id="cursor-follower"></div>
+
+  <header class="header-sticky">
+    <nav>
+      <a href="/" class="brand">
+        <img src="logo.png" alt="MUNverse Logo" class="brand-logo-img" />
+        <div class="brand-title">MUN<span>VERSE</span></div>
+      </a>
+
+      <div class="nav-actions">
+        <a href="/" class="nav-link">🏠 HOME</a>
+        <a href="/lobby.html" class="nav-link">🌐 LOBBY</a>
+        <a href="/muntube.html" class="nav-link">🎬 MUNTUBE</a>
+        <a href="/chamber.html" class="nav-link">🏛️ CHAMBER</a>
+        <a href="/auth.html" class="nav-link active">🔑 LOGIN / SIGNUP</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab-btn active" id="tabLoginBtn" onclick="switchAuthTab('login')">LOG IN</button>
+        <button class="auth-tab-btn" id="tabSignupBtn" onclick="switchAuthTab('signup')">CREATE ACCOUNT</button>
+      </div>
+
+      <div id="authError" class="error-msg"></div>
+      <div id="authSuccess" class="success-msg"></div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+        <div class="form-group">
+          <label class="form-label">EMAIL ADDRESS</label>
+          <input type="email" id="loginEmail" class="form-input" placeholder="delegate@un.org" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">PASSWORD</label>
+          <input type="password" id="loginPassword" class="form-input" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn-submit" id="loginSubmitBtn">AUTHENTICATE & ENTER →</button>
+      </form>
+
+      <!-- SIGNUP FORM -->
+      <form id="signupForm" onsubmit="handleSignupSubmit(event)" style="display:none;">
+        <div class="form-group">
+          <label class="form-label">FULL DIPLOMATIC NAME</label>
+          <input type="text" id="signupName" class="form-input" placeholder="Ambassador Jane Doe" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">EMAIL ADDRESS</label>
+          <input type="email" id="signupEmail" class="form-input" placeholder="delegate@un.org" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">CREATE PASSWORD</label>
+          <input type="password" id="signupPassword" class="form-input" placeholder="Min. 6 characters" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">DEFAULT ROLE</label>
+          <select id="signupRole" class="form-input">
+            <option value="Delegate">Delegate (Speaker & Voter)</option>
+            <option value="Chair">Chair / Director</option>
+            <option value="Secretariat">Secretariat / Organizer</option>
+            <option value="Observer">Observer</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">INSTITUTION / SCHOOL</label>
+          <input type="text" id="signupInstitution" class="form-input" placeholder="e.g. Oxford Model UN Society" />
+        </div>
+        <button type="submit" class="btn-submit" id="signupSubmitBtn">CREATE DIPLOMAT ACCOUNT →</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-brand">MUNVERSE//</div>
+    <div class="footer-copy">© 2026 MUNVERSE PLATFORM. ALL RIGHTS RESERVED.</div>
+  </footer>
+
+  <script>
+    const follower = document.getElementById('cursor-follower');
+    document.addEventListener('mousemove', (e) => {
+      follower.style.left = e.clientX + 'px';
+      follower.style.top = e.clientY + 'px';
+    });
+
+    let currentMode = 'login';
+
+    function switchAuthTab(mode) {
+      currentMode = mode;
+      document.getElementById('tabLoginBtn').classList.toggle('active', mode === 'login');
+      document.getElementById('tabSignupBtn').classList.toggle('active', mode === 'signup');
+      document.getElementById('loginForm').style.display = mode === 'login' ? 'block' : 'none';
+      document.getElementById('signupForm').style.display = mode === 'signup' ? 'block' : 'none';
+      hideMessages();
+    }
+
+    function showError(msg) {
+      const el = document.getElementById('authError');
+      el.textContent = '⛔ ' + msg;
+      el.style.display = 'block';
+      document.getElementById('authSuccess').style.display = 'none';
+    }
+
+    function showSuccess(msg) {
+      const el = document.getElementById('authSuccess');
+      el.textContent = '✅ ' + msg;
+      el.style.display = 'block';
+      document.getElementById('authError').style.display = 'none';
+    }
+
+    function hideMessages() {
+      document.getElementById('authError').style.display = 'none';
+      document.getElementById('authSuccess').style.display = 'none';
+    }
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      hideMessages();
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          localStorage.setItem('munverseToken', data.token);
+          localStorage.setItem('munverseUser', JSON.stringify(data.user));
+          showSuccess('Authenticated! Redirecting to settings dashboard...');
+          setTimeout(() => { window.location.href = '/settings.html'; }, 1000);
+        } else {
+          showError(data.message || 'Login failed.');
+        }
+      } catch (err) {
+        showError('Network error. Please try again.');
+      }
+    }
+
+    async function handleSignupSubmit(e) {
+      e.preventDefault();
+      hideMessages();
+      const name = document.getElementById('signupName').value;
+      const email = document.getElementById('signupEmail').value;
+      const password = document.getElementById('signupPassword').value;
+      const role = document.getElementById('signupRole').value;
+      const institution = document.getElementById('signupInstitution').value;
+
+      try {
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, password, role, institution })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          localStorage.setItem('munverseToken', data.token);
+          localStorage.setItem('munverseUser', JSON.stringify(data.user));
+          showSuccess('Account created! Redirecting to settings dashboard...');
+          setTimeout(() => { window.location.href = '/settings.html'; }, 1000);
+        } else {
+          showError(data.message || 'Registration failed.');
+        }
+      } catch (err) {
+        showError('Network error. Please try again.');
+      }
+    }
+  </script>
+</body>
+</html>

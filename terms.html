@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MUNVERSE // TERMS OF SERVICE & CODE OF CONDUCT</title>
+  <link rel="icon" type="image/png" href="/logo.png?v=2" />
+  <link rel="shortcut icon" type="image/png" href="/logo.png?v=2" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;0,800;1,400&family=Space+Grotesk:wght@500;700;900&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #05070c;
+      --panel: #0d111a;
+      --panel-light: #161c28;
+      --gold: #ffd700;
+      --cyan: #00f0ff;
+      --acid: #ccff00;
+      --crimson: #ff0055;
+      --white: #ffffff;
+      --muted: #8a96a8;
+      --border-gold: 3px solid #ffd700;
+      --border-cyan: 3px solid #00f0ff;
+      --shadow-gold: 6px 6px 0px #ffd700;
+      --shadow-cyan: 6px 6px 0px #00f0ff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg); color: var(--white);
+      font-family: 'Space Grotesk', sans-serif; cursor: crosshair; min-height: 100vh;
+      background-image: 
+        radial-gradient(rgba(0, 240, 255, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(255, 215, 0, 0.05) 1px, transparent 0);
+      background-size: 32px 32px;
+    }
+
+    #cursor-follower {
+      position: fixed; width: 28px; height: 28px; border: 2px solid var(--gold);
+      pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    #cursor-follower::after { content: ''; width: 4px; height: 4px; background: var(--cyan); }
+
+    .header-sticky {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(5, 7, 12, 0.96); backdrop-filter: blur(12px); border-bottom: var(--border-gold);
+    }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 32px; }
+    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .brand-logo-img { width: 44px; height: 44px; border: 2px solid var(--gold); box-shadow: 4px 4px 0px var(--cyan); object-fit: cover; }
+    .brand-title { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 900; color: var(--white); text-transform: uppercase; }
+    .brand-title span { color: var(--gold); background: var(--crimson); padding: 0 8px; }
+
+    .nav-actions { display: flex; align-items: center; gap: 14px; }
+    .nav-link {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 800;
+      color: var(--cyan); text-decoration: none; padding: 8px 14px; border: 2px solid var(--cyan);
+      background: var(--panel); box-shadow: 3px 3px 0px #000; transition: all 0.15s;
+    }
+    .nav-link:hover { background: var(--cyan); color: #000; }
+
+    .container { max-width: 960px; margin: 40px auto; padding: 0 24px; }
+
+    .page-title {
+      font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 900;
+      text-transform: uppercase; line-height: 0.95; margin-bottom: 8px;
+    }
+    .page-title span { color: var(--gold); background: var(--crimson); padding: 0 8px; }
+    .page-sub { font-family: 'JetBrains Mono', monospace; color: var(--cyan); font-size: 0.9rem; margin-bottom: 40px; text-transform: uppercase; }
+
+    .legal-card {
+      background: var(--panel); border: var(--border-gold); box-shadow: var(--shadow-cyan);
+      padding: 40px; font-family: 'Space Grotesk', sans-serif; line-height: 1.7;
+    }
+    .legal-card h2 {
+      font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 900; color: var(--gold);
+      text-transform: uppercase; margin: 28px 0 12px; border-bottom: 2px solid var(--panel-light); padding-bottom: 6px;
+    }
+    .legal-card h2:first-child { margin-top: 0; }
+    .legal-card p { color: var(--muted); margin-bottom: 14px; font-size: 0.98rem; }
+    .legal-card ul { color: var(--muted); margin-left: 20px; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; font-size: 0.88rem; }
+    .legal-card li { margin-bottom: 6px; }
+
+    footer { border-top: var(--border-gold); background: #020306; padding: 40px 32px; margin-top: 80px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .footer-brand { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 900; color: var(--gold); }
+    .footer-copy { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <div id="cursor-follower"></div>
+
+  <header class="header-sticky">
+    <nav>
+      <a href="/" class="brand">
+        <img src="logo.png" alt="MUNverse Logo" class="brand-logo-img" />
+        <div class="brand-title">MUN<span>VERSE</span></div>
+      </a>
+
+      <div class="nav-actions">
+        <a href="/" class="nav-link">🏠 HOME</a>
+        <a href="/lobby.html" class="nav-link">🌐 LOBBY</a>
+        <a href="/muntube.html" class="nav-link">🎬 MUNTUBE</a>
+        <a href="/chamber.html" class="nav-link">🏛️ CHAMBER</a>
+        <a href="/terms.html" class="nav-link active">📜 TERMS</a>
+        <a href="/admin" class="nav-link">🔐 ADMIN</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1 class="page-title">TERMS OF <span>SERVICE</span></h1>
+    <div class="page-sub">> ENTERPRISE DIPLOMATIC RULES OF PROCEDURE & SERVICE AGREEMENT</div>
+
+    <div class="legal-card">
+      <h2>1. ACCEPTANCE OF TERMS</h2>
+      <p>By registering for an account, joining a live debate chamber, or creating a Model United Nations (MUN) simulation on MUNverse, you agree to be bound by these Terms of Service and Code of Conduct. If you do not agree to these terms, you may not access the platform.</p>
+
+      <h2>2. DIPLOMATIC CODE OF CONDUCT & DECORUM</h2>
+      <p>MUNverse is designed to provide an authentic, high-level diplomatic simulation platform. All participating delegates, chairs, and observers must adhere to standard diplomatic decorum:</p>
+      <ul>
+        <li>No hate speech, personal harassment, or discriminatory language during speeches or note-passing.</li>
+        <li>Respect Committee Chair rulings regarding speaking times, point recognitions, and room decorum.</li>
+        <li>Chairs reserve the right to strike gavels, mute delegates, or issue formal warnings for procedural violations.</li>
+      </ul>
+
+      <h2>3. LIVE WEBRTC RECORDING & MUNTUBE ARCHIVE CONSENT</h2>
+      <p>By entering a live committee chamber with your microphone or camera enabled, you explicitly grant MUNverse the non-exclusive right to stream, record, and publish your debate performance to the searchable MUNtube archive for educational and historical debate verification. Direct user video uploads are prohibited to maintain 100% authentic debate history.</p>
+
+      <h2>4. USER ACCOUNTS & SECURITY</h2>
+      <p>You are responsible for maintaining the confidentiality of your account credentials. Any activity originating from your account or IP address during live sessions remains your responsibility.</p>
+
+      <h2>5. INTELLECTUAL PROPERTY & WORKING PAPERS</h2>
+      <p>All resolutions, working papers, preambles, and clauses co-authored inside the live chamber become part of the public MUNverse committee archive upon voting and session closure.</p>
+
+      <h2>6. MODERATION & ACCOUNT SUSPENSION</h2>
+      <p>Secretariat administrators reserve the right to audit live chambers, review reported digital chits, and suspend accounts that engage in willful disruption or abusive behavior.</p>
+
+      <h2>7. CONTACT SECRETARIAT</h2>
+      <p>For questions regarding these terms, contact the MUNverse Secretariat Desk via our <a href="/contact.html" style="color:var(--cyan);">Support Desk</a>.</p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-brand">MUNVERSE//</div>
+    <div class="footer-copy">© 2026 MUNVERSE PLATFORM. ALL RIGHTS RESERVED.</div>
+  </footer>
+
+  <script>
+    const follower = document.getElementById('cursor-follower');
+    document.addEventListener('mousemove', (e) => {
+      follower.style.left = e.clientX + 'px';
+      follower.style.top = e.clientY + 'px';
+    });
+  </script>
+</body>
+</html>

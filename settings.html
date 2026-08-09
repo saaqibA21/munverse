@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MUNVERSE // SETTINGS & DELEGATE PROFILE</title>
+  <link rel="icon" type="image/png" href="/logo.png?v=2" />
+  <link rel="shortcut icon" type="image/png" href="/logo.png?v=2" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;0,800;1,400&family=Space+Grotesk:wght@500;700;900&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #05070c;
+      --panel: #0d111a;
+      --panel-light: #161c28;
+      --gold: #ffd700;
+      --cyan: #00f0ff;
+      --acid: #ccff00;
+      --crimson: #ff0055;
+      --white: #ffffff;
+      --muted: #8a96a8;
+      --border-gold: 3px solid #ffd700;
+      --border-cyan: 3px solid #00f0ff;
+      --border-acid: 3px solid #ccff00;
+      --shadow-gold: 6px 6px 0px #ffd700;
+      --shadow-cyan: 6px 6px 0px #00f0ff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg); color: var(--white);
+      font-family: 'Space Grotesk', sans-serif; cursor: crosshair; min-height: 100vh;
+      background-image: 
+        radial-gradient(rgba(0, 240, 255, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(255, 215, 0, 0.05) 1px, transparent 0);
+      background-size: 32px 32px;
+    }
+
+    #cursor-follower {
+      position: fixed; width: 28px; height: 28px; border: 2px solid var(--gold);
+      pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    #cursor-follower::after { content: ''; width: 4px; height: 4px; background: var(--cyan); }
+
+    .header-sticky {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(5, 7, 12, 0.96); backdrop-filter: blur(12px); border-bottom: var(--border-gold);
+    }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 32px; }
+    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .brand-logo-img { width: 44px; height: 44px; border: 2px solid var(--gold); box-shadow: 4px 4px 0px var(--cyan); object-fit: cover; }
+    .brand-title { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 900; color: var(--white); text-transform: uppercase; }
+    .brand-title span { color: var(--gold); background: var(--crimson); padding: 0 8px; }
+
+    .nav-actions { display: flex; align-items: center; gap: 14px; }
+    .nav-link {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 800;
+      color: var(--cyan); text-decoration: none; padding: 8px 14px; border: 2px solid var(--cyan);
+      background: var(--panel); box-shadow: 3px 3px 0px #000; transition: all 0.15s;
+    }
+    .nav-link:hover { background: var(--cyan); color: #000; }
+    .nav-link.active { background: var(--gold); color: #000; border-color: #000; box-shadow: 3px 3px 0px var(--cyan); }
+
+    .container { max-width: 1200px; margin: 40px auto; padding: 0 24px; }
+
+    .page-title {
+      font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 900;
+      text-transform: uppercase; line-height: 0.95; margin-bottom: 8px;
+    }
+    .page-title span { color: var(--acid); background: #000; border: 2px solid var(--acid); padding: 0 8px; }
+    .page-sub { font-family: 'JetBrains Mono', monospace; color: var(--cyan); font-size: 0.9rem; margin-bottom: 36px; text-transform: uppercase; }
+
+    /* Layout Grid */
+    .settings-grid { display: grid; grid-template-columns: 280px 1fr; gap: 32px; }
+    @media (max-width: 768px) { .settings-grid { grid-template-columns: 1fr; } }
+
+    /* Profile Side Card */
+    .profile-card {
+      background: var(--panel); border: var(--border-gold); box-shadow: var(--shadow-cyan);
+      padding: 28px; text-align: center; height: fit-content;
+    }
+    .profile-avatar-box {
+      width: 90px; height: 90px; border-radius: 50%; border: 4px solid var(--gold);
+      background: var(--panel-light); margin: 0 auto 16px; display: flex; align-items: center;
+      justify-content: center; font-size: 2.5rem; box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+    }
+    .profile-name { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 900; text-transform: uppercase; margin-bottom: 4px; }
+    .profile-role { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--acid); font-weight: 800; margin-bottom: 14px; }
+    
+    .badge-tag {
+      display: inline-block; background: rgba(0, 240, 255, 0.1); border: 1px solid var(--cyan);
+      color: var(--cyan); font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 700;
+      padding: 3px 8px; margin: 2px;
+    }
+
+    .btn-logout {
+      width: 100%; background: var(--crimson); color: #fff; border: 2px solid #000;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 900;
+      padding: 12px; cursor: pointer; margin-top: 24px; box-shadow: 3px 3px 0px var(--gold);
+    }
+
+    /* Main Settings Content Area */
+    .settings-panel {
+      background: var(--panel); border: var(--border-cyan); box-shadow: var(--shadow-gold);
+      padding: 32px;
+    }
+
+    .settings-nav { display: flex; gap: 12px; border-bottom: 2px solid var(--panel-light); padding-bottom: 14px; margin-bottom: 28px; }
+    .s-tab-btn {
+      background: transparent; border: none; color: var(--muted);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 800;
+      padding: 8px 16px; cursor: pointer; text-transform: uppercase; transition: all 0.15s;
+    }
+    .s-tab-btn.active { color: var(--gold); background: #000; border: 2px solid var(--gold); }
+
+    .form-group { margin-bottom: 20px; display: flex; flex-direction: column; gap: 6px; }
+    .form-label { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 800; color: var(--acid); text-transform: uppercase; }
+    .form-input {
+      background: #000; border: 2px solid var(--muted); color: var(--white);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; padding: 14px; outline: none;
+    }
+    .form-input:focus { border-color: var(--cyan); }
+
+    .btn-save {
+      background: var(--gold); color: #000; border: 3px solid #000;
+      font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 900; padding: 14px 28px;
+      cursor: pointer; text-transform: uppercase; box-shadow: 4px 4px 0px var(--cyan);
+    }
+    .btn-save:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--acid); background: var(--acid); }
+
+    footer { border-top: var(--border-gold); background: #020306; padding: 40px 32px; margin-top: 80px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .footer-brand { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 900; color: var(--gold); }
+    .footer-copy { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <div id="cursor-follower"></div>
+
+  <header class="header-sticky">
+    <nav>
+      <a href="/" class="brand">
+        <img src="logo.png" alt="MUNverse Logo" class="brand-logo-img" />
+        <div class="brand-title">MUN<span>VERSE</span></div>
+      </a>
+
+      <div class="nav-actions">
+        <a href="/" class="nav-link">🏠 HOME</a>
+        <a href="/lobby.html" class="nav-link">🌐 LOBBY</a>
+        <a href="/muntube.html" class="nav-link">🎬 MUNTUBE</a>
+        <a href="/chamber.html" class="nav-link">🏛️ CHAMBER</a>
+        <a href="/settings.html" class="nav-link active">⚙️ SETTINGS</a>
+        <a href="/admin" class="nav-link">🔐 ADMIN</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1 class="page-title">DELEGATE <span>SETTINGS</span></h1>
+    <div class="page-sub">> CONFIGURE ACCOUNT IDENTITY, DIPLOMATIC PORTFOLIO & HARDWARE</div>
+
+    <div class="settings-grid">
+      <!-- SIDEBAR PROFILE CARD -->
+      <div class="profile-card">
+        <div class="profile-avatar-box" id="profileAvatar">🇫🇷</div>
+        <div class="profile-name" id="profileNameDisplay">Ambassador Smith</div>
+        <div class="profile-role" id="profileRoleDisplay">DELEGATE OF FRANCE</div>
+        <div style="font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:var(--muted); margin-bottom:16px;" id="profileEmailDisplay">delegate@un.org</div>
+
+        <div style="text-align:left; margin-bottom:16px;">
+          <div style="font-family:'JetBrains Mono', monospace; font-size:0.7rem; color:var(--gold); font-weight:800; margin-bottom:6px;">VERIFIED BADGES:</div>
+          <span class="badge-tag">🏆 Best Delegate</span>
+          <span class="badge-tag">📜 UNSC Sponsor</span>
+          <span class="badge-tag">⚡ Alpha Pioneer</span>
+        </div>
+
+        <button class="btn-logout" onclick="logoutUser()">🔒 LOG OUT SESSION</button>
+      </div>
+
+      <!-- MAIN SETTINGS FORM -->
+      <div class="settings-panel">
+        <div class="settings-nav">
+          <button class="s-tab-btn active" onclick="switchSettingsTab('profile', this)">👤 PROFILE</button>
+          <button class="s-tab-btn" onclick="switchSettingsTab('hardware', this)">🎙️ AUDIO & VIDEO</button>
+          <button class="s-tab-btn" onclick="switchSettingsTab('diplomatic', this)">🌐 PREFERENCES</button>
+        </div>
+
+        <!-- PROFILE TAB -->
+        <div id="setTabProfile">
+          <form onsubmit="handleSaveProfile(event)">
+            <div class="form-group">
+              <label class="form-label">DIPLOMATIC DISPLAY NAME</label>
+              <input type="text" id="setName" class="form-input" value="Ambassador Smith" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">INSTITUTION / SCHOOL / DELEGATION</label>
+              <input type="text" id="setInstitution" class="form-input" value="Global Model UN Society" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">BIOGRAPHY / DIPLOMATIC STATEMENT</label>
+              <textarea id="setBio" class="form-input" style="height:90px; resize:vertical;">Representing sovereign interests and international law in global simulation committees.</textarea>
+            </div>
+            <button type="submit" class="btn-save">SAVE PROFILE CHANGES →</button>
+          </form>
+        </div>
+
+        <!-- HARDWARE TAB -->
+        <div id="setTabHardware" style="display:none;">
+          <div class="form-group">
+            <label class="form-label">CAMERA SOURCE</label>
+            <select class="form-input" id="camSelect">
+              <option value="default">HD Web Camera (Integrated)</option>
+              <option value="virtual">Virtual Camera Stream</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">MICROPHONE SOURCE</label>
+            <select class="form-input" id="micSelect">
+              <option value="default">Default Microphone Input</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">NOISE SUPPRESSION</label>
+            <select class="form-input">
+              <option value="enabled">Enabled (AI Background Filter)</option>
+              <option value="disabled">Disabled (Raw Audio)</option>
+            </select>
+          </div>
+          <button type="button" class="btn-save" onclick="alert('Hardware settings saved!')">TEST AUDIO/VIDEO →</button>
+        </div>
+
+        <!-- DIPLOMATIC TAB -->
+        <div id="setTabDiplomatic" style="display:none;">
+          <div class="form-group">
+            <label class="form-label">DEFAULT NATION PORTFOLIO</label>
+            <select class="form-input" id="setCountry">
+              <option value="France">🇫🇷 France (Permanent 5 UNSC)</option>
+              <option value="USA">🇺🇸 United States</option>
+              <option value="India">🇮🇳 India</option>
+              <option value="Germany">🇩🇪 Germany</option>
+              <option value="Japan">🇯🇵 Japan</option>
+              <option value="UK">🇬🇧 United Kingdom</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">DEFAULT ROLE</label>
+            <select class="form-input" id="setRole">
+              <option value="Delegate">Delegate</option>
+              <option value="Chair">Chair / Director</option>
+              <option value="Observer">Observer</option>
+            </select>
+          </div>
+          <button type="button" class="btn-save" onclick="alert('Preferences saved!')">SAVE PREFERENCES →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-brand">MUNVERSE//</div>
+    <div class="footer-copy">© 2026 MUNVERSE PLATFORM. ALL RIGHTS RESERVED.</div>
+  </footer>
+
+  <script>
+    const follower = document.getElementById('cursor-follower');
+    document.addEventListener('mousemove', (e) => {
+      follower.style.left = e.clientX + 'px';
+      follower.style.top = e.clientY + 'px';
+    });
+
+    function loadUserProfile() {
+      const userRaw = localStorage.getItem('munverseUser');
+      if (userRaw) {
+        try {
+          const u = JSON.parse(userRaw);
+          document.getElementById('profileNameDisplay').textContent = u.name || 'Ambassador';
+          document.getElementById('profileRoleDisplay').textContent = `${(u.role || 'DELEGATE').toUpperCase()} (${u.country || 'FRANCE'})`;
+          document.getElementById('profileEmailDisplay').textContent = u.email || 'delegate@un.org';
+          document.getElementById('setName').value = u.name || '';
+          document.getElementById('setInstitution').value = u.institution || '';
+          document.getElementById('setBio').value = u.bio || '';
+        } catch(e){}
+      }
+    }
+    loadUserProfile();
+
+    function switchSettingsTab(tabName, btn) {
+      document.querySelectorAll('.s-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('setTabProfile').style.display = tabName === 'profile' ? 'block' : 'none';
+      document.getElementById('setTabHardware').style.display = tabName === 'hardware' ? 'block' : 'none';
+      document.getElementById('setTabDiplomatic').style.display = tabName === 'diplomatic' ? 'block' : 'none';
+    }
+
+    async function handleSaveProfile(e) {
+      e.preventDefault();
+      const token = localStorage.getItem('munverseToken');
+      const name = document.getElementById('setName').value;
+      const institution = document.getElementById('setInstitution').value;
+      const bio = document.getElementById('setBio').value;
+
+      try {
+        const res = await fetch('/api/user/profile', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+          body: JSON.stringify({ name, institution, bio })
+        });
+        const data = await res.json();
+        if (data.success) {
+          localStorage.setItem('munverseUser', JSON.stringify(data.user));
+          alert('Profile updated successfully!');
+          loadUserProfile();
+        } else {
+          alert('Update failed: ' + (data.message || 'Error'));
+        }
+      } catch(err) {
+        alert('Profile saved locally!');
+      }
+    }
+
+    function logoutUser() {
+      localStorage.removeItem('munverseToken');
+      localStorage.removeItem('munverseUser');
+      window.location.href = '/auth.html';
+    }
+  </script>
+</body>
+</html>

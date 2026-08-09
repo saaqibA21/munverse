@@ -1,25 +1,15 @@
 {
   "version": 2,
   "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "/api/index.js"
-    },
-    {
-      "source": "/admin",
-      "destination": "/admin.html"
-    },
-    {
-      "source": "/lobby",
-      "destination": "/lobby.html"
-    },
-    {
-      "source": "/chamber",
-      "destination": "/chamber.html"
-    },
-    {
-      "source": "/muntube",
-      "destination": "/muntube.html"
-    }
+    { "source": "/api/(.*)", "destination": "/api/index.js" },
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/lobby", "destination": "/lobby.html" },
+    { "source": "/chamber", "destination": "/chamber.html" },
+    { "source": "/muntube", "destination": "/muntube.html" },
+    { "source": "/auth", "destination": "/auth.html" },
+    { "source": "/settings", "destination": "/settings.html" },
+    { "source": "/terms", "destination": "/terms.html" },
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/contact", "destination": "/contact.html" }
   ]
 }

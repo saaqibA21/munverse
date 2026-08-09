@@ -4,6 +4,7 @@ const { Server } = require('socket.io');
 const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const app = express();
 const server = http.createServer(app);
@@ -24,12 +25,20 @@ app.use(express.urlencoded({ extended: true }));
 
 // Data Directory Setup
 const DATA_DIR = path.join(__dirname, 'data');
+const USERS_FILE = path.join(DATA_DIR, 'users.json');
 const WAITLIST_FILE = path.join(DATA_DIR, 'waitlist.json');
 const FEEDBACK_FILE = path.join(DATA_DIR, 'feedback.json');
 const ARCHIVE_FILE = path.join(DATA_DIR, 'archive.json');
+const CONTACT_FILE = path.join(DATA_DIR, 'contact.json');
+const LOGS_FILE = path.join(DATA_DIR, 'request_logs.json');
 
 if (!fs.existsSync(DATA_DIR)) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
+}
+
+// Helper: Hash password
+function hashPassword(password) {
+  return crypto.createHash('sha256').update(password + 'MUNVERSE_SALT_2026').digest('hex');
 }
 
 // Data Storage Helpers
@@ -55,7 +64,7 @@ function writeData(filePath, data) {
   }
 }
 
-// Admin Auth Middleware
+// Auth Middleware
 function requireAdminAuth(req, res, next) {
   const authHeader = req.headers['x-admin-password'] || req.headers['authorization'] || req.query.password;
   if (!authHeader || authHeader !== ADMIN_PASSWORD) {
@@ -67,7 +76,177 @@ function requireAdminAuth(req, res, next) {
 // Serve Static Frontend Files
 app.use(express.static(__dirname));
 
-// API Endpoint: Admin Password Login Verification
+// =========================================================================
+// AUTHENTICATION & USER MANAGEMENT API
+// =========================================================================
+
+// POST /api/auth/register
+app.post('/api/auth/register', (req, res) => {
+  const { name, email, password, role, country, institution } = req.body;
+
+  if (!name || !email || !password) {
+    return res.status(400).json({ success: false, message: 'Name, email, and password are required.' });
+  }
+
+  if (!email.includes('@')) {
+    return res.status(400).json({ success: false, message: 'Invalid email address.' });
+  }
+
+  if (password.length < 6) {
+    return res.status(400).json({ success: false, message: 'Password must be at least 6 characters long.' });
+  }
+
+  const users = readData(USERS_FILE);
+  const normalizedEmail = email.toLowerCase().trim();
+
+  const existing = users.find(u => u.email === normalizedEmail);
+  if (existing) {
+    return res.status(400).json({ success: false, message: 'An account with this email already exists.' });
+  }
+
+  const token = 'MNT-' + crypto.randomBytes(16).toString('hex');
+  const newUser = {
+    id: 'USR-' + Date.now().toString(36) + '-' + Math.random().toString(36).substring(2, 5),
+    name: name.trim(),
+    email: normalizedEmail,
+    passwordHash: hashPassword(password),
+    token: token,
+    role: role || 'Delegate',
+    country: country || 'France',
+    institution: institution || 'Global MUN Society',
+    bio: 'Diplomat & Model UN Participant on MUNverse.',
+    badges: ['Verifiable Diplomat', 'Early Alpha Access'],
+    stats: { debatesAttended: 1, speechesGiven: 3, resolutionsPassed: 1 },
+    createdAt: new Date().toISOString()
+  };
+
+  users.push(newUser);
+  writeData(USERS_FILE, users);
+
+  // Sanitized user object without passwordHash
+  const { passwordHash, ...userProfile } = newUser;
+
+  return res.status(201).json({
+    success: true,
+    message: 'Account created successfully!',
+    token: token,
+    user: userProfile
+  });
+});
+
+// POST /api/auth/login
+app.post('/api/auth/login', (req, res) => {
+  const { email, password } = req.body;
+
+  if (!email || !password) {
+    return res.status(400).json({ success: false, message: 'Email and password are required.' });
+  }
+
+  const users = readData(USERS_FILE);
+  const normalizedEmail = email.toLowerCase().trim();
+  const pwdHash = hashPassword(password);
+
+  const user = users.find(u => u.email === normalizedEmail && u.passwordHash === pwdHash);
+  if (!user) {
+    return res.status(401).json({ success: false, message: 'Invalid email or password.' });
+  }
+
+  // Update session token
+  const token = 'MNT-' + crypto.randomBytes(16).toString('hex');
+  user.token = token;
+  writeData(USERS_FILE, users);
+
+  const { passwordHash, ...userProfile } = user;
+
+  return res.json({
+    success: true,
+    message: 'Login successful!',
+    token: token,
+    user: userProfile
+  });
+});
+
+// GET /api/auth/me
+app.get('/api/auth/me', (req, res) => {
+  const token = req.headers['authorization']?.replace('Bearer ', '') || req.query.token;
+  if (!token) {
+    return res.status(401).json({ success: false, message: 'No authorization token provided.' });
+  }
+
+  const users = readData(USERS_FILE);
+  const user = users.find(u => u.token === token);
+  if (!user) {
+    return res.status(401).json({ success: false, message: 'Invalid or expired token.' });
+  }
+
+  const { passwordHash, ...userProfile } = user;
+  return res.json({ success: true, user: userProfile });
+});
+
+// POST /api/user/profile (Update Profile)
+app.post('/api/user/profile', (req, res) => {
+  const token = req.headers['authorization']?.replace('Bearer ', '') || req.body.token;
+  if (!token) {
+    return res.status(401).json({ success: false, message: 'Authorization required.' });
+  }
+
+  const users = readData(USERS_FILE);
+  const user = users.find(u => u.token === token);
+  if (!user) {
+    return res.status(401).json({ success: false, message: 'User session not found.' });
+  }
+
+  const { name, role, country, institution, bio } = req.body;
+  if (name) user.name = name.trim();
+  if (role) user.role = role;
+  if (country) user.country = country;
+  if (institution) user.institution = institution.trim();
+  if (bio !== undefined) user.bio = bio.trim();
+
+  writeData(USERS_FILE, users);
+
+  const { passwordHash, ...userProfile } = user;
+  return res.json({ success: true, message: 'Profile updated successfully!', user: userProfile });
+});
+
+// =========================================================================
+// CONTACT & SUPPORT DESK API
+// =========================================================================
+
+app.post('/api/contact', (req, res) => {
+  const { name, email, subject, message } = req.body;
+
+  if (!name || !email || !message) {
+    return res.status(400).json({ success: false, message: 'Name, email, and message are required.' });
+  }
+
+  const contacts = readData(CONTACT_FILE);
+  const newContact = {
+    id: 'CNT-' + Date.now().toString(36),
+    name: name.trim(),
+    email: email.toLowerCase().trim(),
+    subject: subject || 'General Inquiry',
+    message: message.trim(),
+    createdAt: new Date().toISOString(),
+    ip: req.headers['x-forwarded-for'] || req.socket.remoteAddress || '127.0.0.1'
+  };
+
+  contacts.push(newContact);
+  writeData(CONTACT_FILE, contacts);
+
+  console.log(`[CONTACT NEW] From: ${newContact.name} (${newContact.email}) | Subject: ${newContact.subject}`);
+
+  return res.status(201).json({
+    success: true,
+    message: 'Thank you for contacting the MUNverse Secretariat! We will respond within 24 hours.'
+  });
+});
+
+// =========================================================================
+// WAITLIST, FEEDBACK, STATS & ARCHIVE API
+// =========================================================================
+
+// Admin Password Login Check
 app.post('/api/admin/login', (req, res) => {
   const { password } = req.body;
   if (password === ADMIN_PASSWORD) {
@@ -77,7 +256,7 @@ app.post('/api/admin/login', (req, res) => {
   }
 });
 
-// API Endpoint: Submit Waitlist
+// Submit Waitlist
 app.post('/api/waitlist', (req, res) => {
   const clientIp = req.headers['x-forwarded-for'] || req.socket.remoteAddress || '127.0.0.1';
   const { email, role, preferredCountry } = req.body;
@@ -114,7 +293,7 @@ app.post('/api/waitlist', (req, res) => {
   return res.status(201).json({ success: true, message: 'Access granted!', totalCount: waitlist.length, entry: newEntry });
 });
 
-// API Endpoint: Submit Feedback
+// Submit Feedback
 app.post('/api/feedback', (req, res) => {
   const clientIp = req.headers['x-forwarded-for'] || req.socket.remoteAddress || '127.0.0.1';
   const { email, rating, category, message, userRole } = req.body;
@@ -141,7 +320,7 @@ app.post('/api/feedback', (req, res) => {
   return res.status(201).json({ success: true, message: 'Thank you for your feedback!', totalCount: feedbackList.length, entry: newFeedback });
 });
 
-// API Endpoint: Debate Archive (MUNtube)
+// Debate Archive (MUNtube)
 app.get('/api/archive', (req, res) => {
   const archives = readData(ARCHIVE_FILE);
   return res.json({ success: true, count: archives.length, data: archives });
@@ -164,15 +343,17 @@ app.post('/api/archive', (req, res) => {
   return res.status(201).json({ success: true, entry: newArchive });
 });
 
-// API Endpoint: Get Platform Stats (Public)
+// Platform Stats
 app.get('/api/stats', (req, res) => {
   const waitlist = readData(WAITLIST_FILE);
   const feedbackList = readData(FEEDBACK_FILE);
+  const users = readData(USERS_FILE);
   return res.json({
     success: true,
     waitlistCount: 2940 + waitlist.length,
     rawWaitlistCount: waitlist.length,
-    feedbackCount: feedbackList.length
+    feedbackCount: feedbackList.length,
+    userCount: users.length
   });
 });
 
@@ -187,12 +368,24 @@ app.get('/api/admin/feedback', requireAdminAuth, (req, res) => {
   res.json({ success: true, count: feedbackList.length, data: feedbackList });
 });
 
-// Real-Time Socket.io Live Chamber Engine
+app.get('/api/admin/users', requireAdminAuth, (req, res) => {
+  const users = readData(USERS_FILE);
+  const sanitized = users.map(({ passwordHash, ...u }) => u);
+  res.json({ success: true, count: users.length, data: sanitized });
+});
+
+app.get('/api/admin/contacts', requireAdminAuth, (req, res) => {
+  const contacts = readData(CONTACT_FILE);
+  res.json({ success: true, count: contacts.length, data: contacts });
+});
+
+// =========================================================================
+// REAL-TIME SOCKET.IO CHAMBER ENGINE
+// =========================================================================
+
 const activeChambers = {};
 
 io.on('connection', (socket) => {
-  console.log(`[SOCKET CONNECTED] ID: ${socket.id}`);
-
   socket.on('join_chamber', ({ roomId, delegateName, countryCode, countryName, role }) => {
     socket.join(roomId);
     if (!activeChambers[roomId]) {
@@ -200,9 +393,7 @@ io.on('connection', (socket) => {
     }
     const delegate = { socketId: socket.id, delegateName, countryCode, countryName, role };
     activeChambers[roomId].delegates.push(delegate);
-
     io.to(roomId).emit('chamber_updated', activeChambers[roomId]);
-    console.log(`[CHAMBER JOINED] ${delegateName} (${countryName}) -> Room ${roomId}`);
   });
 
   socket.on('gavel_strike', ({ roomId }) => {
@@ -221,26 +412,26 @@ io.on('connection', (socket) => {
     io.to(roomId).emit('vote_recorded', { vote, countryCode });
   });
 
-  socket.on('disconnect', () => {
-    console.log(`[SOCKET DISCONNECTED] ID: ${socket.id}`);
-  });
+  socket.on('disconnect', () => {});
 });
 
-// Admin Dashboard & Frontend Routes
+// Page Routing Shortcuts
 app.get('/admin', (req, res) => res.sendFile(path.join(__dirname, 'admin.html')));
 app.get('/lobby', (req, res) => res.sendFile(path.join(__dirname, 'lobby.html')));
 app.get('/chamber', (req, res) => res.sendFile(path.join(__dirname, 'chamber.html')));
 app.get('/muntube', (req, res) => res.sendFile(path.join(__dirname, 'muntube.html')));
+app.get('/settings', (req, res) => res.sendFile(path.join(__dirname, 'settings.html')));
+app.get('/terms', (req, res) => res.sendFile(path.join(__dirname, 'terms.html')));
+app.get('/privacy', (req, res) => res.sendFile(path.join(__dirname, 'privacy.html')));
+app.get('/contact', (req, res) => res.sendFile(path.join(__dirname, 'contact.html')));
+app.get('/auth', (req, res) => res.sendFile(path.join(__dirname, 'auth.html')));
 
 app.get('*', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 
 // Start Server
 server.listen(PORT, () => {
   console.log(`\n==================================================`);
-  console.log(`🚀 MUNverse Server running on http://localhost:${PORT}`);
-  console.log(`🏛️ Lobby: http://localhost:${PORT}/lobby.html`);
-  console.log(`🏛️ Chamber: http://localhost:${PORT}/chamber.html`);
-  console.log(`🎬 MUNtube: http://localhost:${PORT}/muntube.html`);
+  console.log(`🚀 MUNverse Enterprise Server running on http://localhost:${PORT}`);
   console.log(`🔑 Admin Password: ${ADMIN_PASSWORD}`);
   console.log(`==================================================\n`);
 });

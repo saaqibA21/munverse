@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const app = express();
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'munverse2026';
@@ -14,14 +15,22 @@ app.use(express.urlencoded({ extended: true }));
 // Storage Paths - Use /tmp on Vercel serverless environment
 const isVercel = process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME;
 const DATA_DIR = isVercel ? '/tmp/data' : path.join(__dirname, '../data');
+const USERS_FILE = path.join(DATA_DIR, 'users.json');
 const WAITLIST_FILE = path.join(DATA_DIR, 'waitlist.json');
 const FEEDBACK_FILE = path.join(DATA_DIR, 'feedback.json');
 const ARCHIVE_FILE = path.join(DATA_DIR, 'archive.json');
+const CONTACT_FILE = path.join(DATA_DIR, 'contact.json');
 
 // Global In-Memory Fallbacks for Serverless Instances
+let inMemoryUsers = [];
 let inMemoryWaitlist = [];
 let inMemoryFeedback = [];
 let inMemoryArchive = [];
+let inMemoryContact = [];
+
+function hashPassword(password) {
+  return crypto.createHash('sha256').update(password + 'MUNVERSE_SALT_2026').digest('hex');
+}
 
 function readData(filePath, memoryArray) {
   try {
@@ -42,7 +51,6 @@ function writeData(filePath, data) {
   } catch (err) {}
 }
 
-// Admin Auth Middleware
 function requireAdminAuth(req, res, next) {
   const authHeader = req.headers['x-admin-password'] || req.headers['authorization'] || req.query.password;
   if (!authHeader || authHeader !== ADMIN_PASSWORD) {
@@ -50,6 +58,111 @@ function requireAdminAuth(req, res, next) {
   }
   next();
 }
+
+// POST /api/auth/register
+app.post('/api/auth/register', (req, res) => {
+  const { name, email, password, role, country, institution } = req.body;
+  if (!name || !email || !password) {
+    return res.status(400).json({ success: false, message: 'Name, email, and password required.' });
+  }
+  if (!email.includes('@')) {
+    return res.status(400).json({ success: false, message: 'Invalid email address.' });
+  }
+
+  let users = readData(USERS_FILE, inMemoryUsers);
+  const normalizedEmail = email.toLowerCase().trim();
+
+  if (users.find(u => u.email === normalizedEmail)) {
+    return res.status(400).json({ success: false, message: 'An account with this email already exists.' });
+  }
+
+  const token = 'MNT-' + crypto.randomBytes(16).toString('hex');
+  const newUser = {
+    id: 'USR-' + Date.now().toString(36),
+    name: name.trim(),
+    email: normalizedEmail,
+    passwordHash: hashPassword(password),
+    token: token,
+    role: role || 'Delegate',
+    country: country || 'France',
+    institution: institution || 'Global MUN Society',
+    bio: 'Diplomat & Model UN Participant on MUNverse.',
+    badges: ['Verifiable Diplomat', 'Early Alpha Access'],
+    createdAt: new Date().toISOString()
+  };
+
+  users.push(newUser);
+  inMemoryUsers = users;
+  writeData(USERS_FILE, users);
+
+  const { passwordHash, ...userProfile } = newUser;
+  return res.status(201).json({ success: true, message: 'Account created successfully!', token, user: userProfile });
+});
+
+// POST /api/auth/login
+app.post('/api/auth/login', (req, res) => {
+  const { email, password } = req.body;
+  if (!email || !password) {
+    return res.status(400).json({ success: false, message: 'Email and password required.' });
+  }
+
+  let users = readData(USERS_FILE, inMemoryUsers);
+  const normalizedEmail = email.toLowerCase().trim();
+  const pwdHash = hashPassword(password);
+
+  const user = users.find(u => u.email === normalizedEmail && u.passwordHash === pwdHash);
+  if (!user) {
+    return res.status(401).json({ success: false, message: 'Invalid email or password.' });
+  }
+
+  const token = 'MNT-' + crypto.randomBytes(16).toString('hex');
+  user.token = token;
+  writeData(USERS_FILE, users);
+
+  const { passwordHash, ...userProfile } = user;
+  return res.json({ success: true, message: 'Login successful!', token, user: userProfile });
+});
+
+// GET /api/auth/me
+app.get('/api/auth/me', (req, res) => {
+  const token = req.headers['authorization']?.replace('Bearer ', '') || req.query.token;
+  if (!token) {
+    return res.status(401).json({ success: false, message: 'No authorization token provided.' });
+  }
+
+  let users = readData(USERS_FILE, inMemoryUsers);
+  const user = users.find(u => u.token === token);
+  if (!user) {
+    return res.status(401).json({ success: false, message: 'Invalid token.' });
+  }
+
+  const { passwordHash, ...userProfile } = user;
+  return res.json({ success: true, user: userProfile });
+});
+
+// POST /api/contact
+app.post('/api/contact', (req, res) => {
+  const { name, email, subject, message } = req.body;
+  if (!name || !email || !message) {
+    return res.status(400).json({ success: false, message: 'Name, email, and message required.' });
+  }
+
+  let contacts = readData(CONTACT_FILE, inMemoryContact);
+  const newContact = {
+    id: 'CNT-' + Date.now().toString(36),
+    name: name.trim(),
+    email: email.toLowerCase().trim(),
+    subject: subject || 'General Inquiry',
+    message: message.trim(),
+    createdAt: new Date().toISOString()
+  };
+
+  contacts.push(newContact);
+  inMemoryContact = contacts;
+  writeData(CONTACT_FILE, contacts);
+
+  return res.status(201).json({ success: true, message: 'Message sent to Secretariat!' });
+});
 
 // Admin Login Check
 app.post('/api/admin/login', (req, res) => {
@@ -71,8 +184,7 @@ app.post('/api/waitlist', (req, res) => {
   let waitlist = readData(WAITLIST_FILE, inMemoryWaitlist);
   const normalizedEmail = email.toLowerCase().trim();
 
-  const existing = waitlist.find(e => e.email === normalizedEmail);
-  if (existing) {
+  if (waitlist.find(e => e.email === normalizedEmail)) {
     return res.json({ success: true, alreadyRegistered: true, message: 'You are already registered!', totalCount: waitlist.length });
   }
 
@@ -81,8 +193,7 @@ app.post('/api/waitlist', (req, res) => {
     email: normalizedEmail,
     role: role || 'Delegate',
     preferredCountry: preferredCountry || 'General',
-    createdAt: new Date().toISOString(),
-    ip: req.headers['x-forwarded-for'] || req.socket.remoteAddress || '127.0.0.1'
+    createdAt: new Date().toISOString()
   };
 
   waitlist.push(newEntry);
@@ -107,8 +218,7 @@ app.post('/api/feedback', (req, res) => {
     category: category || 'General',
     message: message.trim(),
     userRole: userRole || 'Delegate',
-    createdAt: new Date().toISOString(),
-    ip: req.headers['x-forwarded-for'] || req.socket.remoteAddress || '127.0.0.1'
+    createdAt: new Date().toISOString()
   };
 
   feedbackList.push(newFeedback);
@@ -146,7 +256,8 @@ app.post('/api/archive', (req, res) => {
 app.get('/api/stats', (req, res) => {
   let waitlist = readData(WAITLIST_FILE, inMemoryWaitlist);
   let feedbackList = readData(FEEDBACK_FILE, inMemoryFeedback);
-  return res.json({ success: true, waitlistCount: 2940 + waitlist.length, rawWaitlistCount: waitlist.length, feedbackCount: feedbackList.length });
+  let users = readData(USERS_FILE, inMemoryUsers);
+  return res.json({ success: true, waitlistCount: 2940 + waitlist.length, rawWaitlistCount: waitlist.length, feedbackCount: feedbackList.length, userCount: users.length });
 });
 
 // Protected Admin API Endpoints
@@ -158,6 +269,17 @@ app.get('/api/admin/waitlist', requireAdminAuth, (req, res) => {
 app.get('/api/admin/feedback', requireAdminAuth, (req, res) => {
   let feedbackList = readData(FEEDBACK_FILE, inMemoryFeedback);
   res.json({ success: true, count: feedbackList.length, data: feedbackList });
+});
+
+app.get('/api/admin/users', requireAdminAuth, (req, res) => {
+  let users = readData(USERS_FILE, inMemoryUsers);
+  const sanitized = users.map(({ passwordHash, ...u }) => u);
+  res.json({ success: true, count: users.length, data: sanitized });
+});
+
+app.get('/api/admin/contacts', requireAdminAuth, (req, res) => {
+  let contacts = readData(CONTACT_FILE, inMemoryContact);
+  res.json({ success: true, count: contacts.length, data: contacts });
 });
 
 module.exports = app;

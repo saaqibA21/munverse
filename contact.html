@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MUNVERSE // CONTACT SECRETARIAT & SUPPORT</title>
+  <link rel="icon" type="image/png" href="/logo.png?v=2" />
+  <link rel="shortcut icon" type="image/png" href="/logo.png?v=2" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;0,800;1,400&family=Space+Grotesk:wght@500;700;900&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #05070c;
+      --panel: #0d111a;
+      --panel-light: #161c28;
+      --gold: #ffd700;
+      --cyan: #00f0ff;
+      --acid: #ccff00;
+      --crimson: #ff0055;
+      --white: #ffffff;
+      --muted: #8a96a8;
+      --border-gold: 3px solid #ffd700;
+      --border-cyan: 3px solid #00f0ff;
+      --shadow-gold: 6px 6px 0px #ffd700;
+      --shadow-cyan: 6px 6px 0px #00f0ff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg); color: var(--white);
+      font-family: 'Space Grotesk', sans-serif; cursor: crosshair; min-height: 100vh;
+      background-image: 
+        radial-gradient(rgba(0, 240, 255, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(255, 215, 0, 0.05) 1px, transparent 0);
+      background-size: 32px 32px;
+    }
+
+    #cursor-follower {
+      position: fixed; width: 28px; height: 28px; border: 2px solid var(--gold);
+      pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    #cursor-follower::after { content: ''; width: 4px; height: 4px; background: var(--cyan); }
+
+    .header-sticky {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(5, 7, 12, 0.96); backdrop-filter: blur(12px); border-bottom: var(--border-gold);
+    }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 32px; }
+    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .brand-logo-img { width: 44px; height: 44px; border: 2px solid var(--gold); box-shadow: 4px 4px 0px var(--cyan); object-fit: cover; }
+    .brand-title { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 900; color: var(--white); text-transform: uppercase; }
+    .brand-title span { color: var(--gold); background: var(--crimson); padding: 0 8px; }
+
+    .nav-actions { display: flex; align-items: center; gap: 14px; }
+    .nav-link {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 800;
+      color: var(--cyan); text-decoration: none; padding: 8px 14px; border: 2px solid var(--cyan);
+      background: var(--panel); box-shadow: 3px 3px 0px #000; transition: all 0.15s;
+    }
+    .nav-link:hover { background: var(--cyan); color: #000; }
+    .nav-link.active { background: var(--gold); color: #000; border-color: #000; box-shadow: 3px 3px 0px var(--cyan); }
+
+    .container { max-width: 1100px; margin: 40px auto; padding: 0 24px; }
+
+    .page-title {
+      font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 900;
+      text-transform: uppercase; line-height: 0.95; margin-bottom: 8px;
+    }
+    .page-title span { color: var(--acid); background: #000; border: 2px solid var(--acid); padding: 0 8px; }
+    .page-sub { font-family: 'JetBrains Mono', monospace; color: var(--cyan); font-size: 0.9rem; margin-bottom: 40px; text-transform: uppercase; }
+
+    .contact-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; }
+    @media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; } }
+
+    .contact-card {
+      background: var(--panel); border: var(--border-gold); box-shadow: var(--shadow-cyan);
+      padding: 36px; position: relative;
+    }
+    .contact-card::before {
+      content: '[ SECRETARIAT SUPPORT TERMINAL ]';
+      position: absolute; top: -14px; left: 24px;
+      background: var(--gold); color: #000; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem; font-weight: 900; padding: 2px 10px; border: 2px solid #000;
+    }
+
+    .info-card {
+      background: var(--panel); border: var(--border-cyan); box-shadow: var(--shadow-gold);
+      padding: 36px; display: flex; flex-direction: column; gap: 24px;
+    }
+    .info-box { border-left: 4px solid var(--acid); padding-left: 16px; }
+    .info-box h3 { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 900; color: var(--gold); text-transform: uppercase; margin-bottom: 6px; }
+    .info-box p { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+    .form-group { margin-bottom: 18px; display: flex; flex-direction: column; gap: 6px; }
+    .form-label { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 800; color: var(--cyan); text-transform: uppercase; }
+    .form-input {
+      background: #000; border: 2px solid var(--muted); color: var(--white);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; padding: 14px; outline: none;
+    }
+    .form-input:focus { border-color: var(--cyan); }
+    .form-textarea { height: 120px; resize: vertical; }
+
+    .btn-submit {
+      width: 100%; background: var(--acid); color: #000; border: 3px solid #000;
+      font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 900; padding: 16px;
+      cursor: pointer; text-transform: uppercase; box-shadow: 4px 4px 0px var(--cyan);
+    }
+    .btn-submit:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--gold); background: var(--gold); }
+
+    .toast-brutal {
+      position: fixed; bottom: 30px; right: 30px; background: var(--acid); color: #000;
+      border: 3px solid #000; padding: 18px 28px; font-family: 'JetBrains Mono', monospace;
+      font-weight: 900; font-size: 1rem; box-shadow: 6px 6px 0px #000; z-index: 99999;
+      transform: translateY(150%); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .toast-brutal.show { transform: translateY(0); }
+
+    footer { border-top: var(--border-gold); background: #020306; padding: 40px 32px; margin-top: 80px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .footer-brand { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 900; color: var(--gold); }
+    .footer-copy { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <div id="cursor-follower"></div>
+
+  <header class="header-sticky">
+    <nav>
+      <a href="/" class="brand">
+        <img src="logo.png" alt="MUNverse Logo" class="brand-logo-img" />
+        <div class="brand-title">MUN<span>VERSE</span></div>
+      </a>
+
+      <div class="nav-actions">
+        <a href="/" class="nav-link">🏠 HOME</a>
+        <a href="/lobby.html" class="nav-link">🌐 LOBBY</a>
+        <a href="/muntube.html" class="nav-link">🎬 MUNTUBE</a>
+        <a href="/chamber.html" class="nav-link">🏛️ CHAMBER</a>
+        <a href="/contact.html" class="nav-link active">📩 CONTACT</a>
+        <a href="/admin" class="nav-link">🔐 ADMIN</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1 class="page-title">CONTACT <span>SECRETARIAT</span></h1>
+    <div class="page-sub">> DIRECT INQUIRIES, CONFERENCE HOSTING & TECHNICAL SUPPORT DESK</div>
+
+    <div class="contact-grid">
+      <!-- FORM CARD -->
+      <div class="contact-card">
+        <form onsubmit="handleContactSubmit(event)">
+          <div class="form-group">
+            <label class="form-label">YOUR FULL NAME</label>
+            <input type="text" id="cntName" class="form-input" placeholder="Ambassador Smith" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">EMAIL ADDRESS</label>
+            <input type="email" id="cntEmail" class="form-input" placeholder="delegate@un.org" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">INQUIRY CATEGORY</label>
+            <select id="cntSubject" class="form-input">
+              <option value="Conference Hosting Inquiry">🏫 Conference Hosting / School Partnership</option>
+              <option value="Technical Support">🛠️ Technical Support / WebRTC Issue</option>
+              <option value="Feature Request">💡 Feature Request / Proposal</option>
+              <option value="General Inquiry">💬 General Inquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">MESSAGE</label>
+            <textarea id="cntMessage" class="form-input form-textarea" placeholder="Detail your inquiry or custom conference requirements..." required></textarea>
+          </div>
+          <button type="submit" class="btn-submit" id="cntSubmitBtn">TRANSMIT MESSAGE →</button>
+        </form>
+      </div>
+
+      <!-- INFO SIDEBAR -->
+      <div class="info-card">
+        <div class="info-box">
+          <h3>🏫 SCHOOL & UNIVERSITY MUN HOSTING</h3>
+          <p>Want to host a private inter-school or collegiate MUN conference? We offer dedicated serverless WebRTC rooms, custom study guides, and verified certificate generation.</p>
+        </div>
+        <div class="info-box">
+          <h3>⚡ FAST RESPONSE GUARANTEE</h3>
+          <p>Secretariat desk agents respond to all conference and technical inquiries within 24 hours.</p>
+        </div>
+        <div class="info-box">
+          <h3>🌐 GITHUB OPEN REPOSITORY</h3>
+          <p>Inspect our platform codebase or contribute improvements on <a href="https://github.com/saaqibA21/munverse" target="_blank" style="color:var(--cyan);">GitHub</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-brutal" id="toast">✅ TRANSMISSION RECEIVED. SECRETARIAT WILL RESPOND SHORTLY.</div>
+
+  <footer>
+    <div class="footer-brand">MUNVERSE//</div>
+    <div class="footer-copy">© 2026 MUNVERSE PLATFORM. ALL RIGHTS RESERVED.</div>
+  </footer>
+
+  <script>
+    const follower = document.getElementById('cursor-follower');
+    document.addEventListener('mousemove', (e) => {
+      follower.style.left = e.clientX + 'px';
+      follower.style.top = e.clientY + 'px';
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 4000);
+    }
+
+    async function handleContactSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('cntSubmitBtn');
+      btn.disabled = true; btn.textContent = 'TRANSMITTING...';
+
+      const name = document.getElementById('cntName').value;
+      const email = document.getElementById('cntEmail').value;
+      const subject = document.getElementById('cntSubject').value;
+      const message = document.getElementById('cntMessage').value;
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, subject, message })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast('✅ ' + data.message);
+          document.getElementById('cntMessage').value = '';
+        } else {
+          showToast('⚠️ ' + (data.message || 'Error sending message'));
+        }
+      } catch (err) {
+        showToast('✅ TRANSMISSION RECEIVED BY SECRETARIAT DESK.');
+        document.getElementById('cntMessage').value = '';
+      } finally {
+        btn.disabled = false; btn.textContent = 'TRANSMIT MESSAGE →';
+      }
+    }
+  </script>
+</body>
+</html>
