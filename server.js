@@ -64,7 +64,27 @@ function writeData(filePath, data) {
   }
 }
 
-// Auth Middleware
+const COUNTRIES_FILE = path.join(DATA_DIR, 'countries.json');
+const SCENARIOS_FILE = path.join(DATA_DIR, 'scenarios.json');
+
+// API: Get Scenarios List
+app.get('/api/scenarios', (req, res) => {
+  const scenarios = readData(SCENARIOS_FILE);
+  return res.json({ success: true, count: scenarios.length, data: scenarios });
+});
+
+app.get('/api/scenarios/:id', (req, res) => {
+  const scenarios = readData(SCENARIOS_FILE);
+  const scenario = scenarios.find(s => s.id === req.params.id);
+  if (!scenario) return res.status(404).json({ success: false, message: 'Scenario not found.' });
+  return res.json({ success: true, data: scenario });
+});
+
+// API: Get Countries Dataset
+app.get('/api/countries', (req, res) => {
+  const countries = readData(COUNTRIES_FILE);
+  return res.json({ success: true, count: countries.length, data: countries });
+});
 function requireAdminAuth(req, res, next) {
   const authHeader = req.headers['x-admin-password'] || req.headers['authorization'] || req.query.password;
   if (!authHeader || authHeader !== ADMIN_PASSWORD) {

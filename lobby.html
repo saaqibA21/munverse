@@ -28,23 +28,15 @@
       --border-dark: 3px solid #1f293d;
       --shadow-gold: 6px 6px 0px #ffd700;
       --shadow-cyan: 6px 6px 0px #00f0ff;
-      --shadow-acid: 6px 6px 0px #ccff00;
       --shadow-dark: 8px 8px 0px #000000;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html {
-      scroll-behavior: smooth;
-      background: var(--bg);
-      color: var(--white);
-      font-family: 'Space Grotesk', sans-serif;
-    }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--white); font-family: 'Space Grotesk', sans-serif; }
 
     body {
-      overflow-x: hidden;
-      cursor: crosshair;
-      min-height: 100vh;
+      overflow-x: hidden; cursor: crosshair; min-height: 100vh;
       background-image: 
         radial-gradient(rgba(0, 240, 255, 0.08) 1px, transparent 0),
         radial-gradient(rgba(255, 215, 0, 0.05) 1px, transparent 0);
@@ -52,12 +44,8 @@
     }
 
     #cursor-follower {
-      position: fixed;
-      width: 28px; height: 28px;
-      border: 2px solid var(--gold);
-      pointer-events: none;
-      z-index: 9999;
-      transform: translate(-50%, -50%);
+      position: fixed; width: 28px; height: 28px; border: 2px solid var(--gold);
+      pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
       display: flex; align-items: center; justify-content: center;
     }
     #cursor-follower::after { content: ''; width: 4px; height: 4px; background: var(--cyan); }
@@ -65,20 +53,14 @@
     .scanline {
       position: fixed; inset: 0;
       background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
-      background-size: 100% 4px;
-      pointer-events: none; z-index: 900; opacity: 0.5;
+      background-size: 100% 4px; pointer-events: none; z-index: 900; opacity: 0.5;
     }
 
-    /* Sticky Navbar */
     .header-sticky {
       position: sticky; top: 0; z-index: 1000;
-      background: rgba(5, 7, 12, 0.96); backdrop-filter: blur(12px);
-      border-bottom: var(--border-gold);
+      background: rgba(5, 7, 12, 0.96); backdrop-filter: blur(12px); border-bottom: var(--border-gold);
     }
-    nav {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 32px;
-    }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 32px; }
     .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
     .brand-logo-img { width: 44px; height: 44px; border: 2px solid var(--gold); box-shadow: 4px 4px 0px var(--cyan); object-fit: cover; }
     .brand-title { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 900; color: var(--white); text-transform: uppercase; }
@@ -93,7 +75,6 @@
     .nav-link:hover { background: var(--cyan); color: #000; }
     .nav-link.active { background: var(--gold); color: #000; border-color: #000; box-shadow: 3px 3px 0px var(--cyan); }
 
-    /* Layout Container */
     .container { max-width: 1320px; margin: 0 auto; padding: 40px 24px; }
 
     .page-title {
@@ -103,7 +84,6 @@
     .page-title span { color: var(--gold); background: var(--crimson); padding: 0 10px; border: 2px solid #000; }
     .page-sub { font-family: 'JetBrains Mono', monospace; color: var(--cyan); font-size: 0.95rem; margin-bottom: 40px; text-transform: uppercase; }
 
-    /* Profile / Setup Card */
     .setup-card {
       background: var(--panel); border: var(--border-gold); box-shadow: var(--shadow-cyan);
       padding: 32px; margin-bottom: 48px; position: relative;
@@ -124,7 +104,6 @@
     }
     .form-control:focus { border-color: var(--cyan); }
 
-    /* Country Matrix Drawer */
     .country-select-box {
       display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; margin-top: 12px;
       scrollbar-width: thin; scrollbar-color: var(--gold) #000;
@@ -137,7 +116,6 @@
     .c-chip:hover { border-color: var(--cyan); color: var(--cyan); }
     .c-chip.selected { background: var(--gold); color: #000; border-color: #000; box-shadow: 3px 3px 0px var(--cyan); }
 
-    /* Custom Room Creator */
     .create-room-box {
       background: var(--panel); border: var(--border-acid); box-shadow: var(--shadow-dark);
       padding: 32px; margin-bottom: 48px; position: relative;
@@ -157,7 +135,6 @@
     }
     .btn-brutal:hover { transform: translate(-3px, -3px); box-shadow: 7px 7px 0px var(--acid); background: var(--acid); }
 
-    /* Scenario Cards Grid */
     .scenario-header { border-left: 8px solid var(--cyan); padding-left: 18px; margin-bottom: 32px; }
     .scenario-header h2 { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 900; text-transform: uppercase; }
 
@@ -226,7 +203,6 @@
     <h1 class="page-title">CHAMBER <span>LOBBY</span></h1>
     <div class="page-sub">> CHOOSE YOUR DELEGATION PORTFOLIO & ENTER A LIVE SIMULATION</div>
 
-    <!-- 01: PROFILE & COUNTRY SELECTION -->
     <div class="setup-card">
       <div class="form-grid">
         <div class="form-group">
@@ -250,23 +226,11 @@
       <div style="margin-top:20px;">
         <div class="form-label" style="margin-bottom:8px;">SELECT COUNTRY FROM MATRIX:</div>
         <div class="country-select-box" id="countryChipsContainer">
-          <div class="c-chip selected" onclick="pickCountry('FRA', '🇫🇷', 'France')">🇫🇷 FRANCE</div>
-          <div class="c-chip" onclick="pickCountry('USA', '🇺🇸', 'United States')">🇺🇸 USA</div>
-          <div class="c-chip" onclick="pickCountry('IND', '🇮🇳', 'India')">🇮🇳 INDIA</div>
-          <div class="c-chip" onclick="pickCountry('DEU', '🇩🇪', 'Germany')">🇩🇪 GERMANY</div>
-          <div class="c-chip" onclick="pickCountry('JPN', '🇯🇵', 'Japan')">🇯🇵 JAPAN</div>
-          <div class="c-chip" onclick="pickCountry('BRA', '🇧🇷', 'Brazil')">🇧🇷 BRAZIL</div>
-          <div class="c-chip" onclick="pickCountry('GBR', '🇬🇧', 'United Kingdom')">🇬🇧 UNITED KINGDOM</div>
-          <div class="c-chip" onclick="pickCountry('ZAF', '🇿🇦', 'South Africa')">🇿🇦 SOUTH AFRICA</div>
-          <div class="c-chip" onclick="pickCountry('CHN', '🇨🇳', 'China')">🇨🇳 CHINA</div>
-          <div class="c-chip" onclick="pickCountry('RUS', '🇷🇺', 'Russia')">🇷🇺 RUSSIA</div>
-          <div class="c-chip" onclick="pickCountry('MEX', '🇲🇽', 'Mexico')">🇲🇽 MEXICO</div>
-          <div class="c-chip" onclick="pickCountry('NGA', '🇳🇬', 'Nigeria')">🇳🇬 NIGERIA</div>
+          <!-- Dynamic Chips loaded from /api/countries -->
         </div>
       </div>
     </div>
 
-    <!-- 02: CREATE CUSTOM ROOM -->
     <div class="create-room-box">
       <form onsubmit="handleCreateRoom(event)">
         <div class="form-grid">
@@ -299,14 +263,13 @@
       </form>
     </div>
 
-    <!-- 03: 20 PRESET SCENARIO ROOMS -->
     <div class="scenario-header">
-      <h2>20 SIMULATION & LARP SCENARIO CHAMBERS</h2>
+      <h2>20 DYNAMIC SIMULATION SCENARIO CHAMBERS</h2>
       <p>> INSTANT-LAUNCH PRE-CONFIGURED DEBATE ROOMS</p>
     </div>
 
     <div class="room-grid" id="scenariosGrid">
-      <!-- Generated via JS -->
+      <div style="font-family:'JetBrains Mono',monospace; color:var(--gold);">Loading dynamic scenario chambers from backend API...</div>
     </div>
   </div>
 
@@ -326,50 +289,64 @@
 
   <script>
     let selectedCountryObj = { code: 'FRA', flag: '🇫🇷', name: 'France' };
+    let loadedCountries = [];
+    let loadedScenarios = [];
 
-    // Follower cursor
     const follower = document.getElementById('cursor-follower');
     document.addEventListener('mousemove', (e) => {
       follower.style.left = e.clientX + 'px';
       follower.style.top = e.clientY + 'px';
     });
 
-    function pickCountry(code, flag, name) {
+    async function loadLobbyData() {
+      try {
+        const [cRes, sRes] = await Promise.all([
+          fetch('/api/countries').then(r => r.json()).catch(() => null),
+          fetch('/api/scenarios').then(r => r.json()).catch(() => null)
+        ]);
+
+        if (cRes && cRes.success && cRes.data.length > 0) {
+          loadedCountries = cRes.data;
+        }
+        if (sRes && sRes.success && sRes.data.length > 0) {
+          loadedScenarios = sRes.data;
+        }
+
+        renderCountryChips();
+        renderScenarios();
+      } catch (err) {
+        console.error('Error loading lobby data:', err);
+      }
+    }
+
+    function renderCountryChips() {
+      const container = document.getElementById('countryChipsContainer');
+      if (!loadedCountries.length) return;
+      let html = '';
+      loadedCountries.forEach((c, idx) => {
+        const isSel = c.code === 'FRA' ? 'selected' : '';
+        html += `<div class="c-chip ${isSel}" onclick="selectCountryChip('${c.code}', '${c.flag}', '${c.name}', this)">${c.flag} ${c.name.toUpperCase()}</div>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function selectCountryChip(code, flag, name, el) {
       selectedCountryObj = { code, flag, name };
-      document.querySelectorAll('.c-chip').forEach(el => el.classList.remove('selected'));
-      event.currentTarget.classList.add('selected');
+      document.querySelectorAll('.c-chip').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
       document.getElementById('selectedCountryDisplay').value = `${flag} ${name.toUpperCase()} (${code})`;
     }
 
-    const scenarios = [
-      { id: 1, title: "South China Sea Freedom of Navigation Crisis", committee: "UNSC", cat: "EMERGENCY CRISIS", desc: "Naval interception near Spratly Islands. High-stakes maritime protocol debate.", count: 14, speaker: "Philippines" },
-      { id: 2, title: "Artificial Intelligence Autonomous Weapons Ban", committee: "UNSC", cat: "MILITARY TECH", desc: "Debating binding international moratoriums on fully autonomous military drones.", count: 18, speaker: "Germany" },
-      { id: 3, title: "Strait of Hormuz Tanker Standoff", committee: "UNSC", cat: "ENERGY SECURITY", desc: "Commercial oil tanker seizures in international waters amidst regional escalation.", count: 12, speaker: "United Kingdom" },
-      { id: 4, title: "Arctic Sovereignty & Lomonosov Ridge Dispute", committee: "UNSC", cat: "TERRITORIAL CLAIM", desc: "Overlapping seabed shelf claims as polar ice caps recede.", count: 10, speaker: "Canada" },
-      { id: 5, title: "Space Asset Neutralization (ASAT Test)", committee: "UNSC", cat: "OUTER SPACE", desc: "Kinetic satellite destruction creating orbital debris clouds over civilian satellites.", count: 16, speaker: "Japan" },
-      { id: 6, title: "Cyber Warfare & Critical Infrastructure Protection", committee: "DISEC", cat: "CYBER SECURITY", desc: "Establishing Geneva Convention standards for state-sponsored ransomware attacks.", count: 22, speaker: "Estonia" },
-      { id: 7, title: "Non-Proliferation of Tactical Hypersonic Systems", committee: "DISEC", cat: "DISARMAMENT", desc: "Compressed strategic response windows for Mach 5+ nuclear glide vehicles.", count: 15, speaker: "France" },
-      { id: 8, title: "Bioweapon Surveillance & DNA Synthesis Controls", committee: "DISEC", cat: "BIOLOGICAL DEFENSE", desc: "Global verification protocols for desktop gene synthesizers and bio-laboratories.", count: 19, speaker: "Switzerland" },
-      { id: 9, title: "Small Arms Proliferation in Sub-Saharan Zones", committee: "DISEC", cat: "LIGHT WEAPONS", desc: "Mandatory micro-stamping and export tracing for ammunition networks.", count: 11, speaker: "Ghana" },
-      { id: 10, title: "Global Refugee Resettlement & AI Border Screening", committee: "UNHRC", cat: "HUMAN RIGHTS", desc: "Algorithmic bias and judicial review standards for asylum seekers at borders.", count: 24, speaker: "UNHCR Rep" },
-      { id: 11, title: "Climate Displacement & Environmental Refugee Status", committee: "UNHRC", cat: "CLIMATE ACTION", desc: "Legal recognition under Geneva Convention for island nations facing sea level rise.", count: 20, speaker: "Tuvalu" },
-      { id: 12, title: "Protection of Journalists in Armed Conflict Zones", committee: "UNHRC", cat: "PRESS FREEDOM", desc: "Ending state impunity and funding international legal defense for correspondents.", count: 13, speaker: "Colombia" },
-      { id: 13, title: "Digital Privacy & Commercial Spyware Prohibition", committee: "UNHRC", cat: "DIGITAL FREEDOM", desc: "Banning zero-click mobile surveillance tools used against political dissidents.", count: 17, speaker: "Netherlands" },
-      { id: 14, title: "The 1962 Cuban Missile Crisis (ExComm)", committee: "Crisis", cat: "HISTORICAL 1962", desc: "High tension showdown between USA and USSR over U-2 spy plane missile telemetry.", count: 8, speaker: "Ambassador Stevenson" },
-      { id: 15, title: "The 1995 Berlin Climate Summit (COP 1)", committee: "Crisis", cat: "HISTORICAL 1995", desc: "Angela Merkel Chairing the foundation for legally binding global carbon targets.", count: 21, speaker: "Germany" },
-      { id: 16, title: "2045 Orbital Solar Energy Grid Sabotage", committee: "Crisis", cat: "FUTURISTIC 2045", desc: "Jammed microwave wireless power transmission from space-based solar arrays.", count: 14, speaker: "Neo-Tokyo Union" },
-      { id: 17, title: "1919 League of Nations Foundation Plenary", committee: "Crisis", cat: "HISTORICAL 1919", desc: "Woodrow Wilson's 14 Points vs Clemenceau's military enforcement demands.", count: 10, speaker: "USA" },
-      { id: 18, title: "Mars Colonization Sovereignty Treaty of 2050", committee: "Open", cat: "FUTURE SPACE", desc: "Corporate mineral rights on Martian ice craters under 1967 Outer Space Treaty.", count: 25, speaker: "SpaceX Corp" },
-      { id: 19, title: "Universal Basic Income Funded by AI Compute Tax", committee: "Open", cat: "GLOBAL ECONOMY", desc: "Taxing automated compute cycles to fund displacement safety nets globally.", count: 16, speaker: "Nordic Fed" },
-      { id: 20, title: "Geoengineering & Solar Radiation Injection", committee: "Open", cat: "GEOENGINEERING", desc: "Unilateral stratospheric sulfur injection triggering monsoon shifts across continents.", count: 18, speaker: "Island Coalition" }
-    ];
-
     function renderScenarios() {
       const grid = document.getElementById('scenariosGrid');
+      if (!loadedScenarios.length) {
+        grid.innerHTML = '<div style="color:var(--muted); font-family:\'JetBrains Mono\',monospace;">No scenarios found.</div>';
+        return;
+      }
       let html = '';
-      scenarios.forEach(s => {
+      loadedScenarios.forEach(s => {
         html += `
-          <div class="room-card ${s.id === 1 ? 'featured' : ''}">
+          <div class="room-card ${s.featured ? 'featured' : ''}">
             <div>
               <span class="room-cat">${s.cat} // ${s.committee}</span>
               <div class="room-title">${s.title}</div>
@@ -377,8 +354,8 @@
             </div>
             <div>
               <div class="room-meta">
-                <span class="room-live"><span class="live-dot"></span> LIVE // ${s.count} DELEGATES</span>
-                <button class="enter-btn" onclick="enterRoom(${s.id}, '${encodeURIComponent(s.title)}', '${s.committee}')">ENTER CHAMBER →</button>
+                <span class="room-live"><span class="live-dot"></span> LIVE // ${s.delegateCount || 15} DELEGATES</span>
+                <button class="enter-btn" onclick="enterRoom('${s.id}', '${encodeURIComponent(s.title)}', '${s.committee}')">ENTER CHAMBER →</button>
               </div>
             </div>
           </div>
@@ -414,7 +391,7 @@
       window.location.href = url;
     }
 
-    renderScenarios();
+    loadLobbyData();
   </script>
 </body>
 </html>

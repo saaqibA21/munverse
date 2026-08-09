@@ -369,6 +369,17 @@
       u.rate = 1.0; u.pitch = 1.0; u.volume = 1.0;
       window.speechSynthesis.speak(u);
     }
+
+    async function loadStats() {
+      try {
+        const res = await fetch('/api/stats');
+        const json = await res.json();
+        if (json.success) {
+          document.getElementById('statDelegates').textContent = Number(json.waitlistCount || 2940).toLocaleString() + '+';
+        }
+      } catch(e){}
+    }
+    loadStats();
   </script>
 </body>
 </html>

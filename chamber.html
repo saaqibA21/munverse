@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MUNVERSE // LIVE DEBATE CHAMBER & VOICE SYNTHESIS</title>
+  <title>MUNVERSE // DYNAMIC WEBRTC DEBATE CHAMBER</title>
   <link rel="icon" type="image/png" href="/logo.png?v=2" />
   <link rel="shortcut icon" type="image/png" href="/logo.png?v=2" />
 
@@ -38,14 +38,12 @@
       font-family: 'Space Grotesk', sans-serif;
     }
 
-    /* Screen Flash for Gavel */
     #gavelFlash {
       position: fixed; inset: 0; background: rgba(255, 0, 85, 0.3);
       pointer-events: none; z-index: 99999; opacity: 0; transition: opacity 0.1s ease-out;
     }
     #gavelFlash.active { opacity: 1; }
 
-    /* Main Grid Layout */
     .app-layout {
       display: grid; grid-template-rows: 60px 1fr 64px;
       height: 100vh; width: 100vw;
@@ -102,7 +100,6 @@
       font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 900;
       padding: 6px 14px; cursor: pointer; text-transform: uppercase; box-shadow: 2px 2px 0px var(--cyan);
     }
-    .voice-play-btn:hover { background: var(--gold); }
 
     .delegate-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px;
@@ -224,8 +221,8 @@
 
       <div class="chamber-info">
         <span class="chamber-badge">● LIVE CHAMBER</span>
-        <span id="chamberTitleHeader">UNSC // SOUTH CHINA SEA CRISIS</span>
-        <span style="color:var(--gold);" id="chamberRoleHeader">ROLE: DELEGATE (FRANCE)</span>
+        <span id="chamberTitleHeader">LOADING CHAMBER...</span>
+        <span style="color:var(--gold);" id="chamberRoleHeader">...</span>
       </div>
 
       <div style="display:flex; gap:10px; align-items:center;">
@@ -238,11 +235,11 @@
       <div class="video-stage-area">
         <div class="spotlight-stage">
           <video id="localWebcam" class="spotlight-video" autoplay playsinline muted style="display:none;"></video>
-          <div class="spotlight-avatar" id="spotlightAvatar">🇫🇷</div>
+          <div class="spotlight-avatar" id="spotlightAvatar">🌐</div>
 
           <div class="spotlight-hud">
             <div class="spotlight-speaker-name" id="spotlightSpeakerName">
-              <span>🇫🇷</span> DELEGATE OF FRANCE (CURRENT SPEAKER)
+              <span>🌐</span> LOADING CURRENT SPEAKER...
             </div>
             <button class="voice-play-btn" onclick="playCurrentSpeakerVoice()">🔊 SPEAK SPEECH OUT LOUD</button>
             <div class="spotlight-timer" id="spotlightTimer">01:30</div>
@@ -287,23 +284,10 @@
           <div style="font-family:'JetBrains Mono', monospace; font-size:0.8rem; color:var(--cyan); font-weight:800; margin-bottom:12px;">
             > DIGITAL CHITS (NOTE PASSING)
           </div>
-          <div class="chat-box" id="chitsBox">
-            <div class="chat-msg">
-              <span class="sender">Delegate of UK:</span> <span class="text">Delegate of France, do you support operative clause 2?</span>
-            </div>
-            <div class="chat-msg">
-              <span class="sender">Chair Table:</span> <span class="text">Point of Order acknowledged. Speaking time remains 90 seconds.</span>
-            </div>
-          </div>
+          <div class="chat-box" id="chitsBox"></div>
 
           <div>
-            <select id="chitRecipient" class="ctrl-btn" style="width:100%; margin-bottom:8px; background:#000;">
-              <option value="Chair Table">To: Chair Table (Point of Order)</option>
-              <option value="Delegate of UK">To: Delegate of United Kingdom</option>
-              <option value="Delegate of USA">To: Delegate of United States</option>
-              <option value="Delegate of China">To: Delegate of China</option>
-              <option value="All Committee">To: All Committee (Public Note)</option>
-            </select>
+            <select id="chitRecipient" class="ctrl-btn" style="width:100%; margin-bottom:8px; background:#000;"></select>
             <div style="display:flex; gap:8px;">
               <input type="text" id="chitInput" class="ctrl-btn" style="flex:1; background:#000; text-transform:none;" placeholder="Type confidential note..." />
               <button class="ctrl-btn" style="background:var(--cyan); color:#000;" onclick="sendChit()">SEND</button>
@@ -312,23 +296,14 @@
         </div>
 
         <div class="tab-content" id="tabPaper">
-          <div style="font-family:'JetBrains Mono', monospace; font-size:0.8rem; color:var(--acid); font-weight:800; margin-bottom:12px;">
-            > DRAFT RESOLUTION 1.1 (COLLABORATIVE)
+          <div style="font-family:'JetBrains Mono', monospace; font-size:0.8rem; color:var(--acid); font-weight:800; margin-bottom:12px;" id="draftTitleDisplay">
+            > DRAFT RESOLUTION 1.1
           </div>
-          <div style="margin-bottom:12px; font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:var(--muted);">
-            SPONSORS: France, United Kingdom | SIGNATORIES: USA, Germany, Japan
+          <div style="margin-bottom:12px; font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:var(--muted);" id="draftSponsorsDisplay">
+            SPONSORS: Loading...
           </div>
 
-          <div id="clausesContainer">
-            <div class="clause-box">
-              <div class="clause-title">PREAMBULARY CLAUSE 1</div>
-              <div><em>Reaffirming</em> Article 56 of UNCLOS regarding sovereign EEZ rights...</div>
-            </div>
-            <div class="clause-box">
-              <div class="clause-title">OPERATIVE CLAUSE 1</div>
-              <div><strong>Calls upon</strong> all naval forces to immediately institute a 12-nautical-mile de-escalation buffer...</div>
-            </div>
-          </div>
+          <div id="clausesContainer"></div>
 
           <div style="margin-top:12px;">
             <input type="text" id="newClauseInput" class="ctrl-btn" style="width:100%; margin-bottom:8px; background:#000; text-transform:none;" placeholder="Add operative clause text..." />
@@ -357,7 +332,7 @@
 
   <div class="vote-modal" id="voteModal">
     <div class="vote-card">
-      <div style="font-family:'Syne', sans-serif; font-size:1.8rem; font-weight:900; text-transform:uppercase; color:var(--white);">
+      <div style="font-family:'Syne', sans-serif; font-size:1.8rem; font-weight:900; text-transform:uppercase; color:var(--white);" id="votingTitleHeader">
         VOTING PROCEDURE ON DRAFT RESOLUTION 1.1
       </div>
       <div style="font-family:'JetBrains Mono', monospace; font-size:0.85rem; color:var(--cyan); margin-top:8px;">
@@ -381,51 +356,35 @@
     const committeeType = urlParams.get('committee') || 'UNSC';
     const delegateName = decodeURIComponent(urlParams.get('name') || 'Honorable Delegate');
     const userRole = urlParams.get('role') || 'Delegate';
-    const countryCode = urlParams.get('code') || 'FRA';
-    const countryName = decodeURIComponent(urlParams.get('country') || 'France');
-    const countryFlag = decodeURIComponent(urlParams.get('flag') || '🇫🇷');
+    const userCountryCode = urlParams.get('code') || 'FRA';
+    const userCountryName = decodeURIComponent(urlParams.get('country') || 'France');
+    const userCountryFlag = decodeURIComponent(urlParams.get('flag') || '🇫🇷');
 
     document.getElementById('chamberTitleHeader').textContent = roomTitle.toUpperCase();
-    document.getElementById('chamberRoleHeader').textContent = `ROLE: ${userRole.toUpperCase()} (${countryFlag} ${countryName.toUpperCase()})`;
+    document.getElementById('chamberRoleHeader').textContent = `ROLE: ${userRole.toUpperCase()} (${userCountryFlag} ${userCountryName.toUpperCase()})`;
 
-    // =========================================================================
-    // VOICE SPEECH SYNTHESIS ENGINE (AUDIBLE VOICE PLAYBACK)
-    // =========================================================================
+    let countryDataset = [];
+    let scenarioData = null;
+    let roomDelegates = [];
+    let gslQueue = [];
+
+    // Voice Speech Synthesis
     let isVoiceAudioOn = true;
-
-    const delegateSpeechScripts = {
-      FRA: "Honorable Chair and fellow delegates of the Security Council. France reaffirms absolute commitment to freedom of navigation under Article 56 of UNCLOS. Maritime coercion near Spratly Reefs undermines rules-based international order.",
-      GBR: "The United Kingdom seconds the position of France. Commercial maritime lanes carrying global commerce must remain open. We call upon all naval vessels to establish a twelve nautical mile de-escalation buffer.",
-      USA: "The United States yields full support to joint maritime safety protocols. We stand ready to co-sponsor Draft Resolution 1.1 establishing international observer patrols.",
-      DEU: "Germany urges all member states to exercise maximum diplomatic restraint and engage in bilateral mediation.",
-      PHL: "The Philippines thanks the council for addressing the unlawful interception of our resupply vessels inside our exclusive economic zone.",
-      CHN: "The Delegate of China insists that national sovereign waters and defensive perimeters must be respected by foreign warships."
-    };
-
     function speakTextOutLoud(text, code = 'FRA') {
-      if (!isVoiceAudioOn) return;
-      if (!('speechSynthesis' in window)) {
-        console.warn('Speech synthesis not supported in this browser.');
-        return;
-      }
-      
-      window.speechSynthesis.cancel(); // cancel ongoing speech
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.rate = 0.95;
-      utterance.pitch = 1.0;
-      utterance.volume = 1.0;
+      if (!isVoiceAudioOn || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = 0.95; u.pitch = 1.0; u.volume = 1.0;
 
-      // Select voice if available
       const voices = window.speechSynthesis.getVoices();
       if (voices.length > 0) {
-        let preferredVoice = null;
-        if (code === 'GBR') preferredVoice = voices.find(v => v.lang.includes('en-GB') || v.name.includes('UK') || v.name.includes('British'));
-        if (code === 'USA') preferredVoice = voices.find(v => v.lang.includes('en-US') || v.name.includes('US') || v.name.includes('American'));
-        if (code === 'FRA') preferredVoice = voices.find(v => v.lang.includes('fr') || v.name.includes('French'));
-        utterance.voice = preferredVoice || voices[0];
+        let v = null;
+        if (code === 'GBR') v = voices.find(x => x.lang.includes('en-GB') || x.name.includes('UK'));
+        if (code === 'USA') v = voices.find(x => x.lang.includes('en-US') || x.name.includes('US'));
+        if (code === 'FRA') v = voices.find(x => x.lang.includes('fr'));
+        u.voice = v || voices[0];
       }
-
-      window.speechSynthesis.speak(utterance);
+      window.speechSynthesis.speak(u);
     }
 
     function toggleVoiceAudio() {
@@ -438,16 +397,138 @@
     }
 
     function playCurrentSpeakerVoice() {
-      const current = gslQueue.find(x => x.active);
-      if (current) {
-        const scriptText = delegateSpeechScripts[current.code] || `The Delegate of ${current.name} is addressing the committee regarding ${roomTitle}.`;
-        speakTextOutLoud(scriptText, current.code);
-      } else {
-        speakTextOutLoud(`The Delegate of France is addressing the Security Council regarding ${roomTitle}.`, 'FRA');
+      const activeSpk = gslQueue.find(x => x.active);
+      if (activeSpk) {
+        const matchingC = countryDataset.find(c => c.code === activeSpk.code);
+        const speechContent = matchingC ? matchingC.stance : `Addressing the committee on ${roomTitle}.`;
+        speakTextOutLoud(`The Delegate of ${activeSpk.name} takes the floor. ${speechContent}`, activeSpk.code);
       }
     }
 
-    // Audio Synth for Gavel
+    async function initChamberDynamicData() {
+      try {
+        const [cRes, sRes] = await Promise.all([
+          fetch('/api/countries').then(r => r.json()).catch(() => null),
+          fetch(`/api/scenarios/${roomId}`).then(r => r.json()).catch(() => null)
+        ]);
+
+        if (cRes && cRes.data) countryDataset = cRes.data;
+        if (sRes && sRes.data) scenarioData = sRes.data;
+
+        // Build dynamic delegate matrix
+        buildDynamicRoomState();
+        renderDelegateWall();
+        renderGSL();
+        renderChitRecipients();
+        renderDraftResolution();
+      } catch (err) {
+        console.error('Error initializing chamber data:', err);
+      }
+    }
+
+    function buildDynamicRoomState() {
+      // Add current user
+      roomDelegates = [
+        { code: userCountryCode, flag: userCountryFlag, name: `${userCountryFlag} ${userCountryName} (YOU)`, status: "Speaking", active: true, placard: false }
+      ];
+
+      // Add dynamic member states from dataset
+      if (countryDataset.length > 0) {
+        countryDataset.forEach(c => {
+          if (c.code !== userCountryCode && roomDelegates.length < 8) {
+            roomDelegates.push({
+              code: c.code,
+              flag: c.flag,
+              name: `${c.flag} ${c.name}`,
+              status: c.p5 ? "P5 Member & Voting" : "Present & Voting",
+              active: false,
+              placard: false
+            });
+          }
+        });
+      }
+
+      // Build dynamic GSL Queue
+      gslQueue = [
+        { code: userCountryCode, flag: userCountryFlag, name: `${userCountryFlag} ${userCountryName} (YOU)`, active: true },
+        { code: roomDelegates[1]?.code || 'GBR', flag: roomDelegates[1]?.flag || '🇬🇧', name: roomDelegates[1]?.name || 'United Kingdom', active: false },
+        { code: roomDelegates[2]?.code || 'USA', flag: roomDelegates[2]?.flag || '🇺🇸', name: roomDelegates[2]?.name || 'United States', active: false }
+      ];
+
+      document.getElementById('spotlightSpeakerName').innerHTML = `<span>${userCountryFlag}</span> ${userCountryName.toUpperCase()} (CURRENT SPEAKER)`;
+      document.getElementById('spotlightAvatar').textContent = userCountryFlag;
+    }
+
+    function renderDelegateWall() {
+      const wall = document.getElementById('delegateWall');
+      let html = '';
+      roomDelegates.forEach(d => {
+        html += `
+          <div class="delegate-card ${d.active ? 'active-speaker' : ''} ${d.placard ? 'raised-placard' : ''}">
+            <div class="placard-badge">✋ PLACARD</div>
+            <div class="delegate-card-avatar">${d.flag}</div>
+            <div class="delegate-card-name">${d.name}</div>
+            <div class="delegate-card-status">${d.status}</div>
+          </div>
+        `;
+      });
+      wall.innerHTML = html;
+    }
+
+    function renderGSL() {
+      const container = document.getElementById('gslQueueContainer');
+      let html = '';
+      gslQueue.forEach((item, idx) => {
+        html += `
+          <div class="gsl-item ${item.active ? 'speaking' : ''}">
+            <span>${idx + 1}. ${item.name}</span>
+            <span style="color:var(--gold); font-weight:800;">${item.active ? '🎙️ SPEAKING' : 'QUEUED'}</span>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function renderChitRecipients() {
+      const sel = document.getElementById('chitRecipient');
+      let html = '<option value="Chair Table">To: Chair Table (Point of Order)</option>';
+      roomDelegates.forEach(d => {
+        if (d.code !== userCountryCode) {
+          html += `<option value="${d.name}">To: ${d.name}</option>`;
+        }
+      });
+      html += '<option value="All Committee">To: All Committee (Public Note)</option>';
+      sel.innerHTML = html;
+
+      // Seed initial chits
+      document.getElementById('chitsBox').innerHTML = `
+        <div class="chat-msg"><span class="sender">Chair Table:</span> <span class="text">Welcome Delegates to ${roomTitle}. Session is in order.</span></div>
+      `;
+    }
+
+    function renderDraftResolution() {
+      const clauses = scenarioData?.clauses || [
+        "Reaffirming international sovereign rights and treaty compliance...",
+        "Calls upon all parties to maintain de-escalation buffers."
+      ];
+
+      document.getElementById('draftTitleDisplay').textContent = `> DRAFT RESOLUTION 1.1 (${committeeType})`;
+      document.getElementById('draftSponsorsDisplay').textContent = `SPONSORS: ${scenarioData?.sponsors?.join(', ') || userCountryName}`;
+
+      const container = document.getElementById('clausesContainer');
+      let html = '';
+      clauses.forEach((cText, i) => {
+        html += `
+          <div class="clause-box">
+            <div class="clause-title">CLAUSE ${i + 1}</div>
+            <div>${cText}</div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    // Audio Synth Gavel
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     function strikeGavel() {
       try {
@@ -469,24 +550,18 @@
       speakTextOutLoud("Order! Decorum is enforced in the chamber.", "USA");
 
       const box = document.getElementById('chitsBox');
-      box.innerHTML += `<div class="chat-msg" style="color:var(--crimson); font-weight:800;">🔨 [CHAIR GAVEL STRUCK] Decorum is enforced in the chamber!</div>`;
+      box.innerHTML += `<div class="chat-msg" style="color:var(--crimson); font-weight:800;">🔨 [CHAIR GAVEL STRUCK] Decorum enforced!</div>`;
       box.scrollTop = box.scrollHeight;
     }
 
-    let localStream = null;
-    let isMicOn = true;
-    let isCamOn = true;
-
+    let localStream = null; let isMicOn = true; let isCamOn = true;
     async function initMedia() {
       try {
         localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
         const videoEl = document.getElementById('localWebcam');
-        videoEl.srcObject = localStream;
-        videoEl.style.display = 'block';
+        videoEl.srcObject = localStream; videoEl.style.display = 'block';
         document.getElementById('spotlightAvatar').style.display = 'none';
-      } catch (err) {
-        console.log('Camera access fallback; using avatar mode.');
-      }
+      } catch (err) {}
     }
     initMedia();
 
@@ -503,65 +578,12 @@
       const videoEl = document.getElementById('localWebcam');
       const avatarEl = document.getElementById('spotlightAvatar');
       if (localStream) localStream.getVideoTracks().forEach(t => t.enabled = isCamOn);
-      if (isCamOn && localStream) {
-        videoEl.style.display = 'block'; avatarEl.style.display = 'none';
-      } else {
-        videoEl.style.display = 'none'; avatarEl.style.display = 'flex';
-      }
+      if (isCamOn && localStream) { videoEl.style.display = 'block'; avatarEl.style.display = 'none'; }
+      else { videoEl.style.display = 'none'; avatarEl.style.display = 'flex'; }
       const btn = document.getElementById('camBtn');
       btn.textContent = isCamOn ? '📹 CAM: ON' : '📷 CAM: OFF';
       btn.classList.toggle('active', !isCamOn);
     }
-
-    const delegatesList = [
-      { code: countryCode, flag: countryFlag, name: `${countryFlag} ${countryName} (YOU)`, status: "Speaking", active: true, placard: false },
-      { code: "USA", flag: "🇺🇸", name: "🇺🇸 United States", status: "Present & Voting", active: false, placard: false },
-      { code: "GBR", flag: "🇬🇧", name: "🇬🇧 United Kingdom", status: "Present & Voting", active: false, placard: true },
-      { code: "CHN", flag: "🇨🇳", name: "🇨🇳 China", status: "Present", active: false, placard: false },
-      { code: "RUS", flag: "🇷🇺", name: "🇷🇺 Russia", status: "Present & Voting", active: false, placard: false },
-      { code: "IND", flag: "🇮🇳", name: "🇮🇳 India", status: "Present", active: false, placard: false },
-      { code: "DEU", flag: "🇩🇪", name: "🇩🇪 Germany", status: "Present & Voting", active: false, placard: true },
-      { code: "JPN", flag: "🇯🇵", name: "🇯🇵 Japan", status: "Present", active: false, placard: false }
-    ];
-
-    function renderDelegateWall() {
-      const wall = document.getElementById('delegateWall');
-      let html = '';
-      delegatesList.forEach(d => {
-        html += `
-          <div class="delegate-card ${d.active ? 'active-speaker' : ''} ${d.placard ? 'raised-placard' : ''}">
-            <div class="placard-badge">✋ PLACARD</div>
-            <div class="delegate-card-avatar">${d.flag}</div>
-            <div class="delegate-card-name">${d.name}</div>
-            <div class="delegate-card-status">${d.status}</div>
-          </div>
-        `;
-      });
-      wall.innerHTML = html;
-    }
-    renderDelegateWall();
-
-    let gslQueue = [
-      { code: "FRA", flag: countryFlag, name: `${countryFlag} ${countryName} (YOU)`, time: 90, active: true },
-      { code: "GBR", flag: "🇬🇧", name: "🇬🇧 United Kingdom", time: 90, active: false },
-      { code: "USA", flag: "🇺🇸", name: "🇺🇸 United States", time: 90, active: false },
-      { code: "DEU", flag: "🇩🇪", name: "🇩🇪 Germany", time: 90, active: false }
-    ];
-
-    function renderGSL() {
-      const container = document.getElementById('gslQueueContainer');
-      let html = '';
-      gslQueue.forEach((item, idx) => {
-        html += `
-          <div class="gsl-item ${item.active ? 'speaking' : ''}">
-            <span>${idx + 1}. ${item.name}</span>
-            <span style="color:var(--gold); font-weight:800;">${item.active ? '🎙️ SPEAKING' : 'QUEUED'}</span>
-          </div>
-        `;
-      });
-      container.innerHTML = html;
-    }
-    renderGSL();
 
     let speakerTimerVal = 90;
     setInterval(() => {
@@ -574,7 +596,7 @@
     }, 1000);
 
     function joinGSL() {
-      gslQueue.push({ code: countryCode, flag: countryFlag, name: `${countryFlag} ${countryName} (YOU)`, time: 90, active: false });
+      gslQueue.push({ code: userCountryCode, flag: userCountryFlag, name: `${userCountryFlag} ${userCountryName} (YOU)`, active: false });
       renderGSL();
     }
 
@@ -586,17 +608,15 @@
           document.getElementById('spotlightSpeakerName').innerHTML = `<span>${gslQueue[0].flag}</span> ${gslQueue[0].name.toUpperCase()} (CURRENT SPEAKER)`;
           document.getElementById('spotlightAvatar').textContent = gslQueue[0].flag;
           speakerTimerVal = 90;
-
-          // Auto-announce next speaker out loud
           speakTextOutLoud(`The Chair recognizes the Delegate of ${gslQueue[0].name} for ninety seconds.`, gslQueue[0].code);
-          setTimeout(() => playCurrentSpeakerVoice(), 3500);
+          setTimeout(() => playCurrentSpeakerVoice(), 3000);
         }
         renderGSL();
       }
     }
 
     function raisePlacard() {
-      const d = delegatesList.find(x => x.code === countryCode);
+      const d = roomDelegates.find(x => x.code === userCountryCode);
       if (d) d.placard = !d.placard;
       renderDelegateWall();
       strikeGavel();
@@ -615,15 +635,9 @@
       const text = document.getElementById('chitInput').value;
       const recipient = document.getElementById('chitRecipient').value;
       if (!text.trim()) return;
-
       const box = document.getElementById('chitsBox');
-      box.innerHTML += `
-        <div class="chat-msg">
-          <span class="sender">${countryFlag} ${countryName}:</span> To <span class="recipient">[${recipient}]</span>: <span class="text">${text}</span>
-        </div>
-      `;
-      document.getElementById('chitInput').value = '';
-      box.scrollTop = box.scrollHeight;
+      box.innerHTML += `<div class="chat-msg"><span class="sender">${userCountryFlag} ${userCountryName}:</span> To <span class="recipient">[${recipient}]</span>: <span class="text">${text}</span></div>`;
+      document.getElementById('chitInput').value = ''; box.scrollTop = box.scrollHeight;
     }
 
     function addClause() {
@@ -631,12 +645,7 @@
       if (!text.trim()) return;
       const container = document.getElementById('clausesContainer');
       const count = container.children.length + 1;
-      container.innerHTML += `
-        <div class="clause-box">
-          <div class="clause-title">OPERATIVE CLAUSE ${count}</div>
-          <div>${text}</div>
-        </div>
-      `;
+      container.innerHTML += `<div class="clause-box"><div class="clause-title">OPERATIVE CLAUSE ${count}</div><div>${text}</div></div>`;
       document.getElementById('newClauseInput').value = '';
     }
 
@@ -650,24 +659,23 @@
       const banner = document.getElementById('voteResultBanner');
       banner.style.display = 'block';
 
+      const isP5 = ['USA', 'CHN', 'RUS', 'GBR', 'FRA'].includes(userCountryCode);
+
       if (voteType === 'IN FAVOR') {
         banner.innerHTML = `<span style="color:var(--acid);">✅ RESOLUTION 1.1 PASSED (14 IN FAVOR, 1 AGAINST)</span>`;
-        speakTextOutLoud("Resolution 1.1 passes by fourteen in favor to one against.", "USA");
+        speakTextOutLoud("Resolution 1.1 passes.", "USA");
       } else if (voteType === 'AGAINST') {
-        if (committeeType === 'UNSC' && (countryCode === 'USA' || countryCode === 'CHN' || countryCode === 'RUS' || countryCode === 'GBR' || countryCode === 'FRA')) {
-          banner.innerHTML = `<span style="color:var(--crimson);">🚫 RESOLUTION VETOED BY P5 MEMBER (${countryName.toUpperCase()})</span>`;
-          speakTextOutLoud(`Resolution 1.1 fails due to a negative vote by a permanent five member, ${countryName}.`, "USA");
+        if (committeeType === 'UNSC' && isP5) {
+          banner.innerHTML = `<span style="color:var(--crimson);">🚫 RESOLUTION VETOED BY P5 MEMBER (${userCountryName.toUpperCase()})</span>`;
+          speakTextOutLoud(`Resolution vetoed by permanent member ${userCountryName}.`, "USA");
         } else {
           banner.innerHTML = `<span style="color:var(--crimson);">❌ RESOLUTION 1.1 FAILED (4 IN FAVOR, 11 AGAINST)</span>`;
-          speakTextOutLoud("Resolution 1.1 fails to reach a two-thirds majority.", "USA");
+          speakTextOutLoud("Resolution 1.1 fails to reach two-thirds majority.", "USA");
         }
       } else {
         banner.innerHTML = `<span style="color:var(--gold);">⚪ VOTE RECORDED: ABSTAIN</span>`;
       }
-
-      setTimeout(() => {
-        document.getElementById('voteModal').classList.remove('open');
-      }, 3500);
+      setTimeout(() => document.getElementById('voteModal').classList.remove('open'), 3500);
     }
 
     async function endSessionAndSave() {
@@ -676,11 +684,10 @@
         committee: committeeType,
         agenda: roomTitle,
         resolutionOutcome: "Passed",
-        participatingCountries: ["🇫🇷 France", "🇺🇸 USA", "🇬🇧 UK", "🇨🇳 China", "🇷🇺 Russia", "🇮🇳 India"],
+        participatingCountries: roomDelegates.map(d => d.name),
         duration: "45m 20s",
         date: new Date().toISOString()
       };
-
       try {
         await fetch('/api/archive', {
           method: 'POST',
@@ -688,14 +695,10 @@
           body: JSON.stringify(archiveData)
         });
       } catch(e){}
-
       window.location.href = `/muntube.html?savedTitle=${encodeURIComponent(roomTitle)}`;
     }
 
-    // Auto-load WebSpeech voices
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
-    }
+    initChamberDynamicData();
   </script>
 </body>
 </html>
