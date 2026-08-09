@@ -16,10 +16,12 @@ const isVercel = process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME;
 const DATA_DIR = isVercel ? '/tmp/data' : path.join(__dirname, '../data');
 const WAITLIST_FILE = path.join(DATA_DIR, 'waitlist.json');
 const FEEDBACK_FILE = path.join(DATA_DIR, 'feedback.json');
+const ARCHIVE_FILE = path.join(DATA_DIR, 'archive.json');
 
 // Global In-Memory Fallbacks for Serverless Instances
 let inMemoryWaitlist = [];
 let inMemoryFeedback = [];
+let inMemoryArchive = [];
 
 function readData(filePath, memoryArray) {
   try {
@@ -114,6 +116,30 @@ app.post('/api/feedback', (req, res) => {
   writeData(FEEDBACK_FILE, feedbackList);
 
   return res.status(201).json({ success: true, message: 'Thank you for your feedback!', totalCount: feedbackList.length, entry: newFeedback });
+});
+
+// API: Debate Archive (MUNtube)
+app.get('/api/archive', (req, res) => {
+  let archives = readData(ARCHIVE_FILE, inMemoryArchive);
+  return res.json({ success: true, count: archives.length, data: archives });
+});
+
+app.post('/api/archive', (req, res) => {
+  let archives = readData(ARCHIVE_FILE, inMemoryArchive);
+  const newArchive = {
+    id: 'ARC-' + Date.now().toString(36),
+    title: req.body.title || 'Untitled Session',
+    committee: req.body.committee || 'UNSC',
+    agenda: req.body.agenda || 'General Debate',
+    resolutionOutcome: req.body.resolutionOutcome || 'Passed',
+    participatingCountries: req.body.participatingCountries || [],
+    duration: req.body.duration || '45:00',
+    date: new Date().toISOString()
+  };
+  archives.push(newArchive);
+  inMemoryArchive = archives;
+  writeData(ARCHIVE_FILE, archives);
+  return res.status(201).json({ success: true, entry: newArchive });
 });
 
 // API: Stats

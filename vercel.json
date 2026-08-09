@@ -8,6 +8,18 @@
     {
       "source": "/admin",
       "destination": "/admin.html"
+    },
+    {
+      "source": "/lobby",
+      "destination": "/lobby.html"
+    },
+    {
+      "source": "/chamber",
+      "destination": "/chamber.html"
+    },
+    {
+      "source": "/muntube",
+      "destination": "/muntube.html"
     }
   ]
 }

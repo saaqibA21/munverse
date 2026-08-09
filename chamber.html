@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MUNVERSE // LIVE DEBATE CHAMBER</title>
+  <link rel="icon" type="image/png" href="/logo.png?v=2" />
+  <link rel="shortcut icon" type="image/png" href="/logo.png?v=2" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;0,800;1,400&family=Space+Grotesk:wght@500;700;900&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #05070c;
+      --panel: #0d111a;
+      --panel-light: #161c28;
+      --gold: #ffd700;
+      --cyan: #00f0ff;
+      --acid: #ccff00;
+      --crimson: #ff0055;
+      --white: #ffffff;
+      --muted: #8a96a8;
+      --border-gold: 3px solid #ffd700;
+      --border-cyan: 3px solid #00f0ff;
+      --border-acid: 3px solid #ccff00;
+      --border-dark: 3px solid #1f293d;
+      --shadow-gold: 6px 6px 0px #ffd700;
+      --shadow-cyan: 6px 6px 0px #00f0ff;
+      --shadow-acid: 6px 6px 0px #ccff00;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--white);
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* Screen Flash for Gavel */
+    #gavelFlash {
+      position: fixed; inset: 0; background: rgba(255, 0, 85, 0.3);
+      pointer-events: none; z-index: 99999; opacity: 0; transition: opacity 0.1s ease-out;
+    }
+    #gavelFlash.active { opacity: 1; }
+
+    /* Main Grid Layout */
+    .app-layout {
+      display: grid;
+      grid-template-rows: 60px 1fr 64px;
+      height: 100vh; width: 100vw;
+    }
+
+    /* Top Bar */
+    header.chamber-header {
+      background: var(--panel); border-bottom: var(--border-gold);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 20px; z-index: 100;
+    }
+    .brand-mini { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand-mini img { width: 34px; height: 34px; border: 2px solid var(--gold); }
+    .brand-mini-title { font-family: 'Syne', sans-serif; font-weight: 900; font-size: 1.3rem; color: var(--white); }
+    .brand-mini-title span { color: var(--gold); background: var(--crimson); padding: 0 6px; }
+
+    .chamber-info { display: flex; align-items: center; gap: 16px; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
+    .chamber-badge { background: var(--crimson); color: #fff; padding: 2px 8px; font-weight: 800; animation: blink 1s infinite alternate; }
+    @keyframes blink { 0% { opacity: 0.3; } 100% { opacity: 1; } }
+
+    /* Middle Chamber Workspace */
+    .chamber-main {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      overflow: hidden; background: #000;
+    }
+
+    /* Left: Video Stage & Delegate Grid */
+    .video-stage-area {
+      display: grid; grid-template-rows: 1fr 200px;
+      padding: 16px; gap: 16px; background: var(--bg); overflow-y: auto;
+    }
+
+    /* Primary Speaker Spotlight Stage */
+    .spotlight-stage {
+      background: var(--panel); border: var(--border-cyan); box-shadow: var(--shadow-gold);
+      position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    }
+
+    .spotlight-video {
+      width: 100%; height: 100%; object-fit: cover; background: #000;
+    }
+
+    .spotlight-avatar {
+      width: 120px; height: 120px; border-radius: 50%; border: 4px solid var(--cyan);
+      background: linear-gradient(135deg, var(--panel), var(--panel-light));
+      display: flex; align-items: center; justify-content: center; font-size: 3.5rem;
+      box-shadow: 0 0 35px rgba(0, 240, 255, 0.4);
+    }
+
+    .spotlight-hud {
+      position: absolute; bottom: 16px; left: 16px; right: 16px;
+      background: rgba(13, 17, 26, 0.92); border: 2px solid var(--cyan);
+      padding: 10px 18px; display: flex; justify-content: space-between; align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .spotlight-speaker-name { font-size: 1.1rem; font-weight: 800; color: var(--white); display: flex; align-items: center; gap: 10px; }
+    .spotlight-timer { font-size: 1.8rem; font-weight: 900; color: var(--gold); background: #000; padding: 2px 14px; border: 2px solid var(--gold); }
+
+    /* Delegate Grid Wall */
+    .delegate-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px;
+      overflow-y: auto; background: var(--panel); border: var(--border-dark); padding: 12px;
+    }
+
+    .delegate-card {
+      background: #000; border: 2px solid var(--panel-light); padding: 10px;
+      display: flex; flex-direction: column; align-items: center; position: relative;
+      transition: all 0.15s; cursor: pointer;
+    }
+    .delegate-card.active-speaker { border-color: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+    .delegate-card.raised-placard { border-color: var(--gold); box-shadow: 0 0 12px var(--gold); }
+    
+    .delegate-card-avatar {
+      width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--muted);
+      display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 6px;
+      background: var(--panel-light);
+    }
+    .delegate-card-name { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 800; text-align: center; color: var(--white); }
+    .delegate-card-status { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--acid); margin-top: 4px; }
+    
+    .placard-badge {
+      position: absolute; top: 6px; right: 6px; background: var(--gold); color: #000;
+      font-size: 0.65rem; font-weight: 900; padding: 2px 4px; border-radius: 2px;
+      font-family: 'JetBrains Mono', monospace; display: none;
+    }
+    .delegate-card.raised-placard .placard-badge { display: block; }
+
+    /* Right Sidebar Tabs */
+    .sidebar-area {
+      background: var(--panel); border-left: var(--border-gold);
+      display: grid; grid-template-rows: 48px 1fr; overflow: hidden;
+    }
+
+    .sidebar-tabs {
+      display: flex; background: #000; border-bottom: 2px solid var(--panel-light);
+    }
+    .tab-btn {
+      flex: 1; background: transparent; border: none; color: var(--muted);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 800;
+      cursor: pointer; transition: all 0.15s; border-bottom: 3px solid transparent;
+    }
+    .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); background: var(--panel); }
+
+    .tab-content { padding: 16px; overflow-y: auto; height: 100%; display: none; }
+    .tab-content.active { display: block; }
+
+    /* GSL Queue Styling */
+    .gsl-item {
+      background: #000; border: 2px solid var(--panel-light); padding: 10px 14px;
+      margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+    }
+    .gsl-item.speaking { border-color: var(--acid); background: rgba(204, 255, 0, 0.08); }
+
+    /* Digital Chits (Note Passing) */
+    .chat-box {
+      background: #000; border: 2px solid var(--panel-light); height: 260px;
+      overflow-y: auto; padding: 10px; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem; margin-bottom: 12px;
+    }
+    .chat-msg { margin-bottom: 8px; line-height: 1.4; }
+    .chat-msg .sender { color: var(--gold); font-weight: 800; }
+    .chat-msg .recipient { color: var(--cyan); font-weight: 800; }
+    .chat-msg .text { color: var(--white); }
+
+    /* Working Paper Resolution Editor */
+    .clause-box {
+      background: #000; border: 2px solid var(--cyan); padding: 12px;
+      margin-bottom: 12px; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+    }
+    .clause-title { color: var(--acid); font-weight: 800; margin-bottom: 4px; text-transform: uppercase; }
+
+    /* Bottom Action Controls Bar */
+    footer.chamber-footer {
+      background: var(--panel); border-top: var(--border-gold);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 20px; z-index: 100;
+    }
+
+    .ctrl-group { display: flex; align-items: center; gap: 10px; }
+
+    .ctrl-btn {
+      background: var(--panel-light); border: 2px solid var(--muted); color: var(--white);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 800;
+      padding: 10px 16px; cursor: pointer; text-transform: uppercase; transition: all 0.15s;
+    }
+    .ctrl-btn:hover { border-color: var(--gold); color: var(--gold); background: #000; }
+    .ctrl-btn.active { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+    
+    .gavel-btn {
+      background: var(--gold); color: #000; border: 2px solid #000;
+      font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 900;
+      padding: 10px 20px; cursor: pointer; box-shadow: 3px 3px 0px var(--cyan);
+    }
+    .gavel-btn:hover { background: var(--acid); transform: translateY(-2px); }
+
+    /* Voting Overlay Modal */
+    .vote-modal {
+      position: fixed; inset: 0; background: rgba(5, 7, 12, 0.92); backdrop-filter: blur(10px);
+      z-index: 99999; display: flex; align-items: center; justify-content: center; padding: 20px;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .vote-modal.open { opacity: 1; pointer-events: auto; }
+
+    .vote-card {
+      background: var(--panel); border: var(--border-gold); box-shadow: var(--shadow-cyan);
+      padding: 36px; max-width: 550px; width: 100%; text-align: center; position: relative;
+    }
+    .vote-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 24px; }
+    .vote-btn-yes { background: var(--acid); color: #000; border: 2px solid #000; font-family: 'Syne', sans-serif; font-weight: 900; font-size: 1.1rem; padding: 16px; cursor: pointer; }
+    .vote-btn-no { background: var(--crimson); color: #fff; border: 2px solid #000; font-family: 'Syne', sans-serif; font-weight: 900; font-size: 1.1rem; padding: 16px; cursor: pointer; }
+    .vote-btn-abs { background: var(--panel-light); color: #fff; border: 2px solid var(--muted); font-family: 'Syne', sans-serif; font-weight: 900; font-size: 1.1rem; padding: 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <div id="gavelFlash"></div>
+
+  <div class="app-layout">
+    <!-- TOP HEADER -->
+    <header class="chamber-header">
+      <a href="/lobby.html" class="brand-mini">
+        <img src="logo.png" alt="Logo" />
+        <div class="brand-mini-title">MUN<span>VERSE</span></div>
+      </a>
+
+      <div class="chamber-info">
+        <span class="chamber-badge">● LIVE CHAMBER</span>
+        <span id="chamberTitleHeader">UNSC // SOUTH CHINA SEA CRISIS</span>
+        <span style="color:var(--gold);" id="chamberRoleHeader">ROLE: DELEGATE (FRANCE)</span>
+      </div>
+
+      <div>
+        <button class="ctrl-btn" onclick="window.location.href='/lobby.html'">← LEAVE CHAMBER</button>
+      </div>
+    </header>
+
+    <!-- MIDDLE MAIN WORKSPACE -->
+    <div class="chamber-main">
+      <!-- Left: Video Area -->
+      <div class="video-stage-area">
+        <!-- Spotlight Speaker Stage -->
+        <div class="spotlight-stage">
+          <video id="localWebcam" class="spotlight-video" autoplay playsinline muted style="display:none;"></video>
+          <div class="spotlight-avatar" id="spotlightAvatar">🇫🇷</div>
+
+          <div class="spotlight-hud">
+            <div class="spotlight-speaker-name" id="spotlightSpeakerName">
+              <span>🇫🇷</span> DELEGATE OF FRANCE (CURRENT SPEAKER)
+            </div>
+            <div class="spotlight-timer" id="spotlightTimer">01:30</div>
+          </div>
+        </div>
+
+        <!-- Delegate Video Matrix Wall -->
+        <div class="delegate-grid" id="delegateWall">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Right: Interactive Tabs Sidebar -->
+      <div class="sidebar-area">
+        <div class="sidebar-tabs">
+          <button class="tab-btn active" onclick="switchSidebarTab('gsl', this)">🎙️ GSL QUEUE</button>
+          <button class="tab-btn" onclick="switchSidebarTab('chits', this)">✉️ CHITS (NOTES)</button>
+          <button class="tab-btn" onclick="switchSidebarTab('paper', this)">📜 DRAFT RESOLUTION</button>
+        </div>
+
+        <!-- GSL Tab -->
+        <div class="tab-content active" id="tabGSL">
+          <div style="font-family:'JetBrains Mono', monospace; font-size:0.8rem; color:var(--acid); font-weight:800; margin-bottom:12px;">
+            > GENERAL SPEAKERS LIST QUEUE
+          </div>
+          <div id="gslQueueContainer">
+            <!-- Dynamic GSL items -->
+          </div>
+
+          <div style="margin-top:16px;">
+            <button class="ctrl-btn" style="width:100%; background:var(--gold); color:#000; border-color:#000;" onclick="joinGSL()">
+              ➕ ADD ME TO GSL QUEUE
+            </button>
+          </div>
+
+          <!-- Chair Controls Box (Visible if Role === Chair or testing) -->
+          <div style="margin-top:24px; border-top:2px solid var(--panel-light); padding-top:16px;" id="chairControlsPanel">
+            <div style="font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:var(--cyan); font-weight:800; margin-bottom:8px;">
+              [ CHAIR MODERATION PANELS ]
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <button class="ctrl-btn" onclick="chairNextSpeaker()">▶ NEXT SPEAKER</button>
+              <button class="ctrl-btn" onclick="chairToggleCaucus()">🔄 TOGGLE CAUCUS</button>
+              <button class="ctrl-btn" style="grid-column: span 2;" onclick="openVotingModal()">🗳️ INITIATE RESOLUTION VOTE</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chits Tab -->
+        <div class="tab-content" id="tabChits">
+          <div style="font-family:'JetBrains Mono', monospace; font-size:0.8rem; color:var(--cyan); font-weight:800; margin-bottom:12px;">
+            > DIGITAL CHITS (NOTE PASSING)
+          </div>
+          <div class="chat-box" id="chitsBox">
+            <div class="chat-msg">
+              <span class="sender">Delegate of UK:</span> <span class="text">Delegate of France, do you support operative clause 2?</span>
+            </div>
+            <div class="chat-msg">
+              <span class="sender">Chair Table:</span> <span class="text">Point of Order acknowledged. Speaking time remains 90 seconds.</span>
+            </div>
+          </div>
+
+          <div>
+            <select id="chitRecipient" class="ctrl-btn" style="width:100%; margin-bottom:8px; background:#000;">
+              <option value="Chair Table">To: Chair Table (Point of Order)</option>
+              <option value="Delegate of UK">To: Delegate of United Kingdom</option>
+              <option value="Delegate of USA">To: Delegate of United States</option>
+              <option value="Delegate of China">To: Delegate of China</option>
+              <option value="All Committee">To: All Committee (Public Note)</option>
+            </select>
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="chitInput" class="ctrl-btn" style="flex:1; background:#000; text-transform:none;" placeholder="Type confidential note..." />
+              <button class="ctrl-btn" style="background:var(--cyan); color:#000;" onclick="sendChit()">SEND</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Draft Resolution Tab -->
+        <div class="tab-content" id="tabPaper">
+          <div style="font-family:'JetBrains Mono', monospace; font-size:0.8rem; color:var(--acid); font-weight:800; margin-bottom:12px;">
+            > DRAFT RESOLUTION 1.1 (COLLABORATIVE)
+          </div>
+          <div style="margin-bottom:12px; font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:var(--muted);">
+            SPONSORS: France, United Kingdom | SIGNATORIES: USA, Germany, Japan
+          </div>
+
+          <div id="clausesContainer">
+            <div class="clause-box">
+              <div class="clause-title">PREAMBULARY CLAUSE 1</div>
+              <div><em>Reaffirming</em> Article 56 of UNCLOS regarding sovereign EEZ rights...</div>
+            </div>
+            <div class="clause-box">
+              <div class="clause-title">OPERATIVE CLAUSE 1</div>
+              <div><strong>Calls upon</strong> all naval forces to immediately institute a 12-nautical-mile de-escalation buffer...</div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <input type="text" id="newClauseInput" class="ctrl-btn" style="width:100%; margin-bottom:8px; background:#000; text-transform:none;" placeholder="Add operative clause text..." />
+            <button class="ctrl-btn" style="width:100%; background:var(--acid); color:#000;" onclick="addClause()">➕ ADD CLAUSE TO DRAFT</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM ACTION BAR -->
+    <footer class="chamber-footer">
+      <div class="ctrl-group">
+        <button class="ctrl-btn" id="micBtn" onclick="toggleMic()">🎤 MIC: ON</button>
+        <button class="ctrl-btn" id="camBtn" onclick="toggleCam()">📹 CAM: ON</button>
+        <button class="ctrl-btn" id="placardBtn" onclick="raisePlacard()">✋ RAISE PLACARD</button>
+      </div>
+
+      <div class="ctrl-group">
+        <button class="gavel-btn" onclick="strikeGavel()">🔨 STRIKE GAVEL</button>
+      </div>
+
+      <div class="ctrl-group">
+        <button class="ctrl-btn" style="background:var(--crimson); color:#fff;" onclick="endSessionAndSave()">🎬 END SESSION & SAVE TO MUNTUBE</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- VOTING MODAL -->
+  <div class="vote-modal" id="voteModal">
+    <div class="vote-card">
+      <div style="font-family:'Syne', sans-serif; font-size:1.8rem; font-weight:900; text-transform:uppercase; color:var(--white);">
+        VOTING PROCEDURE ON DRAFT RESOLUTION 1.1
+      </div>
+      <div style="font-family:'JetBrains Mono', monospace; font-size:0.85rem; color:var(--cyan); margin-top:8px;">
+        REQUIREMENT: 2/3 MAJORITY (P5 VETO ENFORCED FOR UNSC)
+      </div>
+
+      <div class="vote-actions">
+        <button class="vote-btn-yes" onclick="castVote('IN FAVOR')">✅ IN FAVOR</button>
+        <button class="vote-btn-no" onclick="castVote('AGAINST')">❌ AGAINST</button>
+        <button class="vote-btn-abs" onclick="castVote('ABSTAIN')">⚪ ABSTAIN</button>
+      </div>
+
+      <div id="voteResultBanner" style="margin-top:20px; font-family:'Syne', sans-serif; font-size:1.4rem; font-weight:900; display:none;"></div>
+    </div>
+  </div>
+
+  <script>
+    // URL Params parsing
+    const urlParams = new URLSearchParams(window.location.search);
+    const roomId = urlParams.get('roomId') || '1';
+    const roomTitle = decodeURIComponent(urlParams.get('title') || 'UNSC // Emergency Session');
+    const committeeType = urlParams.get('committee') || 'UNSC';
+    const delegateName = decodeURIComponent(urlParams.get('name') || 'Honorable Delegate');
+    const userRole = urlParams.get('role') || 'Delegate';
+    const countryCode = urlParams.get('code') || 'FRA';
+    const countryName = decodeURIComponent(urlParams.get('country') || 'France');
+    const countryFlag = decodeURIComponent(urlParams.get('flag') || '🇫🇷');
+
+    // Update UI headers
+    document.getElementById('chamberTitleHeader').textContent = roomTitle.toUpperCase();
+    document.getElementById('chamberRoleHeader').textContent = `ROLE: ${userRole.toUpperCase()} (${countryFlag} ${countryName.toUpperCase()})`;
+
+    // Audio Synth for Gavel
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function strikeGavel() {
+      // Audio synth impact
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(140, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(30, audioCtx.currentTime + 0.25);
+        gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.25);
+      } catch(e){}
+
+      // Visual screen flash
+      const flash = document.getElementById('gavelFlash');
+      flash.classList.add('active');
+      setTimeout(() => flash.classList.remove('active'), 200);
+
+      // Log in chits
+      const box = document.getElementById('chitsBox');
+      box.innerHTML += `<div class="chat-msg" style="color:var(--crimson); font-weight:800;">🔨 [CHAIR GAVEL STRUCK] Decorum is enforced in the chamber!</div>`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // MediaDevices Camera & Mic Setup
+    let localStream = null;
+    let isMicOn = true;
+    let isCamOn = true;
+
+    async function initMedia() {
+      try {
+        localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        const videoEl = document.getElementById('localWebcam');
+        videoEl.srcObject = localStream;
+        videoEl.style.display = 'block';
+        document.getElementById('spotlightAvatar').style.display = 'none';
+      } catch (err) {
+        console.log('Camera access denied or unavailable; using avatar mode.');
+      }
+    }
+    initMedia();
+
+    function toggleMic() {
+      isMicOn = !isMicOn;
+      if (localStream) {
+        localStream.getAudioTracks().forEach(t => t.enabled = isMicOn);
+      }
+      const btn = document.getElementById('micBtn');
+      btn.textContent = isMicOn ? '🎤 MIC: ON' : '🔇 MIC: OFF';
+      btn.classList.toggle('active', !isMicOn);
+    }
+
+    function toggleCam() {
+      isCamOn = !isCamOn;
+      const videoEl = document.getElementById('localWebcam');
+      const avatarEl = document.getElementById('spotlightAvatar');
+      if (localStream) {
+        localStream.getVideoTracks().forEach(t => t.enabled = isCamOn);
+      }
+      if (isCamOn && localStream) {
+        videoEl.style.display = 'block';
+        avatarEl.style.display = 'none';
+      } else {
+        videoEl.style.display = 'none';
+        avatarEl.style.display = 'flex';
+      }
+      const btn = document.getElementById('camBtn');
+      btn.textContent = isCamOn ? '📹 CAM: ON' : '📷 CAM: OFF';
+      btn.classList.toggle('active', !isCamOn);
+    }
+
+    // Dynamic Delegate Grid Wall
+    const delegatesList = [
+      { code: countryCode, flag: countryFlag, name: `${countryFlag} ${countryName} (YOU)`, status: "Speaking", active: true, placard: false },
+      { code: "USA", flag: "🇺🇸", name: "🇺🇸 United States", status: "Present & Voting", active: false, placard: false },
+      { code: "GBR", flag: "🇬🇧", name: "🇬🇧 United Kingdom", status: "Present & Voting", active: false, placard: true },
+      { code: "CHN", flag: "🇨🇳", name: "🇨🇳 China", status: "Present", active: false, placard: false },
+      { code: "RUS", flag: "🇷🇺", name: "🇷🇺 Russia", status: "Present & Voting", active: false, placard: false },
+      { code: "IND", flag: "🇮🇳", name: "🇮🇳 India", status: "Present", active: false, placard: false },
+      { code: "DEU", flag: "🇩🇪", name: "🇩🇪 Germany", status: "Present & Voting", active: false, placard: true },
+      { code: "JPN", flag: "🇯🇵", name: "🇯🇵 Japan", status: "Present", active: false, placard: false }
+    ];
+
+    function renderDelegateWall() {
+      const wall = document.getElementById('delegateWall');
+      let html = '';
+      delegatesList.forEach(d => {
+        html += `
+          <div class="delegate-card ${d.active ? 'active-speaker' : ''} ${d.placard ? 'raised-placard' : ''}">
+            <div class="placard-badge">✋ PLACARD</div>
+            <div class="delegate-card-avatar">${d.flag}</div>
+            <div class="delegate-card-name">${d.name}</div>
+            <div class="delegate-card-status">${d.status}</div>
+          </div>
+        `;
+      });
+      wall.innerHTML = html;
+    }
+    renderDelegateWall();
+
+    // GSL Speaker Queue Logic
+    let gslQueue = [
+      { flag: countryFlag, name: `${countryFlag} ${countryName} (YOU)`, time: 90, active: true },
+      { flag: "🇬🇧", name: "🇬🇧 United Kingdom", time: 90, active: false },
+      { flag: "🇺🇸", name: "🇺🇸 United States", time: 90, active: false },
+      { flag: "🇩🇪", name: "🇩🇪 Germany", time: 90, active: false }
+    ];
+
+    function renderGSL() {
+      const container = document.getElementById('gslQueueContainer');
+      let html = '';
+      gslQueue.forEach((item, idx) => {
+        html += `
+          <div class="gsl-item ${item.active ? 'speaking' : ''}">
+            <span>${idx + 1}. ${item.name}</span>
+            <span style="color:var(--gold); font-weight:800;">${item.active ? '🎙️ SPEAKING' : 'QUEUED'}</span>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+    renderGSL();
+
+    // Countdown Timer
+    let speakerTimerVal = 90;
+    setInterval(() => {
+      if (speakerTimerVal > 0) {
+        speakerTimerVal--;
+        const m = String(Math.floor(speakerTimerVal / 60)).padStart(2, '0');
+        const s = String(speakerTimerVal % 60).padStart(2, '0');
+        document.getElementById('spotlightTimer').textContent = `${m}:${s}`;
+      }
+    }, 1000);
+
+    function joinGSL() {
+      gslQueue.push({ flag: countryFlag, name: `${countryFlag} ${countryName} (YOU)`, time: 90, active: false });
+      renderGSL();
+    }
+
+    function chairNextSpeaker() {
+      if (gslQueue.length > 0) {
+        gslQueue.shift();
+        if (gslQueue.length > 0) {
+          gslQueue[0].active = true;
+          document.getElementById('spotlightSpeakerName').innerHTML = `<span>${gslQueue[0].flag}</span> ${gslQueue[0].name.toUpperCase()} (CURRENT SPEAKER)`;
+          document.getElementById('spotlightAvatar').textContent = gslQueue[0].flag;
+          speakerTimerVal = 90;
+        }
+        renderGSL();
+      }
+    }
+
+    function raisePlacard() {
+      const d = delegatesList.find(x => x.code === countryCode);
+      if (d) d.placard = !d.placard;
+      renderDelegateWall();
+      strikeGavel();
+    }
+
+    // Sidebar Tab Switching
+    function switchSidebarTab(tabName, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      if (tabName === 'gsl') document.getElementById('tabGSL').classList.add('active');
+      if (tabName === 'chits') document.getElementById('tabChits').classList.add('active');
+      if (tabName === 'paper') document.getElementById('tabPaper').classList.add('active');
+    }
+
+    // Chit Messaging
+    function sendChit() {
+      const text = document.getElementById('chitInput').value;
+      const recipient = document.getElementById('chitRecipient').value;
+      if (!text.trim()) return;
+
+      const box = document.getElementById('chitsBox');
+      box.innerHTML += `
+        <div class="chat-msg">
+          <span class="sender">${countryFlag} ${countryName}:</span> To <span class="recipient">[${recipient}]</span>: <span class="text">${text}</span>
+        </div>
+      `;
+      document.getElementById('chitInput').value = '';
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // Clause Adding
+    function addClause() {
+      const text = document.getElementById('newClauseInput').value;
+      if (!text.trim()) return;
+      const container = document.getElementById('clausesContainer');
+      const count = container.children.length + 1;
+      container.innerHTML += `
+        <div class="clause-box">
+          <div class="clause-title">OPERATIVE CLAUSE ${count}</div>
+          <div>${text}</div>
+        </div>
+      `;
+      document.getElementById('newClauseInput').value = '';
+    }
+
+    // Voting Procedure
+    function openVotingModal() {
+      document.getElementById('voteModal').classList.add('open');
+      document.getElementById('voteResultBanner').style.display = 'none';
+    }
+
+    function castVote(voteType) {
+      const banner = document.getElementById('voteResultBanner');
+      banner.style.display = 'block';
+
+      if (voteType === 'IN FAVOR') {
+        banner.innerHTML = `<span style="color:var(--acid);">✅ RESOLUTION 1.1 PASSED (14 IN FAVOR, 1 AGAINST)</span>`;
+      } else if (voteType === 'AGAINST') {
+        if (committeeType === 'UNSC' && (countryCode === 'USA' || countryCode === 'CHN' || countryCode === 'RUS' || countryCode === 'GBR' || countryCode === 'FRA')) {
+          banner.innerHTML = `<span style="color:var(--crimson);">🚫 RESOLUTION VETOED BY P5 MEMBER (${countryName.toUpperCase()})</span>`;
+        } else {
+          banner.innerHTML = `<span style="color:var(--crimson);">❌ RESOLUTION 1.1 FAILED (4 IN FAVOR, 11 AGAINST)</span>`;
+        }
+      } else {
+        banner.innerHTML = `<span style="color:var(--gold);">⚪ VOTE RECORDED: ABSTAIN</span>`;
+      }
+
+      setTimeout(() => {
+        document.getElementById('voteModal').classList.remove('open');
+      }, 3000);
+    }
+
+    // End Session & Save to MUNtube Archive
+    async function endSessionAndSave() {
+      const archiveData = {
+        title: roomTitle,
+        committee: committeeType,
+        agenda: roomTitle,
+        resolutionOutcome: "Passed",
+        participatingCountries: ["🇫🇷 France", "🇺🇸 USA", "🇬🇧 UK", "🇨🇳 China", "🇷🇺 Russia", "🇮🇳 India"],
+        duration: "45m 20s",
+        date: new Date().toISOString()
+      };
+
+      try {
+        await fetch('/api/archive', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(archiveData)
+        });
+      } catch(e){}
+
+      window.location.href = `/muntube.html?savedTitle=${encodeURIComponent(roomTitle)}`;
+    }
+  </script>
+</body>
+</html>

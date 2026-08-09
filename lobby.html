@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MUNVERSE // LOBBY — OPEN TOPIC & SCENARIO CHAMBERS</title>
+  <link rel="icon" type="image/png" href="/logo.png?v=2" />
+  <link rel="shortcut icon" type="image/png" href="/logo.png?v=2" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;0,800;1,400&family=Space+Grotesk:wght@500;700;900&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #05070c;
+      --panel: #0d111a;
+      --panel-light: #161c28;
+      --gold: #ffd700;
+      --cyan: #00f0ff;
+      --acid: #ccff00;
+      --crimson: #ff0055;
+      --white: #ffffff;
+      --muted: #8a96a8;
+      --border-gold: 3px solid #ffd700;
+      --border-cyan: 3px solid #00f0ff;
+      --border-acid: 3px solid #ccff00;
+      --border-dark: 3px solid #1f293d;
+      --shadow-gold: 6px 6px 0px #ffd700;
+      --shadow-cyan: 6px 6px 0px #00f0ff;
+      --shadow-acid: 6px 6px 0px #ccff00;
+      --shadow-dark: 8px 8px 0px #000000;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    body {
+      overflow-x: hidden;
+      cursor: crosshair;
+      min-height: 100vh;
+      background-image: 
+        radial-gradient(rgba(0, 240, 255, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(255, 215, 0, 0.05) 1px, transparent 0);
+      background-size: 32px 32px;
+    }
+
+    #cursor-follower {
+      position: fixed;
+      width: 28px; height: 28px;
+      border: 2px solid var(--gold);
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    #cursor-follower::after { content: ''; width: 4px; height: 4px; background: var(--cyan); }
+
+    .scanline {
+      position: fixed; inset: 0;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+      background-size: 100% 4px;
+      pointer-events: none; z-index: 900; opacity: 0.5;
+    }
+
+    /* Sticky Navbar */
+    .header-sticky {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(5, 7, 12, 0.96); backdrop-filter: blur(12px);
+      border-bottom: var(--border-gold);
+    }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 32px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .brand-logo-img { width: 44px; height: 44px; border: 2px solid var(--gold); box-shadow: 4px 4px 0px var(--cyan); object-fit: cover; }
+    .brand-title { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 900; color: var(--white); text-transform: uppercase; }
+    .brand-title span { color: var(--gold); background: var(--crimson); padding: 0 8px; }
+
+    .nav-actions { display: flex; align-items: center; gap: 14px; }
+    .nav-link {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 800;
+      color: var(--cyan); text-decoration: none; padding: 8px 14px; border: 2px solid var(--cyan);
+      background: var(--panel); box-shadow: 3px 3px 0px #000; transition: all 0.15s;
+    }
+    .nav-link:hover { background: var(--cyan); color: #000; }
+    .nav-link.active { background: var(--gold); color: #000; border-color: #000; box-shadow: 3px 3px 0px var(--cyan); }
+
+    /* Layout Container */
+    .container { max-width: 1320px; margin: 0 auto; padding: 40px 24px; }
+
+    .page-title {
+      font-family: 'Syne', sans-serif; font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 900;
+      text-transform: uppercase; line-height: 0.95; margin-bottom: 12px;
+    }
+    .page-title span { color: var(--gold); background: var(--crimson); padding: 0 10px; border: 2px solid #000; }
+    .page-sub { font-family: 'JetBrains Mono', monospace; color: var(--cyan); font-size: 0.95rem; margin-bottom: 40px; text-transform: uppercase; }
+
+    /* Profile / Setup Card */
+    .setup-card {
+      background: var(--panel); border: var(--border-gold); box-shadow: var(--shadow-cyan);
+      padding: 32px; margin-bottom: 48px; position: relative;
+    }
+    .setup-card::before {
+      content: '[ 01 // DELEGATE PORTFOLIO & IDENTITY SETUP ]';
+      position: absolute; top: -14px; left: 24px;
+      background: var(--gold); color: #000; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem; font-weight: 900; padding: 2px 10px; border: 2px solid #000;
+    }
+
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 10px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-label { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 800; color: var(--acid); text-transform: uppercase; }
+    .form-control {
+      background: #000; border: 2px solid var(--muted); color: var(--white);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; padding: 14px 16px; outline: none;
+    }
+    .form-control:focus { border-color: var(--cyan); }
+
+    /* Country Matrix Drawer */
+    .country-select-box {
+      display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; margin-top: 12px;
+      scrollbar-width: thin; scrollbar-color: var(--gold) #000;
+    }
+    .c-chip {
+      background: #000; border: 2px solid var(--panel-light); padding: 10px 16px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 800;
+      white-space: nowrap; cursor: pointer; display: flex; align-items: center; gap: 8px;
+    }
+    .c-chip:hover { border-color: var(--cyan); color: var(--cyan); }
+    .c-chip.selected { background: var(--gold); color: #000; border-color: #000; box-shadow: 3px 3px 0px var(--cyan); }
+
+    /* Custom Room Creator */
+    .create-room-box {
+      background: var(--panel); border: var(--border-acid); box-shadow: var(--shadow-dark);
+      padding: 32px; margin-bottom: 48px; position: relative;
+    }
+    .create-room-box::before {
+      content: '[ 02 // CREATE CUSTOM DEBATE CHAMBER ]';
+      position: absolute; top: -14px; left: 24px;
+      background: var(--acid); color: #000; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem; font-weight: 900; padding: 2px 10px; border: 2px solid #000;
+    }
+
+    .btn-brutal {
+      background: var(--gold); color: #000; border: 3px solid #000;
+      font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 900;
+      padding: 16px 32px; cursor: pointer; text-transform: uppercase;
+      box-shadow: 4px 4px 0px var(--cyan); transition: all 0.15s;
+    }
+    .btn-brutal:hover { transform: translate(-3px, -3px); box-shadow: 7px 7px 0px var(--acid); background: var(--acid); }
+
+    /* Scenario Cards Grid */
+    .scenario-header { border-left: 8px solid var(--cyan); padding-left: 18px; margin-bottom: 32px; }
+    .scenario-header h2 { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 900; text-transform: uppercase; }
+
+    .room-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 28px; }
+    .room-card {
+      background: var(--panel); border: 3px solid #1f293d; padding: 28px; position: relative;
+      transition: all 0.2s ease; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .room-card:hover { transform: translate(-6px, -6px); border-color: var(--gold); box-shadow: 8px 8px 0px var(--gold); }
+    .room-card.featured { border-color: var(--cyan); box-shadow: 5px 5px 0px var(--cyan); }
+
+    .room-cat {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 900;
+      background: #000; color: var(--gold); border: 1px solid var(--gold); padding: 2px 8px;
+      display: inline-block; margin-bottom: 12px;
+    }
+    .room-title { font-family: 'Syne', sans-serif; font-size: 1.35rem; font-weight: 900; margin-bottom: 10px; text-transform: uppercase; }
+    .room-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+
+    .room-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; border-top: 1px solid var(--panel-light);
+      padding-top: 14px; margin-top: 14px;
+    }
+    .room-live { color: var(--crimson); font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .live-dot { width: 8px; height: 8px; background: var(--crimson); border-radius: 50%; animation: blink 1s infinite alternate; }
+
+    .enter-btn {
+      background: var(--cyan); color: #000; border: 2px solid #000;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 900;
+      padding: 10px 18px; cursor: pointer; box-shadow: 3px 3px 0px var(--gold);
+      text-transform: uppercase; transition: all 0.15s;
+    }
+    .enter-btn:hover { background: var(--acid); box-shadow: 5px 5px 0px var(--white); transform: translateY(-2px); }
+
+    footer { border-top: var(--border-gold); background: #020306; padding: 40px 32px; margin-top: 80px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .footer-brand { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 900; color: var(--gold); }
+    .footer-copy { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <div class="scanline"></div>
+  <div id="cursor-follower"></div>
+
+  <header class="header-sticky">
+    <nav>
+      <a href="/" class="brand">
+        <img src="logo.png" alt="MUNverse Logo" class="brand-logo-img" />
+        <div class="brand-title">MUN<span>VERSE</span></div>
+      </a>
+
+      <div class="nav-actions">
+        <a href="/" class="nav-link">🏠 HOME</a>
+        <a href="/lobby.html" class="nav-link active">🌐 LOBBY & SCENARIOS</a>
+        <a href="/muntube.html" class="nav-link">🎬 MUNTUBE ARCHIVE</a>
+        <a href="/chamber.html" class="nav-link">🏛️ LIVE CHAMBER</a>
+        <a href="/admin" class="nav-link">🔐 ADMIN</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1 class="page-title">CHAMBER <span>LOBBY</span></h1>
+    <div class="page-sub">> CHOOSE YOUR DELEGATION PORTFOLIO & ENTER A LIVE SIMULATION</div>
+
+    <!-- 01: PROFILE & COUNTRY SELECTION -->
+    <div class="setup-card">
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">DELEGATE DISPLAY NAME</label>
+          <input type="text" id="delegateNameInput" class="form-control" value="Honorable Delegate" placeholder="e.g. Ambassador Smith" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">PARTICIPATION ROLE</label>
+          <select id="roleSelect" class="form-control">
+            <option value="Delegate">🎙️ Delegate (Speaker & Voter)</option>
+            <option value="Chair">🔨 Chair / Director (Chamber Moderator)</option>
+            <option value="Observer">👁️ Observer (View-Only Mode)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">SELECTED NATION PORTFOLIO</label>
+          <input type="text" id="selectedCountryDisplay" class="form-control" value="🇫🇷 FRANCE (UNSC P5)" readonly style="color:var(--gold); font-weight:800;" />
+        </div>
+      </div>
+
+      <div style="margin-top:20px;">
+        <div class="form-label" style="margin-bottom:8px;">SELECT COUNTRY FROM MATRIX:</div>
+        <div class="country-select-box" id="countryChipsContainer">
+          <div class="c-chip selected" onclick="pickCountry('FRA', '🇫🇷', 'France')">🇫🇷 FRANCE</div>
+          <div class="c-chip" onclick="pickCountry('USA', '🇺🇸', 'United States')">🇺🇸 USA</div>
+          <div class="c-chip" onclick="pickCountry('IND', '🇮🇳', 'India')">🇮🇳 INDIA</div>
+          <div class="c-chip" onclick="pickCountry('DEU', '🇩🇪', 'Germany')">🇩🇪 GERMANY</div>
+          <div class="c-chip" onclick="pickCountry('JPN', '🇯🇵', 'Japan')">🇯🇵 JAPAN</div>
+          <div class="c-chip" onclick="pickCountry('BRA', '🇧🇷', 'Brazil')">🇧🇷 BRAZIL</div>
+          <div class="c-chip" onclick="pickCountry('GBR', '🇬🇧', 'United Kingdom')">🇬🇧 UNITED KINGDOM</div>
+          <div class="c-chip" onclick="pickCountry('ZAF', '🇿🇦', 'South Africa')">🇿🇦 SOUTH AFRICA</div>
+          <div class="c-chip" onclick="pickCountry('CHN', '🇨🇳', 'China')">🇨🇳 CHINA</div>
+          <div class="c-chip" onclick="pickCountry('RUS', '🇷🇺', 'Russia')">🇷🇺 RUSSIA</div>
+          <div class="c-chip" onclick="pickCountry('MEX', '🇲🇽', 'Mexico')">🇲🇽 MEXICO</div>
+          <div class="c-chip" onclick="pickCountry('NGA', '🇳🇬', 'Nigeria')">🇳🇬 NIGERIA</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02: CREATE CUSTOM ROOM -->
+    <div class="create-room-box">
+      <form onsubmit="handleCreateRoom(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">CUSTOM ROOM TITLE / TOPIC</label>
+            <input type="text" id="customTopicInput" class="form-control" placeholder="e.g. Emergency Summit on Arctic Mineral Mining" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">COMMITTEE TYPE</label>
+            <select id="customCommitteeInput" class="form-control">
+              <option value="UNSC">UN Security Council (UNSC)</option>
+              <option value="DISEC">Disarmament & Security (DISEC)</option>
+              <option value="UNHRC">Human Rights Council (UNHRC)</option>
+              <option value="Crisis">Emergency Crisis Committee</option>
+              <option value="Open">Open Community Forum</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">DEFAULT SPEAKING TIME</label>
+            <select id="customTimerInput" class="form-control">
+              <option value="90">90 Seconds (Standard GSL)</option>
+              <option value="60">60 Seconds (Mod Caucus)</option>
+              <option value="45">45 Seconds (Rapid Debate)</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top: 24px; text-align: right;">
+          <button type="submit" class="btn-brutal">🚀 LAUNCH CUSTOM CHAMBER →</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 03: 20 PRESET SCENARIO ROOMS -->
+    <div class="scenario-header">
+      <h2>20 SIMULATION & LARP SCENARIO CHAMBERS</h2>
+      <p>> INSTANT-LAUNCH PRE-CONFIGURED DEBATE ROOMS</p>
+    </div>
+
+    <div class="room-grid" id="scenariosGrid">
+      <!-- Generated via JS -->
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-brand">MUNVERSE//</div>
+    <div class="footer-copy">© 2026 MUNVERSE PLATFORM. REAL DIPLOMACY. REAL-TIME.</div>
+  </footer>
+
+  <script>
+    let selectedCountryObj = { code: 'FRA', flag: '🇫🇷', name: 'France' };
+
+    // Follower cursor
+    const follower = document.getElementById('cursor-follower');
+    document.addEventListener('mousemove', (e) => {
+      follower.style.left = e.clientX + 'px';
+      follower.style.top = e.clientY + 'px';
+    });
+
+    function pickCountry(code, flag, name) {
+      selectedCountryObj = { code, flag, name };
+      document.querySelectorAll('.c-chip').forEach(el => el.classList.remove('selected'));
+      event.currentTarget.classList.add('selected');
+      document.getElementById('selectedCountryDisplay').value = `${flag} ${name.toUpperCase()} (${code})`;
+    }
+
+    const scenarios = [
+      { id: 1, title: "South China Sea Freedom of Navigation Crisis", committee: "UNSC", cat: "EMERGENCY CRISIS", desc: "Naval interception near Spratly Islands. High-stakes maritime protocol debate.", count: 14, speaker: "Philippines" },
+      { id: 2, title: "Artificial Intelligence Autonomous Weapons Ban", committee: "UNSC", cat: "MILITARY TECH", desc: "Debating binding international moratoriums on fully autonomous military drones.", count: 18, speaker: "Germany" },
+      { id: 3, title: "Strait of Hormuz Tanker Standoff", committee: "UNSC", cat: "ENERGY SECURITY", desc: "Commercial oil tanker seizures in international waters amidst regional escalation.", count: 12, speaker: "United Kingdom" },
+      { id: 4, title: "Arctic Sovereignty & Lomonosov Ridge Dispute", committee: "UNSC", cat: "TERRITORIAL CLAIM", desc: "Overlapping seabed shelf claims as polar ice caps recede.", count: 10, speaker: "Canada" },
+      { id: 5, title: "Space Asset Neutralization (ASAT Test)", committee: "UNSC", cat: "OUTER SPACE", desc: "Kinetic satellite destruction creating orbital debris clouds over civilian satellites.", count: 16, speaker: "Japan" },
+      { id: 6, title: "Cyber Warfare & Critical Infrastructure Protection", committee: "DISEC", cat: "CYBER SECURITY", desc: "Establishing Geneva Convention standards for state-sponsored ransomware attacks.", count: 22, speaker: "Estonia" },
+      { id: 7, title: "Non-Proliferation of Tactical Hypersonic Systems", committee: "DISEC", cat: "DISARMAMENT", desc: "Compressed strategic response windows for Mach 5+ nuclear glide vehicles.", count: 15, speaker: "France" },
+      { id: 8, title: "Bioweapon Surveillance & DNA Synthesis Controls", committee: "DISEC", cat: "BIOLOGICAL DEFENSE", desc: "Global verification protocols for desktop gene synthesizers and bio-laboratories.", count: 19, speaker: "Switzerland" },
+      { id: 9, title: "Small Arms Proliferation in Sub-Saharan Zones", committee: "DISEC", cat: "LIGHT WEAPONS", desc: "Mandatory micro-stamping and export tracing for ammunition networks.", count: 11, speaker: "Ghana" },
+      { id: 10, title: "Global Refugee Resettlement & AI Border Screening", committee: "UNHRC", cat: "HUMAN RIGHTS", desc: "Algorithmic bias and judicial review standards for asylum seekers at borders.", count: 24, speaker: "UNHCR Rep" },
+      { id: 11, title: "Climate Displacement & Environmental Refugee Status", committee: "UNHRC", cat: "CLIMATE ACTION", desc: "Legal recognition under Geneva Convention for island nations facing sea level rise.", count: 20, speaker: "Tuvalu" },
+      { id: 12, title: "Protection of Journalists in Armed Conflict Zones", committee: "UNHRC", cat: "PRESS FREEDOM", desc: "Ending state impunity and funding international legal defense for correspondents.", count: 13, speaker: "Colombia" },
+      { id: 13, title: "Digital Privacy & Commercial Spyware Prohibition", committee: "UNHRC", cat: "DIGITAL FREEDOM", desc: "Banning zero-click mobile surveillance tools used against political dissidents.", count: 17, speaker: "Netherlands" },
+      { id: 14, title: "The 1962 Cuban Missile Crisis (ExComm)", committee: "Crisis", cat: "HISTORICAL 1962", desc: "High tension showdown between USA and USSR over U-2 spy plane missile telemetry.", count: 8, speaker: "Ambassador Stevenson" },
+      { id: 15, title: "The 1995 Berlin Climate Summit (COP 1)", committee: "Crisis", cat: "HISTORICAL 1995", desc: "Angela Merkel Chairing the foundation for legally binding global carbon targets.", count: 21, speaker: "Germany" },
+      { id: 16, title: "2045 Orbital Solar Energy Grid Sabotage", committee: "Crisis", cat: "FUTURISTIC 2045", desc: "Jammed microwave wireless power transmission from space-based solar arrays.", count: 14, speaker: "Neo-Tokyo Union" },
+      { id: 17, title: "1919 League of Nations Foundation Plenary", committee: "Crisis", cat: "HISTORICAL 1919", desc: "Woodrow Wilson's 14 Points vs Clemenceau's military enforcement demands.", count: 10, speaker: "USA" },
+      { id: 18, title: "Mars Colonization Sovereignty Treaty of 2050", committee: "Open", cat: "FUTURE SPACE", desc: "Corporate mineral rights on Martian ice craters under 1967 Outer Space Treaty.", count: 25, speaker: "SpaceX Corp" },
+      { id: 19, title: "Universal Basic Income Funded by AI Compute Tax", committee: "Open", cat: "GLOBAL ECONOMY", desc: "Taxing automated compute cycles to fund displacement safety nets globally.", count: 16, speaker: "Nordic Fed" },
+      { id: 20, title: "Geoengineering & Solar Radiation Injection", committee: "Open", cat: "GEOENGINEERING", desc: "Unilateral stratospheric sulfur injection triggering monsoon shifts across continents.", count: 18, speaker: "Island Coalition" }
+    ];
+
+    function renderScenarios() {
+      const grid = document.getElementById('scenariosGrid');
+      let html = '';
+      scenarios.forEach(s => {
+        html += `
+          <div class="room-card ${s.id === 1 ? 'featured' : ''}">
+            <div>
+              <span class="room-cat">${s.cat} // ${s.committee}</span>
+              <div class="room-title">${s.title}</div>
+              <div class="room-desc">${s.desc}</div>
+            </div>
+            <div>
+              <div class="room-meta">
+                <span class="room-live"><span class="live-dot"></span> LIVE // ${s.count} DELEGATES</span>
+                <button class="enter-btn" onclick="enterRoom(${s.id}, '${encodeURIComponent(s.title)}', '${s.committee}')">ENTER CHAMBER →</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      grid.innerHTML = html;
+    }
+
+    function enterRoom(id, title, committee) {
+      const dName = document.getElementById('delegateNameInput').value || 'Honorable Delegate';
+      const role = document.getElementById('roleSelect').value || 'Delegate';
+      const countryCode = selectedCountryObj.code;
+      const countryName = selectedCountryObj.name;
+      const countryFlag = selectedCountryObj.flag;
+
+      const url = `/chamber.html?roomId=${id}&title=${title}&committee=${committee}&name=${encodeURIComponent(dName)}&role=${role}&code=${countryCode}&country=${encodeURIComponent(countryName)}&flag=${encodeURIComponent(countryFlag)}`;
+      window.location.href = url;
+    }
+
+    function handleCreateRoom(e) {
+      e.preventDefault();
+      const title = document.getElementById('customTopicInput').value;
+      const committee = document.getElementById('customCommitteeInput').value;
+      const speakingTime = document.getElementById('customTimerInput').value;
+      const dName = document.getElementById('delegateNameInput').value || 'Honorable Delegate';
+      const role = document.getElementById('roleSelect').value || 'Chair';
+      const countryCode = selectedCountryObj.code;
+      const countryName = selectedCountryObj.name;
+      const countryFlag = selectedCountryObj.flag;
+
+      const roomId = 'custom-' + Date.now();
+      const url = `/chamber.html?roomId=${roomId}&title=${encodeURIComponent(title)}&committee=${committee}&timer=${speakingTime}&name=${encodeURIComponent(dName)}&role=${role}&code=${countryCode}&country=${encodeURIComponent(countryName)}&flag=${encodeURIComponent(countryFlag)}`;
+      window.location.href = url;
+    }
+
+    renderScenarios();
+  </script>
+</body>
+</html>
