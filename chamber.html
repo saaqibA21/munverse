@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MUNVERSE // LIVE DEBATE CHAMBER</title>
+  <title>MUNVERSE // LIVE DEBATE CHAMBER & VOICE SYNTHESIS</title>
   <link rel="icon" type="image/png" href="/logo.png?v=2" />
   <link rel="shortcut icon" type="image/png" href="/logo.png?v=2" />
 
@@ -28,7 +28,6 @@
       --border-dark: 3px solid #1f293d;
       --shadow-gold: 6px 6px 0px #ffd700;
       --shadow-cyan: 6px 6px 0px #00f0ff;
-      --shadow-acid: 6px 6px 0px #ccff00;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -48,12 +47,10 @@
 
     /* Main Grid Layout */
     .app-layout {
-      display: grid;
-      grid-template-rows: 60px 1fr 64px;
+      display: grid; grid-template-rows: 60px 1fr 64px;
       height: 100vh; width: 100vw;
     }
 
-    /* Top Bar */
     header.chamber-header {
       background: var(--panel); border-bottom: var(--border-gold);
       display: flex; align-items: center; justify-content: space-between;
@@ -68,29 +65,22 @@
     .chamber-badge { background: var(--crimson); color: #fff; padding: 2px 8px; font-weight: 800; animation: blink 1s infinite alternate; }
     @keyframes blink { 0% { opacity: 0.3; } 100% { opacity: 1; } }
 
-    /* Middle Chamber Workspace */
     .chamber-main {
-      display: grid;
-      grid-template-columns: 1fr 380px;
+      display: grid; grid-template-columns: 1fr 380px;
       overflow: hidden; background: #000;
     }
 
-    /* Left: Video Stage & Delegate Grid */
     .video-stage-area {
       display: grid; grid-template-rows: 1fr 200px;
       padding: 16px; gap: 16px; background: var(--bg); overflow-y: auto;
     }
 
-    /* Primary Speaker Spotlight Stage */
     .spotlight-stage {
       background: var(--panel); border: var(--border-cyan); box-shadow: var(--shadow-gold);
       position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
     }
 
-    .spotlight-video {
-      width: 100%; height: 100%; object-fit: cover; background: #000;
-    }
-
+    .spotlight-video { width: 100%; height: 100%; object-fit: cover; background: #000; }
     .spotlight-avatar {
       width: 120px; height: 120px; border-radius: 50%; border: 4px solid var(--cyan);
       background: linear-gradient(135deg, var(--panel), var(--panel-light));
@@ -100,14 +90,20 @@
 
     .spotlight-hud {
       position: absolute; bottom: 16px; left: 16px; right: 16px;
-      background: rgba(13, 17, 26, 0.92); border: 2px solid var(--cyan);
+      background: rgba(13, 17, 26, 0.94); border: 2px solid var(--cyan);
       padding: 10px 18px; display: flex; justify-content: space-between; align-items: center;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'JetBrains Mono', monospace; flex-wrap: wrap; gap: 10px;
     }
-    .spotlight-speaker-name { font-size: 1.1rem; font-weight: 800; color: var(--white); display: flex; align-items: center; gap: 10px; }
-    .spotlight-timer { font-size: 1.8rem; font-weight: 900; color: var(--gold); background: #000; padding: 2px 14px; border: 2px solid var(--gold); }
+    .spotlight-speaker-name { font-size: 1.05rem; font-weight: 800; color: var(--white); display: flex; align-items: center; gap: 10px; }
+    .spotlight-timer { font-size: 1.6rem; font-weight: 900; color: var(--gold); background: #000; padding: 2px 14px; border: 2px solid var(--gold); }
 
-    /* Delegate Grid Wall */
+    .voice-play-btn {
+      background: var(--acid); color: #000; border: 2px solid #000;
+      font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 900;
+      padding: 6px 14px; cursor: pointer; text-transform: uppercase; box-shadow: 2px 2px 0px var(--cyan);
+    }
+    .voice-play-btn:hover { background: var(--gold); }
+
     .delegate-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px;
       overflow-y: auto; background: var(--panel); border: var(--border-dark); padding: 12px;
@@ -136,15 +132,12 @@
     }
     .delegate-card.raised-placard .placard-badge { display: block; }
 
-    /* Right Sidebar Tabs */
     .sidebar-area {
       background: var(--panel); border-left: var(--border-gold);
       display: grid; grid-template-rows: 48px 1fr; overflow: hidden;
     }
 
-    .sidebar-tabs {
-      display: flex; background: #000; border-bottom: 2px solid var(--panel-light);
-    }
+    .sidebar-tabs { display: flex; background: #000; border-bottom: 2px solid var(--panel-light); }
     .tab-btn {
       flex: 1; background: transparent; border: none; color: var(--muted);
       font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 800;
@@ -155,7 +148,6 @@
     .tab-content { padding: 16px; overflow-y: auto; height: 100%; display: none; }
     .tab-content.active { display: block; }
 
-    /* GSL Queue Styling */
     .gsl-item {
       background: #000; border: 2px solid var(--panel-light); padding: 10px 14px;
       margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
@@ -163,7 +155,6 @@
     }
     .gsl-item.speaking { border-color: var(--acid); background: rgba(204, 255, 0, 0.08); }
 
-    /* Digital Chits (Note Passing) */
     .chat-box {
       background: #000; border: 2px solid var(--panel-light); height: 260px;
       overflow-y: auto; padding: 10px; font-family: 'JetBrains Mono', monospace;
@@ -174,14 +165,12 @@
     .chat-msg .recipient { color: var(--cyan); font-weight: 800; }
     .chat-msg .text { color: var(--white); }
 
-    /* Working Paper Resolution Editor */
     .clause-box {
       background: #000; border: 2px solid var(--cyan); padding: 12px;
       margin-bottom: 12px; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
     }
     .clause-title { color: var(--acid); font-weight: 800; margin-bottom: 4px; text-transform: uppercase; }
 
-    /* Bottom Action Controls Bar */
     footer.chamber-footer {
       background: var(--panel); border-top: var(--border-gold);
       display: flex; align-items: center; justify-content: space-between;
@@ -205,7 +194,6 @@
     }
     .gavel-btn:hover { background: var(--acid); transform: translateY(-2px); }
 
-    /* Voting Overlay Modal */
     .vote-modal {
       position: fixed; inset: 0; background: rgba(5, 7, 12, 0.92); backdrop-filter: blur(10px);
       z-index: 99999; display: flex; align-items: center; justify-content: center; padding: 20px;
@@ -228,7 +216,6 @@
   <div id="gavelFlash"></div>
 
   <div class="app-layout">
-    <!-- TOP HEADER -->
     <header class="chamber-header">
       <a href="/lobby.html" class="brand-mini">
         <img src="logo.png" alt="Logo" />
@@ -241,16 +228,14 @@
         <span style="color:var(--gold);" id="chamberRoleHeader">ROLE: DELEGATE (FRANCE)</span>
       </div>
 
-      <div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button class="voice-play-btn" id="voiceToggleBtn" onclick="toggleVoiceAudio()">🔊 VOICE: ON</button>
         <button class="ctrl-btn" onclick="window.location.href='/lobby.html'">← LEAVE CHAMBER</button>
       </div>
     </header>
 
-    <!-- MIDDLE MAIN WORKSPACE -->
     <div class="chamber-main">
-      <!-- Left: Video Area -->
       <div class="video-stage-area">
-        <!-- Spotlight Speaker Stage -->
         <div class="spotlight-stage">
           <video id="localWebcam" class="spotlight-video" autoplay playsinline muted style="display:none;"></video>
           <div class="spotlight-avatar" id="spotlightAvatar">🇫🇷</div>
@@ -259,17 +244,14 @@
             <div class="spotlight-speaker-name" id="spotlightSpeakerName">
               <span>🇫🇷</span> DELEGATE OF FRANCE (CURRENT SPEAKER)
             </div>
+            <button class="voice-play-btn" onclick="playCurrentSpeakerVoice()">🔊 SPEAK SPEECH OUT LOUD</button>
             <div class="spotlight-timer" id="spotlightTimer">01:30</div>
           </div>
         </div>
 
-        <!-- Delegate Video Matrix Wall -->
-        <div class="delegate-grid" id="delegateWall">
-          <!-- Rendered dynamically -->
-        </div>
+        <div class="delegate-grid" id="delegateWall"></div>
       </div>
 
-      <!-- Right: Interactive Tabs Sidebar -->
       <div class="sidebar-area">
         <div class="sidebar-tabs">
           <button class="tab-btn active" onclick="switchSidebarTab('gsl', this)">🎙️ GSL QUEUE</button>
@@ -277,14 +259,11 @@
           <button class="tab-btn" onclick="switchSidebarTab('paper', this)">📜 DRAFT RESOLUTION</button>
         </div>
 
-        <!-- GSL Tab -->
         <div class="tab-content active" id="tabGSL">
           <div style="font-family:'JetBrains Mono', monospace; font-size:0.8rem; color:var(--acid); font-weight:800; margin-bottom:12px;">
             > GENERAL SPEAKERS LIST QUEUE
           </div>
-          <div id="gslQueueContainer">
-            <!-- Dynamic GSL items -->
-          </div>
+          <div id="gslQueueContainer"></div>
 
           <div style="margin-top:16px;">
             <button class="ctrl-btn" style="width:100%; background:var(--gold); color:#000; border-color:#000;" onclick="joinGSL()">
@@ -292,7 +271,6 @@
             </button>
           </div>
 
-          <!-- Chair Controls Box (Visible if Role === Chair or testing) -->
           <div style="margin-top:24px; border-top:2px solid var(--panel-light); padding-top:16px;" id="chairControlsPanel">
             <div style="font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:var(--cyan); font-weight:800; margin-bottom:8px;">
               [ CHAIR MODERATION PANELS ]
@@ -305,7 +283,6 @@
           </div>
         </div>
 
-        <!-- Chits Tab -->
         <div class="tab-content" id="tabChits">
           <div style="font-family:'JetBrains Mono', monospace; font-size:0.8rem; color:var(--cyan); font-weight:800; margin-bottom:12px;">
             > DIGITAL CHITS (NOTE PASSING)
@@ -334,7 +311,6 @@
           </div>
         </div>
 
-        <!-- Draft Resolution Tab -->
         <div class="tab-content" id="tabPaper">
           <div style="font-family:'JetBrains Mono', monospace; font-size:0.8rem; color:var(--acid); font-weight:800; margin-bottom:12px;">
             > DRAFT RESOLUTION 1.1 (COLLABORATIVE)
@@ -362,7 +338,6 @@
       </div>
     </div>
 
-    <!-- BOTTOM ACTION BAR -->
     <footer class="chamber-footer">
       <div class="ctrl-group">
         <button class="ctrl-btn" id="micBtn" onclick="toggleMic()">🎤 MIC: ON</button>
@@ -380,7 +355,6 @@
     </footer>
   </div>
 
-  <!-- VOTING MODAL -->
   <div class="vote-modal" id="voteModal">
     <div class="vote-card">
       <div style="font-family:'Syne', sans-serif; font-size:1.8rem; font-weight:900; text-transform:uppercase; color:var(--white);">
@@ -401,10 +375,9 @@
   </div>
 
   <script>
-    // URL Params parsing
     const urlParams = new URLSearchParams(window.location.search);
     const roomId = urlParams.get('roomId') || '1';
-    const roomTitle = decodeURIComponent(urlParams.get('title') || 'UNSC // Emergency Session');
+    const roomTitle = decodeURIComponent(urlParams.get('title') || 'UNSC // South China Sea Crisis');
     const committeeType = urlParams.get('committee') || 'UNSC';
     const delegateName = decodeURIComponent(urlParams.get('name') || 'Honorable Delegate');
     const userRole = urlParams.get('role') || 'Delegate';
@@ -412,14 +385,71 @@
     const countryName = decodeURIComponent(urlParams.get('country') || 'France');
     const countryFlag = decodeURIComponent(urlParams.get('flag') || '🇫🇷');
 
-    // Update UI headers
     document.getElementById('chamberTitleHeader').textContent = roomTitle.toUpperCase();
     document.getElementById('chamberRoleHeader').textContent = `ROLE: ${userRole.toUpperCase()} (${countryFlag} ${countryName.toUpperCase()})`;
+
+    // =========================================================================
+    // VOICE SPEECH SYNTHESIS ENGINE (AUDIBLE VOICE PLAYBACK)
+    // =========================================================================
+    let isVoiceAudioOn = true;
+
+    const delegateSpeechScripts = {
+      FRA: "Honorable Chair and fellow delegates of the Security Council. France reaffirms absolute commitment to freedom of navigation under Article 56 of UNCLOS. Maritime coercion near Spratly Reefs undermines rules-based international order.",
+      GBR: "The United Kingdom seconds the position of France. Commercial maritime lanes carrying global commerce must remain open. We call upon all naval vessels to establish a twelve nautical mile de-escalation buffer.",
+      USA: "The United States yields full support to joint maritime safety protocols. We stand ready to co-sponsor Draft Resolution 1.1 establishing international observer patrols.",
+      DEU: "Germany urges all member states to exercise maximum diplomatic restraint and engage in bilateral mediation.",
+      PHL: "The Philippines thanks the council for addressing the unlawful interception of our resupply vessels inside our exclusive economic zone.",
+      CHN: "The Delegate of China insists that national sovereign waters and defensive perimeters must be respected by foreign warships."
+    };
+
+    function speakTextOutLoud(text, code = 'FRA') {
+      if (!isVoiceAudioOn) return;
+      if (!('speechSynthesis' in window)) {
+        console.warn('Speech synthesis not supported in this browser.');
+        return;
+      }
+      
+      window.speechSynthesis.cancel(); // cancel ongoing speech
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.95;
+      utterance.pitch = 1.0;
+      utterance.volume = 1.0;
+
+      // Select voice if available
+      const voices = window.speechSynthesis.getVoices();
+      if (voices.length > 0) {
+        let preferredVoice = null;
+        if (code === 'GBR') preferredVoice = voices.find(v => v.lang.includes('en-GB') || v.name.includes('UK') || v.name.includes('British'));
+        if (code === 'USA') preferredVoice = voices.find(v => v.lang.includes('en-US') || v.name.includes('US') || v.name.includes('American'));
+        if (code === 'FRA') preferredVoice = voices.find(v => v.lang.includes('fr') || v.name.includes('French'));
+        utterance.voice = preferredVoice || voices[0];
+      }
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function toggleVoiceAudio() {
+      isVoiceAudioOn = !isVoiceAudioOn;
+      if (!isVoiceAudioOn && window.speechSynthesis) window.speechSynthesis.cancel();
+      const btn = document.getElementById('voiceToggleBtn');
+      btn.textContent = isVoiceAudioOn ? '🔊 VOICE: ON' : '🔇 VOICE: OFF';
+      btn.style.background = isVoiceAudioOn ? 'var(--acid)' : 'var(--crimson)';
+      btn.style.color = isVoiceAudioOn ? '#000' : '#fff';
+    }
+
+    function playCurrentSpeakerVoice() {
+      const current = gslQueue.find(x => x.active);
+      if (current) {
+        const scriptText = delegateSpeechScripts[current.code] || `The Delegate of ${current.name} is addressing the committee regarding ${roomTitle}.`;
+        speakTextOutLoud(scriptText, current.code);
+      } else {
+        speakTextOutLoud(`The Delegate of France is addressing the Security Council regarding ${roomTitle}.`, 'FRA');
+      }
+    }
 
     // Audio Synth for Gavel
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     function strikeGavel() {
-      // Audio synth impact
       try {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
@@ -432,18 +462,17 @@
         osc.start(); osc.stop(audioCtx.currentTime + 0.25);
       } catch(e){}
 
-      // Visual screen flash
       const flash = document.getElementById('gavelFlash');
       flash.classList.add('active');
       setTimeout(() => flash.classList.remove('active'), 200);
 
-      // Log in chits
+      speakTextOutLoud("Order! Decorum is enforced in the chamber.", "USA");
+
       const box = document.getElementById('chitsBox');
       box.innerHTML += `<div class="chat-msg" style="color:var(--crimson); font-weight:800;">🔨 [CHAIR GAVEL STRUCK] Decorum is enforced in the chamber!</div>`;
       box.scrollTop = box.scrollHeight;
     }
 
-    // MediaDevices Camera & Mic Setup
     let localStream = null;
     let isMicOn = true;
     let isCamOn = true;
@@ -456,16 +485,14 @@
         videoEl.style.display = 'block';
         document.getElementById('spotlightAvatar').style.display = 'none';
       } catch (err) {
-        console.log('Camera access denied or unavailable; using avatar mode.');
+        console.log('Camera access fallback; using avatar mode.');
       }
     }
     initMedia();
 
     function toggleMic() {
       isMicOn = !isMicOn;
-      if (localStream) {
-        localStream.getAudioTracks().forEach(t => t.enabled = isMicOn);
-      }
+      if (localStream) localStream.getAudioTracks().forEach(t => t.enabled = isMicOn);
       const btn = document.getElementById('micBtn');
       btn.textContent = isMicOn ? '🎤 MIC: ON' : '🔇 MIC: OFF';
       btn.classList.toggle('active', !isMicOn);
@@ -475,22 +502,17 @@
       isCamOn = !isCamOn;
       const videoEl = document.getElementById('localWebcam');
       const avatarEl = document.getElementById('spotlightAvatar');
-      if (localStream) {
-        localStream.getVideoTracks().forEach(t => t.enabled = isCamOn);
-      }
+      if (localStream) localStream.getVideoTracks().forEach(t => t.enabled = isCamOn);
       if (isCamOn && localStream) {
-        videoEl.style.display = 'block';
-        avatarEl.style.display = 'none';
+        videoEl.style.display = 'block'; avatarEl.style.display = 'none';
       } else {
-        videoEl.style.display = 'none';
-        avatarEl.style.display = 'flex';
+        videoEl.style.display = 'none'; avatarEl.style.display = 'flex';
       }
       const btn = document.getElementById('camBtn');
       btn.textContent = isCamOn ? '📹 CAM: ON' : '📷 CAM: OFF';
       btn.classList.toggle('active', !isCamOn);
     }
 
-    // Dynamic Delegate Grid Wall
     const delegatesList = [
       { code: countryCode, flag: countryFlag, name: `${countryFlag} ${countryName} (YOU)`, status: "Speaking", active: true, placard: false },
       { code: "USA", flag: "🇺🇸", name: "🇺🇸 United States", status: "Present & Voting", active: false, placard: false },
@@ -519,12 +541,11 @@
     }
     renderDelegateWall();
 
-    // GSL Speaker Queue Logic
     let gslQueue = [
-      { flag: countryFlag, name: `${countryFlag} ${countryName} (YOU)`, time: 90, active: true },
-      { flag: "🇬🇧", name: "🇬🇧 United Kingdom", time: 90, active: false },
-      { flag: "🇺🇸", name: "🇺🇸 United States", time: 90, active: false },
-      { flag: "🇩🇪", name: "🇩🇪 Germany", time: 90, active: false }
+      { code: "FRA", flag: countryFlag, name: `${countryFlag} ${countryName} (YOU)`, time: 90, active: true },
+      { code: "GBR", flag: "🇬🇧", name: "🇬🇧 United Kingdom", time: 90, active: false },
+      { code: "USA", flag: "🇺🇸", name: "🇺🇸 United States", time: 90, active: false },
+      { code: "DEU", flag: "🇩🇪", name: "🇩🇪 Germany", time: 90, active: false }
     ];
 
     function renderGSL() {
@@ -542,7 +563,6 @@
     }
     renderGSL();
 
-    // Countdown Timer
     let speakerTimerVal = 90;
     setInterval(() => {
       if (speakerTimerVal > 0) {
@@ -554,7 +574,7 @@
     }, 1000);
 
     function joinGSL() {
-      gslQueue.push({ flag: countryFlag, name: `${countryFlag} ${countryName} (YOU)`, time: 90, active: false });
+      gslQueue.push({ code: countryCode, flag: countryFlag, name: `${countryFlag} ${countryName} (YOU)`, time: 90, active: false });
       renderGSL();
     }
 
@@ -566,6 +586,10 @@
           document.getElementById('spotlightSpeakerName').innerHTML = `<span>${gslQueue[0].flag}</span> ${gslQueue[0].name.toUpperCase()} (CURRENT SPEAKER)`;
           document.getElementById('spotlightAvatar').textContent = gslQueue[0].flag;
           speakerTimerVal = 90;
+
+          // Auto-announce next speaker out loud
+          speakTextOutLoud(`The Chair recognizes the Delegate of ${gslQueue[0].name} for ninety seconds.`, gslQueue[0].code);
+          setTimeout(() => playCurrentSpeakerVoice(), 3500);
         }
         renderGSL();
       }
@@ -578,7 +602,6 @@
       strikeGavel();
     }
 
-    // Sidebar Tab Switching
     function switchSidebarTab(tabName, btn) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
@@ -588,7 +611,6 @@
       if (tabName === 'paper') document.getElementById('tabPaper').classList.add('active');
     }
 
-    // Chit Messaging
     function sendChit() {
       const text = document.getElementById('chitInput').value;
       const recipient = document.getElementById('chitRecipient').value;
@@ -604,7 +626,6 @@
       box.scrollTop = box.scrollHeight;
     }
 
-    // Clause Adding
     function addClause() {
       const text = document.getElementById('newClauseInput').value;
       if (!text.trim()) return;
@@ -619,10 +640,10 @@
       document.getElementById('newClauseInput').value = '';
     }
 
-    // Voting Procedure
     function openVotingModal() {
       document.getElementById('voteModal').classList.add('open');
       document.getElementById('voteResultBanner').style.display = 'none';
+      speakTextOutLoud("Voting procedure is now open on Draft Resolution 1.1.", "USA");
     }
 
     function castVote(voteType) {
@@ -631,11 +652,14 @@
 
       if (voteType === 'IN FAVOR') {
         banner.innerHTML = `<span style="color:var(--acid);">✅ RESOLUTION 1.1 PASSED (14 IN FAVOR, 1 AGAINST)</span>`;
+        speakTextOutLoud("Resolution 1.1 passes by fourteen in favor to one against.", "USA");
       } else if (voteType === 'AGAINST') {
         if (committeeType === 'UNSC' && (countryCode === 'USA' || countryCode === 'CHN' || countryCode === 'RUS' || countryCode === 'GBR' || countryCode === 'FRA')) {
           banner.innerHTML = `<span style="color:var(--crimson);">🚫 RESOLUTION VETOED BY P5 MEMBER (${countryName.toUpperCase()})</span>`;
+          speakTextOutLoud(`Resolution 1.1 fails due to a negative vote by a permanent five member, ${countryName}.`, "USA");
         } else {
           banner.innerHTML = `<span style="color:var(--crimson);">❌ RESOLUTION 1.1 FAILED (4 IN FAVOR, 11 AGAINST)</span>`;
+          speakTextOutLoud("Resolution 1.1 fails to reach a two-thirds majority.", "USA");
         }
       } else {
         banner.innerHTML = `<span style="color:var(--gold);">⚪ VOTE RECORDED: ABSTAIN</span>`;
@@ -643,10 +667,9 @@
 
       setTimeout(() => {
         document.getElementById('voteModal').classList.remove('open');
-      }, 3000);
+      }, 3500);
     }
 
-    // End Session & Save to MUNtube Archive
     async function endSessionAndSave() {
       const archiveData = {
         title: roomTitle,
@@ -667,6 +690,11 @@
       } catch(e){}
 
       window.location.href = `/muntube.html?savedTitle=${encodeURIComponent(roomTitle)}`;
+    }
+
+    // Auto-load WebSpeech voices
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
     }
   </script>
 </body>

@@ -425,6 +425,7 @@ app.get('/terms', (req, res) => res.sendFile(path.join(__dirname, 'terms.html'))
 app.get('/privacy', (req, res) => res.sendFile(path.join(__dirname, 'privacy.html')));
 app.get('/contact', (req, res) => res.sendFile(path.join(__dirname, 'contact.html')));
 app.get('/auth', (req, res) => res.sendFile(path.join(__dirname, 'auth.html')));
+app.get('/coming-soon', (req, res) => res.sendFile(path.join(__dirname, 'coming-soon.html')));
 
 app.get('*', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 
