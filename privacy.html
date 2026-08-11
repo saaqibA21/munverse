@@ -3,97 +3,72 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MUNVERSE // PRIVACY POLICY & DATA PROTECTION</title>
+  <title>MUNVERSE // PRIVACY POLICY & ENCRYPTION</title>
   <link rel="icon" type="image/png" href="/logo.png?v=2" />
   <link rel="shortcut icon" type="image/png" href="/logo.png?v=2" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;0,800;1,400&family=Space+Grotesk:wght@500;700;900&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Outfit:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;700;900&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg: #05070c;
-      --panel: #0d111a;
-      --panel-light: #161c28;
-      --gold: #ffd700;
-      --cyan: #00f0ff;
-      --acid: #ccff00;
-      --crimson: #ff0055;
+      --bg: #030712;
+      --bg-gradient: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.15) 0%, rgba(15, 23, 42, 0.8) 50%, #030712 100%);
+      --card-bg: rgba(15, 23, 42, 0.65);
+      --gold: #f59e0b;
+      --gold-glow: #fbbf24;
+      --cyan: #06b6d4;
+      --cyan-glow: #22d3ee;
       --white: #ffffff;
-      --muted: #8a96a8;
-      --border-gold: 3px solid #ffd700;
-      --border-cyan: 3px solid #00f0ff;
-      --shadow-gold: 6px 6px 0px #ffd700;
-      --shadow-cyan: 6px 6px 0px #00f0ff;
+      --muted: #94a3b8;
+      --border-glow: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body {
-      background: var(--bg); color: var(--white);
-      font-family: 'Space Grotesk', sans-serif; cursor: crosshair; min-height: 100vh;
-      background-image: 
-        radial-gradient(rgba(0, 240, 255, 0.08) 1px, transparent 0),
-        radial-gradient(rgba(255, 215, 0, 0.05) 1px, transparent 0);
-      background-size: 32px 32px;
-    }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--white); font-family: 'Outfit', sans-serif; }
 
-    #cursor-follower {
-      position: fixed; width: 28px; height: 28px; border: 2px solid var(--gold);
-      pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
-      display: flex; align-items: center; justify-content: center;
-    }
-    #cursor-follower::after { content: ''; width: 4px; height: 4px; background: var(--cyan); }
+    body { overflow-x: hidden; min-height: 100vh; background: var(--bg-gradient); position: relative; }
 
     .header-sticky {
       position: sticky; top: 0; z-index: 1000;
-      background: rgba(5, 7, 12, 0.96); backdrop-filter: blur(12px); border-bottom: var(--border-gold);
+      background: rgba(3, 7, 18, 0.75); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
-    nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 32px; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 40px; max-width: 1440px; margin: 0 auto; }
     .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
-    .brand-logo-img { width: 44px; height: 44px; border: 2px solid var(--gold); box-shadow: 4px 4px 0px var(--cyan); object-fit: cover; }
-    .brand-title { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 900; color: var(--white); text-transform: uppercase; }
-    .brand-title span { color: var(--cyan); background: var(--crimson); padding: 0 8px; }
+    .brand-logo-img { width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(245, 158, 11, 0.5); object-fit: cover; }
+    .brand-title { font-family: 'Syne', sans-serif; font-size: 1.7rem; font-weight: 900; color: var(--white); }
+    .brand-title span { background: linear-gradient(135deg, var(--gold-glow), var(--cyan-glow)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
-    .nav-actions { display: flex; align-items: center; gap: 14px; }
-    .nav-link {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 800;
-      color: var(--cyan); text-decoration: none; padding: 8px 14px; border: 2px solid var(--cyan);
-      background: var(--panel); box-shadow: 3px 3px 0px #000; transition: all 0.15s;
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .nav-link-btn {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 700;
+      color: var(--muted); text-decoration: none; padding: 10px 18px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .nav-link:hover { background: var(--cyan); color: #000; }
+    .nav-link-btn:hover { color: var(--white); background: rgba(255, 255, 255, 0.08); }
 
-    .container { max-width: 960px; margin: 40px auto; padding: 0 24px; }
+    .container { max-width: 900px; margin: 60px auto; padding: 0 24px; position: relative; z-index: 10; }
 
-    .page-title {
-      font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 900;
-      text-transform: uppercase; line-height: 0.95; margin-bottom: 8px;
+    .page-title { font-family: 'Syne', sans-serif; font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 900; text-transform: uppercase; margin-bottom: 8px; }
+    .page-title span { background: linear-gradient(135deg, var(--gold-glow), var(--cyan-glow)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    .glass-card {
+      background: var(--card-bg); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border: var(--border-glow); border-radius: 24px; padding: 40px; line-height: 1.8; color: var(--muted);
     }
-    .page-title span { color: var(--cyan); background: #000; border: 2px solid var(--cyan); padding: 0 8px; }
-    .page-sub { font-family: 'JetBrains Mono', monospace; color: var(--acid); font-size: 0.9rem; margin-bottom: 40px; text-transform: uppercase; }
+    .glass-card h3 { font-family: 'Syne', sans-serif; font-size: 1.4rem; color: var(--cyan-glow); margin: 24px 0 12px; text-transform: uppercase; }
 
-    .legal-card {
-      background: var(--panel); border: var(--border-cyan); box-shadow: var(--shadow-gold);
-      padding: 40px; font-family: 'Space Grotesk', sans-serif; line-height: 1.7;
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08); background: rgba(3, 7, 18, 0.9);
+      backdrop-filter: blur(20px); padding: 40px 40px 30px; margin-top: 100px;
     }
-    .legal-card h2 {
-      font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 900; color: var(--cyan);
-      text-transform: uppercase; margin: 28px 0 12px; border-bottom: 2px solid var(--panel-light); padding-bottom: 6px;
-    }
-    .legal-card h2:first-child { margin-top: 0; }
-    .legal-card p { color: var(--muted); margin-bottom: 14px; font-size: 0.98rem; }
-    .legal-card ul { color: var(--muted); margin-left: 20px; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; font-size: 0.88rem; }
-    .legal-card li { margin-bottom: 6px; }
-
-    footer { border-top: var(--border-gold); background: #020306; padding: 40px 32px; margin-top: 80px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
-    .footer-brand { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 900; color: var(--gold); }
-    .footer-copy { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--muted); }
+    .footer-bottom { text-align: center; color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
   </style>
 </head>
 <body>
-
-  <div id="cursor-follower"></div>
 
   <header class="header-sticky">
     <nav>
@@ -103,59 +78,32 @@
       </a>
 
       <div class="nav-actions">
-        <a href="/" class="nav-link">🏠 HOME</a>
-        <a href="/lobby.html" class="nav-link">🌐 LOBBY</a>
-        <a href="/muntube.html" class="nav-link">🎬 MUNTUBE</a>
-        <a href="/chamber.html" class="nav-link">🏛️ CHAMBER</a>
-        <a href="/privacy.html" class="nav-link active">🛡️ PRIVACY</a>
-        <a href="/admin" class="nav-link">🔐 ADMIN</a>
+        <a href="/" class="nav-link-btn">🏠 HOME</a>
+        <a href="/lobby.html" class="nav-link-btn">🌐 DEBATE LOBBY</a>
+        <a href="/muntube.html" class="nav-link-btn">🎬 MUNTUBE</a>
+        <a href="/privacy.html" class="nav-link-btn active">🛡️ PRIVACY</a>
       </div>
     </nav>
   </header>
 
   <div class="container">
     <h1 class="page-title">PRIVACY <span>POLICY</span></h1>
-    <div class="page-sub">> ENTERPRISE DATA PRIVACY & WEBRTC MEDIA PROTECTION FRAMEWORK</div>
+    <div style="font-family:'JetBrains Mono', monospace; color:var(--cyan-glow); margin-bottom:40px;">> DATA PROTECTION & WEBRTC STREAM ENCRYPTION</div>
 
-    <div class="legal-card">
-      <h2>1. INFORMATION WE COLLECT</h2>
-      <p>MUNverse collects essential information required to operate live WebRTC debate chambers and delegate identity verification:</p>
-      <ul>
-        <li>Account Information: Name, email address, role, country portfolio, and school/institution.</li>
-        <li>Live Session Data: Real-time audio and video streams (via WebRTC getUserMedia API), speech transcriptions, and digital note-passing chits.</li>
-        <li>Technical Metadata: IP address, device specs, browser type, and room event logs for security auditing.</li>
-      </ul>
+    <div class="glass-card">
+      <h3>1. WEBRTC ENCRYPTION PROTOCOLS</h3>
+      <p>All real-time audio and video peer-to-peer connections in MUNverse are encrypted using WebRTC DTLS (Datagram Transport Layer Security) and SRTP (Secure Real-time Transport Protocol) standards.</p>
 
-      <h2>2. HOW WE USE YOUR DATA</h2>
-      <p>Your data is used strictly for platform operations and diplomatic record-keeping:</p>
-      <ul>
-        <li>Facilitating peer-to-peer and server-relayed video/audio streams during active committee sessions.</li>
-        <li>Indexing completed debates in the searchable MUNtube archive for delegate portfolio tracking.</li>
-        <li>Verifying award credentials (e.g. Best Delegate, Honorable Mention certificates).</li>
-      </ul>
+      <h3>2. DIGITAL CHIT CONFIDENTIALITY</h3>
+      <p>Delegate-to-delegate private note passing (Digital Chits) is ephemeral and encrypted in transit across WebSocket channels, visible strictly to designated recipients.</p>
 
-      <h2>3. WEBRTC MEDIA & VIDEO STORAGE SECURITY</h2>
-      <p>All real-time video and audio feeds are encrypted during transit using standard DTLS/SRTP protocols. Archived session recordings stored on cloud servers are protected with AES-256 encryption.</p>
-
-      <h2>4. THIRD-PARTY SHARING</h2>
-      <p>MUNverse never sells user data or email addresses to commercial advertisers or data brokers. Session recordings published to MUNtube are accessible strictly for educational and MUN conference participation purposes.</p>
-
-      <h2>5. YOUR PRIVACY RIGHTS (GDPR & COPPA)</h2>
-      <p>You have the right to request a copy of your stored delegate profile, request data correction, or ask for account deletion by writing to our <a href="/contact.html" style="color:var(--gold);">Secretariat Data Protection Desk</a>.</p>
+      <h3>3. USER PORTFOLIO PRIVACY</h3>
+      <p>Delegate credentials and hashed passwords are protected with SHA-256 cryptographic salts. We do not sell or monetize participant telemetry or institutional data.</p>
     </div>
   </div>
 
   <footer>
-    <div class="footer-brand">MUNVERSE//</div>
-    <div class="footer-copy">© 2026 MUNVERSE PLATFORM. ALL RIGHTS RESERVED.</div>
+    <div class="footer-bottom">© 2026 MUNVERSE PLATFORM. DATA PROTECTION & ENCRYPTION.</div>
   </footer>
-
-  <script>
-    const follower = document.getElementById('cursor-follower');
-    document.addEventListener('mousemove', (e) => {
-      follower.style.left = e.clientX + 'px';
-      follower.style.top = e.clientY + 'px';
-    });
-  </script>
 </body>
 </html>

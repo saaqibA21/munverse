@@ -3,155 +3,138 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MUNVERSE // Q3 2026 LAUNCH ANNOUNCEMENT</title>
+  <title>MUNVERSE // GLOBAL PLATFORM LAUNCH COUNTDOWN</title>
   <link rel="icon" type="image/png" href="/logo.png?v=2" />
   <link rel="shortcut icon" type="image/png" href="/logo.png?v=2" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Space+Grotesk:wght@700;900&family=Syne:wght@800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Outfit:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;700;900&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg: #05070c;
-      --panel: #0d111a;
-      --panel-light: #161c28;
-      --gold: #ffd700;
-      --cyan: #00f0ff;
-      --acid: #ccff00;
-      --crimson: #ff0055;
+      --bg: #030712;
+      --bg-gradient: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.15) 0%, rgba(15, 23, 42, 0.8) 50%, #030712 100%);
+      --card-bg: rgba(15, 23, 42, 0.65);
+      --gold: #f59e0b;
+      --gold-glow: #fbbf24;
+      --cyan: #06b6d4;
+      --cyan-glow: #22d3ee;
       --white: #ffffff;
-      --muted: #8a96a8;
-      --border-gold: 3px solid #ffd700;
-      --border-cyan: 3px solid #00f0ff;
-      --shadow-gold: 6px 6px 0px #ffd700;
-      --shadow-cyan: 6px 6px 0px #00f0ff;
+      --muted: #94a3b8;
+      --border-glow: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body {
-      background: var(--bg); color: var(--white);
-      font-family: 'Space Grotesk', sans-serif; cursor: crosshair; min-height: 100vh;
-      display: flex; flex-direction: column; justify-content: space-between; text-align: center;
-      background-image: 
-        radial-gradient(rgba(0, 240, 255, 0.08) 1px, transparent 0),
-        radial-gradient(rgba(255, 215, 0, 0.05) 1px, transparent 0);
-      background-size: 32px 32px;
-    }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--white); font-family: 'Outfit', sans-serif; }
 
-    #cursor-follower {
-      position: fixed; width: 28px; height: 28px; border: 2px solid var(--gold);
-      pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
-      display: flex; align-items: center; justify-content: center;
-    }
-    #cursor-follower::after { content: ''; width: 4px; height: 4px; background: var(--cyan); }
+    body { overflow-x: hidden; min-height: 100vh; background: var(--bg-gradient); display: flex; flex-direction: column; justify-content: space-between; }
 
-    .header-sticky {
-      position: sticky; top: 0; z-index: 1000;
-      background: rgba(5, 7, 12, 0.96); backdrop-filter: blur(12px); border-bottom: var(--border-gold);
-    }
-    nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 32px; }
+    .bg-orb { position: fixed; border-radius: 50%; filter: blur(120px); pointer-events: none; z-index: 0; }
+    .orb-1 { width: 600px; height: 600px; background: rgba(99, 102, 241, 0.2); top: 10%; left: 20%; }
+
+    header { display: flex; align-items: center; justify-content: space-between; padding: 24px 40px; max-width: 1400px; margin: 0 auto; width: 100%; position: relative; z-index: 10; }
     .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
-    .brand-logo-img { width: 44px; height: 44px; border: 2px solid var(--gold); box-shadow: 4px 4px 0px var(--cyan); object-fit: cover; }
-    .brand-title { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 900; color: var(--white); text-transform: uppercase; }
-    .brand-title span { color: var(--gold); background: var(--crimson); padding: 0 8px; }
+    .brand-logo-img { width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(245, 158, 11, 0.5); object-fit: cover; }
+    .brand-title { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 900; color: var(--white); }
+    .brand-title span { background: linear-gradient(135deg, var(--gold-glow), var(--cyan-glow)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
-    .nav-actions { display: flex; align-items: center; gap: 14px; }
-    .nav-link {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 800;
-      color: var(--cyan); text-decoration: none; padding: 8px 14px; border: 2px solid var(--cyan);
-      background: var(--panel); box-shadow: 3px 3px 0px #000; transition: all 0.15s;
-    }
-    .nav-link:hover { background: var(--cyan); color: #000; }
+    .container { max-width: 800px; margin: 40px auto; padding: 0 24px; text-align: center; position: relative; z-index: 10; }
 
-    .hero-container { max-width: 800px; margin: 60px auto; padding: 0 24px; }
-    .announce-badge {
-      display: inline-block; background: var(--crimson); color: #fff; font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem; font-weight: 900; padding: 6px 16px; border: 2px solid #000; box-shadow: 4px 4px 0px var(--gold);
-      margin-bottom: 24px; text-transform: uppercase;
+    .badge {
+      display: inline-block; background: rgba(245, 158, 11, 0.15); border: 1px solid var(--gold);
+      color: var(--gold-glow); font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 800;
+      padding: 8px 20px; border-radius: 30px; margin-bottom: 24px; text-transform: uppercase;
     }
 
-    .hero-title {
-      font-family: 'Syne', sans-serif; font-size: clamp(2.5rem, 6vw, 4.8rem); font-weight: 900;
-      text-transform: uppercase; line-height: 0.95; margin-bottom: 20px;
-    }
-    .hero-title span { color: var(--gold); background: var(--crimson); padding: 0 10px; border: 2px solid #000; }
+    .hero-h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.8rem, 6vw, 4.8rem); font-weight: 900; line-height: 1; text-transform: uppercase; margin-bottom: 24px; }
+    .hero-h1 span { background: linear-gradient(135deg, var(--gold-glow), var(--cyan-glow)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
-    .timer-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 40px 0;
-    }
+    .hero-p { font-size: 1.1rem; color: var(--muted); margin-bottom: 48px; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+    .timer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 48px; }
     .timer-box {
-      background: var(--panel); border: var(--border-gold); box-shadow: var(--shadow-cyan); padding: 20px;
+      background: var(--card-bg); backdrop-filter: blur(20px); border: var(--border-glow);
+      border-radius: 20px; padding: 24px 16px; text-align: center;
     }
-    .timer-num { font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 900; color: var(--acid); line-height: 1; }
-    .timer-label { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--muted); font-weight: 800; margin-top: 6px; }
+    .timer-num { font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 900; color: var(--cyan-glow); line-height: 1; margin-bottom: 6px; }
+    .timer-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+
+    .glass-card {
+      background: var(--card-bg); backdrop-filter: blur(24px); border: var(--border-glow);
+      border-radius: 24px; padding: 36px; text-align: left;
+    }
 
     .btn-cta {
-      background: var(--gold); color: #000; border: 3px solid #000; font-family: 'Syne', sans-serif;
-      font-size: 1.2rem; font-weight: 900; padding: 18px 36px; text-decoration: none; display: inline-block;
-      box-shadow: 6px 6px 0px var(--cyan); transition: all 0.15s; text-transform: uppercase;
+      background: linear-gradient(135deg, var(--gold), #d97706); color: #000;
+      font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 900; padding: 16px 36px;
+      border-radius: 14px; text-decoration: none; display: inline-block; box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.5);
+      transition: all 0.25s ease; text-transform: uppercase;
     }
-    .btn-cta:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0px var(--acid); background: var(--acid); }
+    .btn-cta:hover { transform: translateY(-2px); box-shadow: 0 15px 30px -5px rgba(245, 158, 11, 0.7); }
 
-    footer { border-top: var(--border-gold); background: #020306; padding: 40px 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
-    .footer-brand { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 900; color: var(--gold); }
-    .footer-copy { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--muted); }
+    footer { padding: 30px 40px; text-align: center; color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; border-top: 1px solid rgba(255, 255, 255, 0.05); }
   </style>
 </head>
 <body>
 
-  <div id="cursor-follower"></div>
+  <div class="bg-orb orb-1"></div>
 
-  <header class="header-sticky">
-    <nav>
-      <a href="/" class="brand">
-        <img src="logo.png" alt="MUNverse Logo" class="brand-logo-img" />
-        <div class="brand-title">MUN<span>VERSE</span></div>
-      </a>
-
-      <div class="nav-actions">
-        <a href="/" class="nav-link">🏠 ENTER ENTERPRISE APP</a>
-        <a href="/lobby.html" class="nav-link">🌐 LOBBY</a>
-        <a href="/muntube.html" class="nav-link">🎬 MUNTUBE</a>
-        <a href="/chamber.html" class="nav-link">🏛️ CHAMBER</a>
-      </div>
-    </nav>
+  <header>
+    <a href="/" class="brand">
+      <img src="logo.png" alt="MUNverse Logo" class="brand-logo-img" />
+      <div class="brand-title">MUN<span>VERSE</span></div>
+    </a>
+    <a href="/" style="font-family:'JetBrains Mono', monospace; color:var(--cyan-glow); text-decoration:none; font-weight:700;">🏠 ENTER ENTERPRISE HOME →</a>
   </header>
 
-  <div class="hero-container">
-    <div class="announce-badge">● GLOBAL LAUNCH COUNTDOWN — Q3 2026</div>
-    <h1 class="hero-title">PUBLIC LAUNCH <span>SOON</span></h1>
-    <p style="font-family:'JetBrains Mono', monospace; color:var(--cyan); font-size:1.1rem; line-height:1.6;">
-      The global alpha build is live! Claim your delegate portfolio or jump straight into active WebRTC debate chambers.
-    </p>
+  <div class="container">
+    <div class="badge">⏳ PRE-LAUNCH COUNTDOWN // Q3 2026</div>
+    <h1 class="hero-h1">GLOBAL LAUNCH <span>COUNTDOWN</span></h1>
+    <p class="hero-p">The enterprise WebRTC diplomatic platform for schools, universities, and Model UN conferences worldwide.</p>
 
     <div class="timer-grid">
-      <div class="timer-box"><div class="timer-num" id="dNum">42</div><div class="timer-label">DAYS</div></div>
-      <div class="timer-box"><div class="timer-num" id="hNum">18</div><div class="timer-label">HOURS</div></div>
-      <div class="timer-box"><div class="timer-num" id="mNum">24</div><div class="timer-label">MINUTES</div></div>
-      <div class="timer-box"><div class="timer-num" id="sNum">55</div><div class="timer-label">SECONDS</div></div>
+      <div class="timer-box">
+        <div class="timer-num" id="tDays">48</div>
+        <div class="timer-lbl">DAYS</div>
+      </div>
+      <div class="timer-box">
+        <div class="timer-num" id="tHours">14</div>
+        <div class="timer-lbl">HOURS</div>
+      </div>
+      <div class="timer-box">
+        <div class="timer-num" id="tMins">32</div>
+        <div class="timer-lbl">MINUTES</div>
+      </div>
+      <div class="timer-box">
+        <div class="timer-num" id="tSecs">19</div>
+        <div class="timer-lbl">SECONDS</div>
+      </div>
     </div>
 
-    <a href="/lobby.html" class="btn-cta">🚀 ENTER DEBATE LOBBY NOW →</a>
+    <div class="glass-card" style="text-align:center;">
+      <h3 style="font-family:'Syne', sans-serif; font-size:1.6rem; font-weight:900; margin-bottom:16px;">READY TO EXPERIENCE MUNVERSE NOW?</h3>
+      <p style="color:var(--muted); margin-bottom:28px;">Explore live debate chambers, custom scenarios, and delegate profiles on the enterprise home page.</p>
+      <a href="/" class="btn-cta">🌐 ENTER FULL PLATFORM →</a>
+    </div>
   </div>
 
   <footer>
-    <div class="footer-brand">MUNVERSE//</div>
-    <div class="footer-copy">© 2026 MUNVERSE PLATFORM. LAUNCHING WORLDWIDE Q3 2026.</div>
+    © 2026 MUNVERSE PLATFORM. REAL DIPLOMACY. REAL-TIME.
   </footer>
 
   <script>
-    const follower = document.getElementById('cursor-follower');
-    document.addEventListener('mousemove', (e) => {
-      follower.style.left = e.clientX + 'px';
-      follower.style.top = e.clientY + 'px';
-    });
-
-    let s = 55;
+    const targetDate = new Date('2026-09-30T00:00:00Z').getTime();
     setInterval(() => {
-      s--; if (s < 0) s = 59;
-      document.getElementById('sNum').textContent = String(s).padStart(2, '0');
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+      if (diff > 0) {
+        document.getElementById('tDays').textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+        document.getElementById('tHours').textContent = String(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+        document.getElementById('tMins').textContent = String(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+        document.getElementById('tSecs').textContent = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2, '0');
+      }
     }, 1000);
   </script>
 </body>

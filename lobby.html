@@ -3,182 +3,157 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MUNVERSE // LOBBY — OPEN TOPIC & SCENARIO CHAMBERS</title>
+  <title>MUNVERSE // DEBATE LOBBY & SCENARIO CHAMBERS</title>
   <link rel="icon" type="image/png" href="/logo.png?v=2" />
   <link rel="shortcut icon" type="image/png" href="/logo.png?v=2" />
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;0,800;1,400&family=Space+Grotesk:wght@500;700;900&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Outfit:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;700;900&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg: #05070c;
-      --panel: #0d111a;
-      --panel-light: #161c28;
-      --gold: #ffd700;
-      --cyan: #00f0ff;
-      --acid: #ccff00;
-      --crimson: #ff0055;
+      --bg: #030712;
+      --bg-gradient: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.15) 0%, rgba(15, 23, 42, 0.8) 50%, #030712 100%);
+      --card-bg: rgba(15, 23, 42, 0.65);
+      --gold: #f59e0b;
+      --gold-glow: #fbbf24;
+      --cyan: #06b6d4;
+      --cyan-glow: #22d3ee;
+      --emerald: #10b981;
+      --indigo: #6366f1;
+      --crimson: #f43f5e;
       --white: #ffffff;
-      --muted: #8a96a8;
-      --border-gold: 3px solid #ffd700;
-      --border-cyan: 3px solid #00f0ff;
-      --border-acid: 3px solid #ccff00;
-      --border-dark: 3px solid #1f293d;
-      --shadow-gold: 6px 6px 0px #ffd700;
-      --shadow-cyan: 6px 6px 0px #00f0ff;
-      --shadow-dark: 8px 8px 0px #000000;
+      --muted: #94a3b8;
+      --border-glow: 1px solid rgba(255, 255, 255, 0.1);
+      --border-gold: 1px solid rgba(245, 158, 11, 0.4);
+      --border-cyan: 1px solid rgba(6, 182, 212, 0.4);
+      --shadow-cyan: 0 10px 30px -10px rgba(6, 182, 212, 0.4);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html { scroll-behavior: smooth; background: var(--bg); color: var(--white); font-family: 'Space Grotesk', sans-serif; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--white); font-family: 'Outfit', sans-serif; }
 
-    body {
-      overflow-x: hidden; cursor: crosshair; min-height: 100vh;
-      background-image: 
-        radial-gradient(rgba(0, 240, 255, 0.08) 1px, transparent 0),
-        radial-gradient(rgba(255, 215, 0, 0.05) 1px, transparent 0);
-      background-size: 32px 32px;
-    }
+    body { overflow-x: hidden; min-height: 100vh; background: var(--bg-gradient); position: relative; }
 
-    #cursor-follower {
-      position: fixed; width: 28px; height: 28px; border: 2px solid var(--gold);
-      pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
-      display: flex; align-items: center; justify-content: center;
-    }
-    #cursor-follower::after { content: ''; width: 4px; height: 4px; background: var(--cyan); }
-
-    .scanline {
-      position: fixed; inset: 0;
-      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
-      background-size: 100% 4px; pointer-events: none; z-index: 900; opacity: 0.5;
-    }
+    .bg-orb { position: fixed; border-radius: 50%; filter: blur(120px); pointer-events: none; z-index: 0; }
+    .orb-1 { width: 500px; height: 500px; background: rgba(99, 102, 241, 0.18); top: -100px; left: -100px; }
+    .orb-2 { width: 600px; height: 600px; background: rgba(6, 182, 212, 0.15); top: 40%; right: -200px; }
 
     .header-sticky {
       position: sticky; top: 0; z-index: 1000;
-      background: rgba(5, 7, 12, 0.96); backdrop-filter: blur(12px); border-bottom: var(--border-gold);
+      background: rgba(3, 7, 18, 0.75); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
-    nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 32px; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 40px; max-width: 1440px; margin: 0 auto; }
     .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
-    .brand-logo-img { width: 44px; height: 44px; border: 2px solid var(--gold); box-shadow: 4px 4px 0px var(--cyan); object-fit: cover; }
-    .brand-title { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 900; color: var(--white); text-transform: uppercase; }
-    .brand-title span { color: var(--gold); background: var(--crimson); padding: 0 8px; }
+    .brand-logo-img { width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(245, 158, 11, 0.5); box-shadow: 0 0 20px rgba(245, 158, 11, 0.3); object-fit: cover; }
+    .brand-title { font-family: 'Syne', sans-serif; font-size: 1.7rem; font-weight: 900; color: var(--white); }
+    .brand-title span { background: linear-gradient(135deg, var(--gold-glow), var(--cyan-glow)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
-    .nav-actions { display: flex; align-items: center; gap: 14px; }
-    .nav-link {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 800;
-      color: var(--cyan); text-decoration: none; padding: 8px 14px; border: 2px solid var(--cyan);
-      background: var(--panel); box-shadow: 3px 3px 0px #000; transition: all 0.15s;
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .nav-link-btn {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 700;
+      color: var(--muted); text-decoration: none; padding: 10px 18px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.25s ease;
     }
-    .nav-link:hover { background: var(--cyan); color: #000; }
-    .nav-link.active { background: var(--gold); color: #000; border-color: #000; box-shadow: 3px 3px 0px var(--cyan); }
+    .nav-link-btn:hover { color: var(--white); background: rgba(255, 255, 255, 0.08); }
+    .nav-link-btn.active { color: var(--gold-glow); background: rgba(245, 158, 11, 0.12); border-color: var(--gold); box-shadow: 0 0 15px rgba(245, 158, 11, 0.2); }
 
-    .container { max-width: 1320px; margin: 0 auto; padding: 40px 24px; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 50px 40px; position: relative; z-index: 10; }
 
-    .page-title {
-      font-family: 'Syne', sans-serif; font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 900;
-      text-transform: uppercase; line-height: 0.95; margin-bottom: 12px;
-    }
-    .page-title span { color: var(--gold); background: var(--crimson); padding: 0 10px; border: 2px solid #000; }
-    .page-sub { font-family: 'JetBrains Mono', monospace; color: var(--cyan); font-size: 0.95rem; margin-bottom: 40px; text-transform: uppercase; }
+    .page-title { font-family: 'Syne', sans-serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900; text-transform: uppercase; margin-bottom: 8px; }
+    .page-title span { background: linear-gradient(135deg, var(--gold-glow), var(--cyan-glow)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .page-sub { font-family: 'JetBrains Mono', monospace; color: var(--cyan-glow); font-size: 0.95rem; margin-bottom: 40px; }
 
-    .setup-card {
-      background: var(--panel); border: var(--border-gold); box-shadow: var(--shadow-cyan);
-      padding: 32px; margin-bottom: 48px; position: relative;
-    }
-    .setup-card::before {
-      content: '[ 01 // DELEGATE PORTFOLIO & IDENTITY SETUP ]';
-      position: absolute; top: -14px; left: 24px;
-      background: var(--gold); color: #000; font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem; font-weight: 900; padding: 2px 10px; border: 2px solid #000;
+    .glass-card {
+      background: var(--card-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: var(--border-glow); border-radius: 24px; padding: 36px; margin-bottom: 48px; position: relative;
     }
 
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 10px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 12px; }
     .form-group { display: flex; flex-direction: column; gap: 8px; }
-    .form-label { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 800; color: var(--acid); text-transform: uppercase; }
+    .form-label { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 800; color: var(--gold-glow); text-transform: uppercase; letter-spacing: 0.05em; }
     .form-control {
-      background: #000; border: 2px solid var(--muted); color: var(--white);
-      font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; padding: 14px 16px; outline: none;
+      background: rgba(3, 7, 18, 0.8); border: 1px solid rgba(255, 255, 255, 0.15); color: var(--white);
+      font-family: 'Outfit', sans-serif; font-size: 0.98rem; padding: 14px 18px; border-radius: 12px; outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .form-control:focus { border-color: var(--cyan); }
+    .form-control:focus { border-color: var(--cyan); box-shadow: 0 0 15px rgba(6, 182, 212, 0.3); }
 
     .country-select-box {
-      display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; margin-top: 12px;
+      display: flex; gap: 12px; overflow-x: auto; padding-bottom: 12px; margin-top: 14px;
       scrollbar-width: thin; scrollbar-color: var(--gold) #000;
     }
     .c-chip {
-      background: #000; border: 2px solid var(--panel-light); padding: 10px 16px;
-      font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 800;
-      white-space: nowrap; cursor: pointer; display: flex; align-items: center; gap: 8px;
+      background: rgba(3, 7, 18, 0.8); border: 1px solid rgba(255, 255, 255, 0.12); padding: 10px 18px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 700;
+      white-space: nowrap; cursor: pointer; display: flex; align-items: center; gap: 8px; border-radius: 12px;
+      transition: all 0.2s ease;
     }
-    .c-chip:hover { border-color: var(--cyan); color: var(--cyan); }
-    .c-chip.selected { background: var(--gold); color: #000; border-color: #000; box-shadow: 3px 3px 0px var(--cyan); }
+    .c-chip:hover { border-color: var(--cyan); color: var(--cyan-glow); background: rgba(6, 182, 212, 0.1); }
+    .c-chip.selected { background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(245, 158, 11, 0.05)); color: var(--gold-glow); border-color: var(--gold); box-shadow: 0 0 20px rgba(245, 158, 11, 0.3); }
 
-    .create-room-box {
-      background: var(--panel); border: var(--border-acid); box-shadow: var(--shadow-dark);
-      padding: 32px; margin-bottom: 48px; position: relative;
+    .btn-launch {
+      background: linear-gradient(135deg, var(--gold), #d97706); color: #000;
+      font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 800; padding: 16px 36px;
+      border-radius: 14px; cursor: pointer; border: none; box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.5);
+      transition: all 0.25s ease; text-transform: uppercase;
     }
-    .create-room-box::before {
-      content: '[ 02 // CREATE CUSTOM DEBATE CHAMBER ]';
-      position: absolute; top: -14px; left: 24px;
-      background: var(--acid); color: #000; font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem; font-weight: 900; padding: 2px 10px; border: 2px solid #000;
-    }
+    .btn-launch:hover { transform: translateY(-2px); box-shadow: 0 15px 30px -5px rgba(245, 158, 11, 0.7); }
 
-    .btn-brutal {
-      background: var(--gold); color: #000; border: 3px solid #000;
-      font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 900;
-      padding: 16px 32px; cursor: pointer; text-transform: uppercase;
-      box-shadow: 4px 4px 0px var(--cyan); transition: all 0.15s;
-    }
-    .btn-brutal:hover { transform: translate(-3px, -3px); box-shadow: 7px 7px 0px var(--acid); background: var(--acid); }
-
-    .scenario-header { border-left: 8px solid var(--cyan); padding-left: 18px; margin-bottom: 32px; }
-    .scenario-header h2 { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 900; text-transform: uppercase; }
-
-    .room-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 28px; }
+    .room-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 32px; }
     .room-card {
-      background: var(--panel); border: 3px solid #1f293d; padding: 28px; position: relative;
-      transition: all 0.2s ease; display: flex; flex-direction: column; justify-content: space-between;
+      background: var(--card-bg); backdrop-filter: blur(20px); border: var(--border-glow);
+      border-radius: 24px; padding: 32px; position: relative; transition: all 0.3s ease;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
-    .room-card:hover { transform: translate(-6px, -6px); border-color: var(--gold); box-shadow: 8px 8px 0px var(--gold); }
-    .room-card.featured { border-color: var(--cyan); box-shadow: 5px 5px 0px var(--cyan); }
+    .room-card:hover { transform: translateY(-8px); border-color: var(--cyan); box-shadow: var(--shadow-cyan); }
+    .room-card.featured { border-color: var(--gold); box-shadow: 0 0 25px rgba(245, 158, 11, 0.25); }
 
     .room-cat {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 900;
-      background: #000; color: var(--gold); border: 1px solid var(--gold); padding: 2px 8px;
-      display: inline-block; margin-bottom: 12px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 800;
+      color: var(--gold-glow); background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 4px 12px; border-radius: 20px; display: inline-block; margin-bottom: 14px;
     }
-    .room-title { font-family: 'Syne', sans-serif; font-size: 1.35rem; font-weight: 900; margin-bottom: 10px; text-transform: uppercase; }
-    .room-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+    .room-title { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 900; margin-bottom: 12px; text-transform: uppercase; line-height: 1.2; }
+    .room-desc { font-size: 0.95rem; color: var(--muted); line-height: 1.6; margin-bottom: 24px; }
 
     .room-meta {
       display: flex; justify-content: space-between; align-items: center;
-      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; border-top: 1px solid var(--panel-light);
-      padding-top: 14px; margin-top: 14px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 16px; margin-top: 16px;
     }
-    .room-live { color: var(--crimson); font-weight: 800; display: flex; align-items: center; gap: 6px; }
-    .live-dot { width: 8px; height: 8px; background: var(--crimson); border-radius: 50%; animation: blink 1s infinite alternate; }
+    .room-live { color: var(--crimson); font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .live-dot { width: 8px; height: 8px; background: var(--crimson); border-radius: 50%; box-shadow: 0 0 10px var(--crimson); animation: blink 1s infinite alternate; }
+    @keyframes blink { 0% { opacity: 0.3; } 100% { opacity: 1; } }
 
     .enter-btn {
-      background: var(--cyan); color: #000; border: 2px solid #000;
-      font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 900;
-      padding: 10px 18px; cursor: pointer; box-shadow: 3px 3px 0px var(--gold);
-      text-transform: uppercase; transition: all 0.15s;
+      background: linear-gradient(135deg, var(--indigo), var(--cyan)); color: #fff; border: none;
+      font-family: 'Outfit', sans-serif; font-size: 0.9rem; font-weight: 700; padding: 10px 20px;
+      border-radius: 10px; cursor: pointer; box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3); transition: all 0.2s ease;
     }
-    .enter-btn:hover { background: var(--acid); box-shadow: 5px 5px 0px var(--white); transform: translateY(-2px); }
+    .enter-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(6, 182, 212, 0.5); }
 
-    footer { border-top: var(--border-gold); background: #020306; padding: 40px 32px; margin-top: 80px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
-    .footer-brand { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 900; color: var(--gold); }
-    .footer-copy { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--muted); }
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08); background: rgba(3, 7, 18, 0.9);
+      backdrop-filter: blur(20px); padding: 50px 40px 30px; margin-top: 100px; position: relative; z-index: 10;
+    }
+    .footer-inner { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 30px; }
+    .footer-brand { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 900; }
+    .footer-brand span { color: var(--gold); }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; }
+    .footer-links a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--cyan-glow); }
+    .footer-bottom { max-width: 1400px; margin: 30px auto 0; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.05); text-align: center; color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
   </style>
 </head>
 <body>
 
-  <div class="scanline"></div>
-  <div id="cursor-follower"></div>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
 
   <header class="header-sticky">
     <nav>
@@ -188,22 +163,22 @@
       </a>
 
       <div class="nav-actions">
-        <a href="/" class="nav-link">🏠 HOME</a>
-        <a href="/lobby.html" class="nav-link active">🌐 LOBBY</a>
-        <a href="/muntube.html" class="nav-link">🎬 MUNTUBE</a>
-        <a href="/chamber.html" class="nav-link">🏛️ CHAMBER</a>
-        <a href="/settings.html" class="nav-link">⚙️ SETTINGS</a>
-        <a href="/auth.html" class="nav-link">🔑 LOGIN</a>
-        <a href="/admin" class="nav-link">🔐 ADMIN</a>
+        <a href="/" class="nav-link-btn">🏠 HOME</a>
+        <a href="/lobby.html" class="nav-link-btn active">🌐 DEBATE LOBBY</a>
+        <a href="/muntube.html" class="nav-link-btn">🎬 MUNTUBE ARCHIVE</a>
+        <a href="/chamber.html" class="nav-link-btn">🏛️ LIVE CHAMBERS</a>
+        <a href="/auth.html" class="nav-link-btn">🔑 LOGIN</a>
+        <a href="/admin" class="nav-link-btn">🔐 ADMIN</a>
       </div>
     </nav>
   </header>
 
   <div class="container">
     <h1 class="page-title">CHAMBER <span>LOBBY</span></h1>
-    <div class="page-sub">> CHOOSE YOUR DELEGATION PORTFOLIO & ENTER A LIVE SIMULATION</div>
+    <div class="page-sub">> SELECT YOUR DELEGATION PORTFOLIO & JOIN A SIMULATION CHAMBER</div>
 
-    <div class="setup-card">
+    <!-- 01: PROFILE & COUNTRY SELECTION -->
+    <div class="glass-card">
       <div class="form-grid">
         <div class="form-group">
           <label class="form-label">DELEGATE DISPLAY NAME</label>
@@ -219,27 +194,28 @@
         </div>
         <div class="form-group">
           <label class="form-label">SELECTED NATION PORTFOLIO</label>
-          <input type="text" id="selectedCountryDisplay" class="form-control" value="🇫🇷 FRANCE (UNSC P5)" readonly style="color:var(--gold); font-weight:800;" />
+          <input type="text" id="selectedCountryDisplay" class="form-control" value="🇫🇷 FRANCE (UNSC P5)" readonly style="color:var(--gold-glow); font-weight:800;" />
         </div>
       </div>
 
-      <div style="margin-top:20px;">
+      <div style="margin-top:24px;">
         <div class="form-label" style="margin-bottom:8px;">SELECT COUNTRY FROM MATRIX:</div>
         <div class="country-select-box" id="countryChipsContainer">
-          <!-- Dynamic Chips loaded from /api/countries -->
+          <!-- Loaded dynamically -->
         </div>
       </div>
     </div>
 
-    <div class="create-room-box">
+    <!-- 02: CREATE CUSTOM ROOM -->
+    <div class="glass-card" style="border-color: rgba(6, 182, 212, 0.4);">
       <form onsubmit="handleCreateRoom(event)">
         <div class="form-grid">
           <div class="form-group">
-            <label class="form-label">CUSTOM ROOM TITLE / TOPIC</label>
+            <label class="form-label" style="color:var(--cyan-glow);">CUSTOM ROOM TITLE / TOPIC</label>
             <input type="text" id="customTopicInput" class="form-control" placeholder="e.g. Emergency Summit on Arctic Mineral Mining" required />
           </div>
           <div class="form-group">
-            <label class="form-label">COMMITTEE TYPE</label>
+            <label class="form-label" style="color:var(--cyan-glow);">COMMITTEE TYPE</label>
             <select id="customCommitteeInput" class="form-control">
               <option value="UNSC">UN Security Council (UNSC)</option>
               <option value="DISEC">Disarmament & Security (DISEC)</option>
@@ -249,7 +225,7 @@
             </select>
           </div>
           <div class="form-group">
-            <label class="form-label">DEFAULT SPEAKING TIME</label>
+            <label class="form-label" style="color:var(--cyan-glow);">DEFAULT SPEAKING TIME</label>
             <select id="customTimerInput" class="form-control">
               <option value="90">90 Seconds (Standard GSL)</option>
               <option value="60">60 Seconds (Mod Caucus)</option>
@@ -257,46 +233,45 @@
             </select>
           </div>
         </div>
-        <div style="margin-top: 24px; text-align: right;">
-          <button type="submit" class="btn-brutal">🚀 LAUNCH CUSTOM CHAMBER →</button>
+        <div style="margin-top: 28px; text-align: right;">
+          <button type="submit" class="btn-launch">🚀 LAUNCH CUSTOM CHAMBER →</button>
         </div>
       </form>
     </div>
 
-    <div class="scenario-header">
-      <h2>20 DYNAMIC SIMULATION SCENARIO CHAMBERS</h2>
-      <p>> INSTANT-LAUNCH PRE-CONFIGURED DEBATE ROOMS</p>
+    <!-- 03: 20 SCENARIO ROOMS -->
+    <div style="margin-bottom: 32px; border-left: 6px solid var(--gold); padding-left: 18px;">
+      <h2 style="font-family:'Syne', sans-serif; font-size:2.2rem; font-weight:900; text-transform:uppercase;">20 SIMULATION SCENARIO CHAMBERS</h2>
+      <p style="font-family:'JetBrains Mono', monospace; color:var(--cyan-glow); font-size:0.9rem;">> INSTANT-LAUNCH PRE-CONFIGURED DEBATE ROOMS</p>
     </div>
 
     <div class="room-grid" id="scenariosGrid">
-      <div style="font-family:'JetBrains Mono',monospace; color:var(--gold);">Loading dynamic scenario chambers from backend API...</div>
+      <div style="font-family:'JetBrains Mono',monospace; color:var(--gold);">Loading dynamic scenario chambers...</div>
     </div>
   </div>
 
   <footer>
-    <div class="footer-brand">MUNVERSE//</div>
-    <div style="display:flex; gap:16px; flex-wrap:wrap; font-family:'JetBrains Mono',monospace; font-size:0.8rem;">
-      <a href="/lobby.html" style="color:var(--muted); text-decoration:none;">🌐 LOBBY</a>
-      <a href="/chamber.html" style="color:var(--muted); text-decoration:none;">🏛️ CHAMBER</a>
-      <a href="/muntube.html" style="color:var(--muted); text-decoration:none;">🎬 MUNTUBE</a>
-      <a href="/settings.html" style="color:var(--muted); text-decoration:none;">⚙️ SETTINGS</a>
-      <a href="/terms.html" style="color:var(--muted); text-decoration:none;">📜 TERMS</a>
-      <a href="/privacy.html" style="color:var(--muted); text-decoration:none;">🛡️ PRIVACY</a>
-      <a href="/contact.html" style="color:var(--muted); text-decoration:none;">📩 CONTACT</a>
+    <div class="footer-inner">
+      <div class="footer-brand">MUN<span>VERSE</span></div>
+      <div class="footer-links">
+        <a href="/lobby.html">🌐 DEBATE LOBBY</a>
+        <a href="/chamber.html">🏛️ LIVE CHAMBER</a>
+        <a href="/muntube.html">🎬 MUNTUBE</a>
+        <a href="/settings.html">⚙️ SETTINGS</a>
+        <a href="/terms.html">📜 TERMS</a>
+        <a href="/privacy.html">🛡️ PRIVACY</a>
+        <a href="/contact.html">📩 CONTACT</a>
+      </div>
     </div>
-    <div class="footer-copy">© 2026 MUNVERSE PLATFORM. REAL DIPLOMACY. REAL-TIME.</div>
+    <div class="footer-bottom">
+      © 2026 MUNVERSE PLATFORM. REAL DIPLOMACY. REAL-TIME.
+    </div>
   </footer>
 
   <script>
     let selectedCountryObj = { code: 'FRA', flag: '🇫🇷', name: 'France' };
     let loadedCountries = [];
     let loadedScenarios = [];
-
-    const follower = document.getElementById('cursor-follower');
-    document.addEventListener('mousemove', (e) => {
-      follower.style.left = e.clientX + 'px';
-      follower.style.top = e.clientY + 'px';
-    });
 
     async function loadLobbyData() {
       try {
@@ -305,12 +280,8 @@
           fetch('/api/scenarios').then(r => r.json()).catch(() => null)
         ]);
 
-        if (cRes && cRes.success && cRes.data.length > 0) {
-          loadedCountries = cRes.data;
-        }
-        if (sRes && sRes.success && sRes.data.length > 0) {
-          loadedScenarios = sRes.data;
-        }
+        if (cRes && cRes.success && cRes.data.length > 0) loadedCountries = cRes.data;
+        if (sRes && sRes.success && sRes.data.length > 0) loadedScenarios = sRes.data;
 
         renderCountryChips();
         renderScenarios();
@@ -323,7 +294,7 @@
       const container = document.getElementById('countryChipsContainer');
       if (!loadedCountries.length) return;
       let html = '';
-      loadedCountries.forEach((c, idx) => {
+      loadedCountries.forEach((c) => {
         const isSel = c.code === 'FRA' ? 'selected' : '';
         html += `<div class="c-chip ${isSel}" onclick="selectCountryChip('${c.code}', '${c.flag}', '${c.name}', this)">${c.flag} ${c.name.toUpperCase()}</div>`;
       });
