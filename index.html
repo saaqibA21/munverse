@@ -3,267 +3,354 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MUNVERSE // UNITED NATIONS DIGITAL DIPLOMACY PLATFORM</title>
-  <meta name="description" content="MUNverse is the enterprise Model United Nations platform featuring real-time WebRTC debate chambers, General Speakers List timers, procedural voting, and resolution archives." />
+  <title>MUNVERSE // DIPLOMATIC HEADQUARTERS & WEBRTC CHAMBERS</title>
+  <meta name="description" content="MUNverse is the bespoke Model United Nations platform with interactive world delegation maps, WebRTC debate chambers, GSL speaker timers, and dynamic procedural voting." />
   
   <link rel="icon" type="image/png" href="/logo.png?v=2" />
   <link rel="shortcut icon" type="image/png" href="/logo.png?v=2" />
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      /* Official UN Diplomatic Palette */
       --un-blue: #009edb;
       --un-blue-dark: #006699;
-      --un-blue-deep: #003366;
-      --un-blue-light: #e6f4fb;
-      --un-gold: #b45309;
-      --un-gold-light: #fef3c7;
+      --un-blue-deep: #002b49;
+      --un-blue-soft: #e0f2fe;
+      --gold: #d97706;
+      --gold-light: #fef3c7;
+      --gold-border: #fcd34d;
       --bg: #f8fafc;
-      --panel: #ffffff;
-      --panel-subtle: #f1f5f9;
-      --text-main: #0f172a;
-      --text-muted: #475569;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
       --border: #cbd5e1;
-      --border-blue: 2px solid #009edb;
-      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
-      --shadow-md: 0 10px 25px -5px rgba(0, 102, 153, 0.08);
-      --shadow-lg: 0 20px 40px -10px rgba(0, 102, 153, 0.12);
+      --shadow-sm: 0 2px 8px rgba(0, 43, 73, 0.04);
+      --shadow-md: 0 12px 30px rgba(0, 43, 73, 0.08);
+      --shadow-lg: 0 24px 50px rgba(0, 43, 73, 0.12);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html { scroll-behavior: smooth; background: var(--bg); color: var(--text-main); font-family: 'Plus Jakarta Sans', sans-serif; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif; }
 
     body {
       overflow-x: hidden; min-height: 100vh;
       background-image: 
-        radial-gradient(circle at 100% 0%, rgba(0, 158, 219, 0.06) 0%, transparent 50%),
-        radial-gradient(circle at 0% 100%, rgba(180, 83, 9, 0.04) 0%, transparent 50%);
+        radial-gradient(circle at 100% 0%, rgba(0, 158, 219, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 0% 100%, rgba(217, 119, 6, 0.05) 0%, transparent 40%);
     }
 
-    /* Top UN Official Announcement Bar */
-    .un-top-bar {
-      background: var(--un-blue-deep); color: #fff; padding: 8px 24px;
+    /* TOP DIPLOMATIC BANNER */
+    .diplomatic-header-bar {
+      background: var(--un-blue-deep); color: #fff; padding: 8px 30px;
       font-family: 'Space Mono', monospace; font-size: 0.78rem; text-align: center;
-      display: flex; justify-content: center; align-items: center; gap: 12px;
-      border-bottom: 2px solid var(--un-blue);
+      display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--un-blue);
     }
-    .un-top-bar span.badge { background: var(--un-blue); color: #fff; padding: 2px 8px; border-radius: 4px; font-weight: 700; }
+    .diplomatic-header-bar .badge { background: var(--gold); color: #fff; padding: 2px 8px; border-radius: 4px; font-weight: 700; }
 
-    /* Header & Navigation */
-    header.header-nav {
-      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px);
+    /* NAVIGATION */
+    header.main-header {
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px);
       border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 1000;
     }
-    nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 40px; max-width: 1400px; margin: 0 auto; }
-    
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 40px; max-width: 1440px; margin: 0 auto; }
+
     .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
-    .brand-logo-img { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--un-blue); object-fit: cover; }
-    .brand-text { display: flex; flex-direction: column; }
-    .brand-title { font-family: 'Cinzel', serif; font-size: 1.6rem; font-weight: 800; color: var(--un-blue-deep); letter-spacing: 0.02em; line-height: 1; }
+    .brand-seal {
+      width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--un-blue);
+      background: var(--un-blue-soft); display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; box-shadow: 0 0 15px rgba(0, 158, 219, 0.2);
+    }
+    .brand-title { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 900; color: var(--un-blue-deep); line-height: 1; }
     .brand-sub { font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--un-blue); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 2px; }
 
-    .nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .nav-btn {
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav-link {
       font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem; font-weight: 700;
-      color: var(--text-muted); text-decoration: none; padding: 10px 18px; border-radius: 8px;
-      transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 6px;
+      color: var(--muted); text-decoration: none; padding: 10px 18px; border-radius: 8px;
+      transition: all 0.2s ease;
     }
-    .nav-btn:hover { color: var(--un-blue-dark); background: var(--un-blue-light); }
-    .nav-btn.active { color: var(--un-blue-deep); background: var(--un-blue-light); border-left: 3px solid var(--un-blue); }
+    .nav-link:hover { color: var(--un-blue-dark); background: var(--un-blue-soft); }
+    .nav-link.active { color: var(--un-blue-deep); background: var(--un-blue-soft); font-weight: 800; border-left: 3px solid var(--un-blue); }
 
     .btn-un-primary {
       background: var(--un-blue); color: #fff; border: none; font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.9rem; font-weight: 800; padding: 12px 24px; border-radius: 8px; text-decoration: none;
-      box-shadow: 0 4px 14px rgba(0, 158, 219, 0.3); transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 4px 15px rgba(0, 158, 219, 0.3); transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 8px;
     }
     .btn-un-primary:hover { background: var(--un-blue-dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0, 102, 153, 0.4); }
 
-    .btn-un-outline {
-      background: #fff; color: var(--un-blue-deep); border: 2px solid var(--un-blue);
-      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.9rem; font-weight: 800; padding: 12px 24px;
-      border-radius: 8px; text-decoration: none; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 8px;
+    .btn-un-gold {
+      background: var(--gold); color: #fff; border: none; font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 800; padding: 12px 24px; border-radius: 8px; text-decoration: none;
+      box-shadow: 0 4px 15px rgba(217, 119, 6, 0.3); transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 8px;
     }
-    .btn-un-outline:hover { background: var(--un-blue-light); border-color: var(--un-blue-dark); }
+    .btn-un-gold:hover { background: #b45309; transform: translateY(-1px); }
 
-    /* Container */
-    .container { max-width: 1360px; margin: 0 auto; padding: 60px 40px; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 60px 40px; }
 
     /* HERO SECTION */
-    .hero-section {
-      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: center; margin-bottom: 80px;
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-bottom: 90px;
     }
-    @media (max-width: 1024px) { .hero-section { grid-template-columns: 1fr; } }
+    @media (max-width: 1024px) { .hero-grid { grid-template-columns: 1fr; } }
 
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--un-gold-light); color: var(--un-gold); border: 1px solid #fde68a;
-      font-family: 'Space Mono', monospace; font-size: 0.8rem; font-weight: 700;
-      padding: 6px 16px; border-radius: 30px; margin-bottom: 20px; text-transform: uppercase;
-    }
-
-    .hero-h1 {
-      font-family: 'Cinzel', serif; font-size: clamp(2.8rem, 5.5vw, 4.8rem); font-weight: 900;
-      color: var(--un-blue-deep); line-height: 1.05; margin-bottom: 24px; letter-spacing: -0.01em;
-    }
-    .hero-h1 span { color: var(--un-blue); }
-
-    .hero-sub {
-      font-size: 1.15rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 36px; max-width: 650px;
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; background: var(--gold-light);
+      border: 1px solid var(--gold-border); color: var(--gold); font-family: 'Space Mono', monospace;
+      font-size: 0.8rem; font-weight: 700; padding: 6px 16px; border-radius: 30px; margin-bottom: 20px;
     }
 
-    .hero-cta-group { display: flex; gap: 16px; flex-wrap: wrap; }
-
-    /* GENERAL ASSEMBLY PODIUM SIMULATOR CARD */
-    .ga-podium-card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 20px;
-      box-shadow: var(--shadow-lg); overflow: hidden; position: relative; border-top: 6px solid var(--un-blue);
+    .hero-title {
+      font-family: 'Playfair Display', serif; font-size: clamp(3rem, 5.5vw, 4.8rem); font-weight: 900;
+      color: var(--un-blue-deep); line-height: 1.05; margin-bottom: 24px; letter-spacing: -0.02em;
     }
-    .ga-podium-header {
-      background: var(--un-blue-deep); color: #fff; padding: 14px 24px;
-      font-family: 'Cinzel', serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.05em;
+    .hero-title span { color: var(--un-blue); }
+
+    .hero-desc {
+      font-size: 1.15rem; color: var(--muted); line-height: 1.7; margin-bottom: 36px; max-width: 620px;
+    }
+
+    .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    /* BESPOKE DIPLOMATIC PASSPORT / CREDENTIAL CARD */
+    .passport-card {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 24px;
+      box-shadow: var(--shadow-lg); overflow: hidden; position: relative; border-top: 8px solid var(--un-blue);
+    }
+
+    .passport-header {
+      background: var(--un-blue-deep); color: #fff; padding: 18px 28px;
       display: flex; justify-content: space-between; align-items: center;
     }
+    .passport-header-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 800; letter-spacing: 0.05em; }
+    .passport-stamp { background: var(--gold); color: #fff; font-family: 'Space Mono', monospace; font-size: 0.7rem; font-weight: 700; padding: 4px 10px; border-radius: 4px; }
 
-    .ga-stage {
-      background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%); height: 240px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      position: relative; padding: 20px; text-align: center; border-bottom: 1px solid #cbd5e1;
+    .passport-body { padding: 28px; display: grid; grid-template-columns: 120px 1fr; gap: 24px; align-items: center; }
+    .passport-photo {
+      width: 120px; height: 140px; border-radius: 12px; border: 2px solid var(--un-blue);
+      background: var(--un-blue-soft); display: flex; flex-direction: column; align-items: center;
+      justify-content: center; font-size: 3rem; box-shadow: inset 0 0 20px rgba(0, 158, 219, 0.15);
     }
-    .ga-emblem { font-size: 3.8rem; margin-bottom: 8px; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.15)); }
-    .ga-delegate-title { font-family: 'Cinzel', serif; font-size: 1.3rem; font-weight: 800; color: var(--un-blue-deep); }
-    .ga-topic-badge { font-family: 'Space Mono', monospace; font-size: 0.78rem; color: var(--un-blue-dark); margin-top: 4px; font-weight: 700; }
+    .passport-details { font-family: 'Space Mono', monospace; font-size: 0.85rem; line-height: 1.8; }
+    .passport-details div span { color: var(--un-blue-dark); font-weight: 700; }
 
-    .ga-hud {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 16px 24px; background: #fff; border-top: 1px solid #e2e8f0;
-      font-family: 'Space Mono', monospace; font-size: 0.85rem;
+    .passport-footer {
+      background: #f1f5f9; border-top: 1px solid var(--border); padding: 14px 28px;
+      display: flex; justify-content: space-between; align-items: center; font-family: 'Space Mono', monospace; font-size: 0.8rem;
     }
-    .ga-timer { font-size: 1.4rem; font-weight: 700; color: var(--un-gold); background: var(--un-gold-light); padding: 4px 12px; border-radius: 6px; }
+
+    /* INTERACTIVE DIPLOMATIC WORLD MAP SECTION */
+    .map-section {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 24px;
+      padding: 40px; margin-bottom: 90px; box-shadow: var(--shadow-md); border-top: 6px solid var(--un-blue);
+    }
+    .map-header { text-align: center; margin-bottom: 32px; }
+    .map-title { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; color: var(--un-blue-deep); }
+    .map-sub { font-family: 'Space Mono', monospace; color: var(--un-blue); font-size: 0.88rem; margin-top: 6px; }
+
+    .interactive-matrix-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px;
+    }
+    .dossier-card {
+      background: #f8fafc; border: 1.5px solid var(--border); border-radius: 12px; padding: 16px;
+      transition: all 0.2s ease; cursor: pointer; display: flex; align-items: center; gap: 14px;
+    }
+    .dossier-card:hover { border-color: var(--un-blue); background: var(--un-blue-soft); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .dossier-flag { font-size: 2.2rem; }
+    .dossier-info { font-family: 'Space Mono', monospace; font-size: 0.78rem; }
+    .dossier-name { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: var(--un-blue-deep); font-size: 0.95rem; }
+    .dossier-status { color: var(--gold); font-size: 0.7rem; font-weight: 700; }
 
     /* STATS STRIP */
     .stats-bar {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px;
-      margin-bottom: 80px;
+      margin-bottom: 90px;
     }
     .stat-card {
-      background: var(--panel); border: 1px solid #e2e8f0; border-radius: 16px;
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px;
       padding: 32px 24px; text-align: center; box-shadow: var(--shadow-sm); transition: transform 0.2s;
       border-top: 4px solid var(--un-blue);
     }
     .stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-    .stat-num { font-family: 'Cinzel', serif; font-size: 3.2rem; font-weight: 800; color: var(--un-blue-deep); margin-bottom: 6px; }
-    .stat-lbl { font-family: 'Space Mono', monospace; font-size: 0.78rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 3.2rem; font-weight: 900; color: var(--un-blue-deep); margin-bottom: 6px; }
+    .stat-lbl { font-family: 'Space Mono', monospace; font-size: 0.78rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
 
-    /* MODULE CARDS GRID */
-    .section-header { margin-bottom: 40px; text-align: center; }
-    .section-title { font-family: 'Cinzel', serif; font-size: 2.4rem; font-weight: 800; color: var(--un-blue-deep); text-transform: uppercase; }
-    .section-sub { font-family: 'Space Mono', monospace; color: var(--un-blue); font-size: 0.9rem; margin-top: 6px; }
-
-    .module-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 32px; margin-bottom: 80px; }
+    /* MODULE CARDS */
+    .module-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 32px; margin-bottom: 90px; }
     .module-card {
-      background: var(--panel); border: 1px solid #e2e8f0; border-radius: 16px; padding: 36px;
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 36px;
       box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between;
-      transition: all 0.25s ease; border-top: 4px solid var(--un-blue);
+      transition: all 0.25s ease; border-top: 5px solid var(--un-blue);
     }
-    .module-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-top-color: var(--un-gold); }
+    .module-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-top-color: var(--gold); }
 
-    .module-badge {
+    .module-tag {
       font-family: 'Space Mono', monospace; font-size: 0.75rem; font-weight: 700;
-      color: var(--un-blue-dark); background: var(--un-blue-light); padding: 4px 12px; border-radius: 6px;
+      color: var(--un-blue-dark); background: var(--un-blue-soft); padding: 4px 12px; border-radius: 6px;
       display: inline-block; margin-bottom: 16px; width: fit-content; text-transform: uppercase;
     }
-    .module-title { font-family: 'Cinzel', serif; font-size: 1.4rem; font-weight: 800; color: var(--un-blue-deep); margin-bottom: 12px; }
-    .module-desc { color: var(--text-muted); font-size: 0.98rem; line-height: 1.65; margin-bottom: 28px; }
+    .module-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 800; color: var(--un-blue-deep); margin-bottom: 12px; }
+    .module-desc { color: var(--muted); font-size: 0.98rem; line-height: 1.65; margin-bottom: 28px; }
 
     /* FOOTER */
-    footer {
-      background: var(--un-blue-deep); color: #fff; padding: 60px 40px 30px; margin-top: 80px;
-    }
-    .footer-inner { max-width: 1360px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; }
-    .footer-brand { font-family: 'Cinzel', serif; font-size: 2rem; font-weight: 800; }
+    footer { background: var(--un-blue-deep); color: #fff; padding: 60px 40px 30px; margin-top: 90px; }
+    .footer-inner { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; }
+    .footer-brand { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; }
     .footer-brand span { color: var(--un-blue); }
     .footer-links { display: flex; gap: 24px; flex-wrap: wrap; font-family: 'Space Mono', monospace; font-size: 0.82rem; }
-    .footer-links a { color: #cbd5e1; text-decoration: none; transition: color 0.2s; }
+    .footer-links a { color: #cbd5e1; text-decoration: none; }
     .footer-links a:hover { color: #fff; }
-    .footer-bottom { max-width: 1360px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; font-family: 'Space Mono', monospace; font-size: 0.78rem; color: #94a3b8; }
+    .footer-bottom { max-width: 1400px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; font-family: 'Space Mono', monospace; font-size: 0.78rem; color: #94a3b8; }
   </style>
 </head>
 <body>
 
-  <!-- UN Top Official Banner -->
-  <div class="un-top-bar">
-    <span class="badge">UN DIPLOMATIC PORTAL</span>
-    <span>UNITED NATIONS MODEL UN DIGITAL CONFERENCE HEADQUARTERS</span>
+  <!-- Top Diplomatic Bar -->
+  <div class="diplomatic-header-bar">
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span class="badge">OFFICIAL UN SIMULATION</span>
+      <span>PALAIS DES NATIONS DIPLOMATIC HEADQUARTERS</span>
+    </div>
+    <div>UNITED NATIONS DEBATE ARCHIVE VERIFIED</div>
   </div>
 
   <!-- Header Navigation -->
-  <header class="header-nav">
+  <header class="main-header">
     <nav>
       <a href="/" class="brand">
-        <img src="logo.png" alt="MUNverse Seal" class="brand-logo-img" />
-        <div class="brand-text">
+        <div class="brand-seal">🌐</div>
+        <div>
           <div class="brand-title">MUNVERSE</div>
-          <div class="brand-sub">UNITED NATIONS SIMULATION</div>
+          <div class="brand-sub">DIPLOMATIC HEADQUARTERS</div>
         </div>
       </a>
 
-      <div class="nav-links">
-        <a href="/" class="nav-btn active">🏠 HOME</a>
-        <a href="/lobby.html" class="nav-btn">🌐 DEBATE LOBBY</a>
-        <a href="/muntube.html" class="nav-btn">🎬 MUNTUBE ARCHIVE</a>
-        <a href="/chamber.html" class="nav-btn">🏛️ LIVE CHAMBER</a>
-        <a href="/auth.html" class="btn-un-primary">🔑 DELEGATE LOGIN</a>
-        <a href="/admin" class="nav-btn">🔐 SECRETARIAT ADMIN</a>
+      <div class="nav-actions">
+        <a href="/" class="nav-link active">🏠 HOME</a>
+        <a href="/lobby.html" class="nav-link">🌐 DEBATE LOBBY</a>
+        <a href="/muntube.html" class="nav-link">🎬 MUNTUBE ARCHIVE</a>
+        <a href="/chamber.html" class="nav-link">🏛️ LIVE CHAMBER</a>
+        <a href="/auth.html" class="btn-un-primary">🔑 DELEGATE PASS</a>
+        <a href="/admin" class="nav-link">🔐 SECRETARIAT ADMIN</a>
       </div>
     </nav>
   </header>
 
   <div class="container">
     <!-- HERO SECTION -->
-    <section class="hero-section">
+    <section class="hero-grid">
       <div>
-        <div class="hero-badge">
-          🏛️ OFFICIAL DIPLOMATIC CONFERENCE ENGINE
+        <div class="hero-eyebrow">
+          🏛️ INSTITUTIONAL DIPLOMACY ENGINE
         </div>
-        <h1 class="hero-h1">
-          DIPLOMACY. <br />
-          <span>REIMAGINED.</span>
+        <h1 class="hero-title">
+          THE ART OF <br />
+          <span>DIPLOMACY.</span>
         </h1>
-        <p class="hero-sub">
-          Automated General Speakers List (GSL) timers, Web Speech synthesis out loud, Gavel shockwave decorum controls, collaborative draft resolution authoring & public UN debate archives.
+        <p class="hero-desc">
+          Automated General Speakers List (GSL) timers, audible Web Speech synthesis out loud, Gavel shockwave decorum controls, collaborative draft resolution authoring & public UN debate archives.
         </p>
 
-        <div class="hero-cta-group">
+        <div class="hero-cta">
           <a href="/lobby.html" class="btn-un-primary">🌐 ENTER DEBATE LOBBY & 20 SCENARIOS →</a>
-          <a href="/chamber.html" class="btn-un-outline">🏛️ LAUNCH DEMO CHAMBER →</a>
+          <a href="/chamber.html" class="btn-un-gold">🏛️ LAUNCH DEMO CHAMBER →</a>
         </div>
       </div>
 
-      <!-- GENERAL ASSEMBLY PODIUM SIMULATOR CARD -->
-      <div class="ga-podium-card">
-        <div class="ga-podium-header">
-          <span>UNITED NATIONS SECURITY COUNCIL</span>
-          <span>CHAMBER #01</span>
+      <!-- BESPOKE DIPLOMATIC PASSPORT CARD -->
+      <div class="passport-card">
+        <div class="passport-header">
+          <div class="passport-header-title">UNITED NATIONS DIPLOMATIC PASS</div>
+          <div class="passport-stamp">VERIFIED ACCREDITATION</div>
         </div>
-        <div class="ga-stage">
-          <div class="ga-emblem">🇫🇷</div>
-          <div class="ga-delegate-title">DELEGATE OF FRANCE</div>
-          <div class="ga-topic-badge">AGENDA: SOUTH CHINA SEA MARITIME EEZ</div>
-        </div>
-        <div class="ga-hud">
-          <div>
-            <button class="btn-un-outline" style="padding:6px 12px; font-size:0.78rem;" onclick="demoGavel()">🔨 STRIKE GAVEL</button>
-            <button class="btn-un-primary" style="padding:6px 12px; font-size:0.78rem; margin-left:6px;" onclick="demoVoice()">🔊 TEST VOICE AUDIO</button>
+        <div class="passport-body">
+          <div class="passport-photo">
+            🇫🇷
           </div>
-          <div class="ga-timer">01:30</div>
+          <div class="passport-details">
+            <div>NAME: <span>AMBASSADOR OF FRANCE</span></div>
+            <div>ROLE: <span>PERMANENT REPRESENTATIVE</span></div>
+            <div>COMMITTEE: <span>UN SECURITY COUNCIL</span></div>
+            <div>STATUS: <span>PRESENT & VOTING (P5 VETO)</span></div>
+          </div>
+        </div>
+        <div class="passport-footer">
+          <button class="btn-un-outline" style="padding:6px 14px; font-size:0.75rem;" onclick="demoGavel()">🔨 STRIKE GAVEL</button>
+          <button class="btn-un-primary" style="padding:6px 14px; font-size:0.75rem;" onclick="demoVoice()">🔊 TEST VOICE AUDIO</button>
         </div>
       </div>
     </section>
+
+    <!-- INTERACTIVE DIPLOMATIC DOSSIER MAP MATRIX -->
+    <div class="map-section">
+      <div class="map-header">
+        <h2 class="map-title">SELECT MEMBER STATE PORTFOLIO</h2>
+        <div class="map-sub">> CLICK ANY DELEGATION DOSSIER TO CLAIM SEAT IN CHAMBER</div>
+      </div>
+
+      <div class="interactive-matrix-grid" id="dossierMatrix">
+        <div class="dossier-card" onclick="enterWithCountry('FRA', 'France', '🇫🇷')">
+          <div class="dossier-flag">🇫🇷</div>
+          <div class="dossier-info">
+            <div class="dossier-name">FRANCE</div>
+            <div class="dossier-status">UNSC P5 MEMBER</div>
+          </div>
+        </div>
+        <div class="dossier-card" onclick="enterWithCountry('USA', 'United States', '🇺🇸')">
+          <div class="dossier-flag">🇺🇸</div>
+          <div class="dossier-info">
+            <div class="dossier-name">UNITED STATES</div>
+            <div class="dossier-status">UNSC P5 MEMBER</div>
+          </div>
+        </div>
+        <div class="dossier-card" onclick="enterWithCountry('GBR', 'United Kingdom', '🇬🇧')">
+          <div class="dossier-flag">🇬🇧</div>
+          <div class="dossier-info">
+            <div class="dossier-name">UNITED KINGDOM</div>
+            <div class="dossier-status">UNSC P5 MEMBER</div>
+          </div>
+        </div>
+        <div class="dossier-card" onclick="enterWithCountry('CHN', 'China', '🇨🇳')">
+          <div class="dossier-flag">🇨🇳</div>
+          <div class="dossier-info">
+            <div class="dossier-name">CHINA</div>
+            <div class="dossier-status">UNSC P5 MEMBER</div>
+          </div>
+        </div>
+        <div class="dossier-card" onclick="enterWithCountry('RUS', 'Russia', '🇷🇺')">
+          <div class="dossier-flag">🇷🇺</div>
+          <div class="dossier-info">
+            <div class="dossier-name">RUSSIA</div>
+            <div class="dossier-status">UNSC P5 MEMBER</div>
+          </div>
+        </div>
+        <div class="dossier-card" onclick="enterWithCountry('IND', 'India', '🇮🇳')">
+          <div class="dossier-flag">🇮🇳</div>
+          <div class="dossier-info">
+            <div class="dossier-name">INDIA</div>
+            <div class="dossier-status">ELECTED MEMBER</div>
+          </div>
+        </div>
+        <div class="dossier-card" onclick="enterWithCountry('DEU', 'Germany', '🇩🇪')">
+          <div class="dossier-flag">🇩🇪</div>
+          <div class="dossier-info">
+            <div class="dossier-name">GERMANY</div>
+            <div class="dossier-status">ELECTED MEMBER</div>
+          </div>
+        </div>
+        <div class="dossier-card" onclick="enterWithCountry('JPN', 'Japan', '🇯🇵')">
+          <div class="dossier-flag">🇯🇵</div>
+          <div class="dossier-info">
+            <div class="dossier-name">JAPAN</div>
+            <div class="dossier-status">ELECTED MEMBER</div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- STATS STRIP -->
     <div class="stats-bar">
@@ -286,64 +373,37 @@
     </div>
 
     <!-- MODULES SHOWCASE -->
-    <div class="section-header">
-      <h2 class="section-title">DIPLOMATIC PLATFORM MODULES</h2>
-      <div class="section-sub">> DESIGNED FOR HIGH SCHOOLS, UNIVERSITIES & INSTITUTIONAL MUN CONFERENCES</div>
+    <div style="text-align:center; margin-bottom:40px;">
+      <h2 style="font-family:'Playfair Display', serif; font-size:2.4rem; font-weight:900; color:var(--un-blue-deep);">ENTERPRISE DIPLOMATIC MODULES</h2>
+      <div style="font-family:'Space Mono', monospace; color:var(--un-blue); font-size:0.88rem; margin-top:6px;">> BUILT FOR HIGH SCHOOLS, UNIVERSITIES & INSTITUTIONAL CONFERENCES</div>
     </div>
 
     <div class="module-grid">
       <div class="module-card">
         <div>
-          <span class="module-badge">MODULE 01 // WEBRTC CHAMBER</span>
+          <span class="module-tag">MODULE 01 // WEBRTC CHAMBER</span>
           <div class="module-title">LIVE WEBRTC VIDEO CHAMBERS</div>
           <div class="module-desc">Spotlight speaker podiums, delegate matrix grids, Web Speech API voice synthesis out loud, mic toggles, and Chair gavel controls.</div>
         </div>
-        <a href="/chamber.html" class="btn-un-outline">LAUNCH CHAMBER →</a>
+        <a href="/chamber.html" class="btn-un-primary">LAUNCH CHAMBER →</a>
       </div>
 
       <div class="module-card">
         <div>
-          <span class="module-badge">MODULE 02 // COMMITTEE LOBBY</span>
+          <span class="module-tag">MODULE 02 // COMMITTEE LOBBY</span>
           <div class="module-title">20 DYNAMIC SCENARIO CHAMBERS</div>
           <div class="module-desc">Instant-launch pre-configured rooms for South China Sea, Autonomous Weapons, 1962 Cuban Missile Crisis, 2045 Orbital Grid, and Climate Refugees.</div>
         </div>
-        <a href="/lobby.html" class="btn-un-outline">BROWSE LOBBY →</a>
+        <a href="/lobby.html" class="btn-un-primary">BROWSE LOBBY →</a>
       </div>
 
       <div class="module-card">
         <div>
-          <span class="module-badge">MODULE 03 // DEBATE ARCHIVE</span>
-          <div class="module-title">MUNTUBE PUBLIC DEBATE ARCHIVE</div>
+          <span class="module-tag">MODULE 03 // DEBATE ARCHIVE</span>
+          <div class="module-title">MUNTUBE PUBLIC ARCHIVE</div>
           <div class="module-desc">Searchable video library of passed resolutions, auto-synced timeline chapters, and side-by-side resolution document viewers.</div>
         </div>
-        <a href="/muntube.html" class="btn-un-outline">OPEN MUNTUBE →</a>
-      </div>
-
-      <div class="module-card">
-        <div>
-          <span class="module-badge">MODULE 04 // DIGITAL CHITS</span>
-          <div class="module-title">ENCRYPTED NOTE PASSING</div>
-          <div class="module-desc">Private delegate-to-delegate note passing and direct Chair table Points of Order without breaking committee decorum.</div>
-        </div>
-        <a href="/chamber.html" class="btn-un-outline">TEST DIGITAL CHITS →</a>
-      </div>
-
-      <div class="module-card">
-        <div>
-          <span class="module-badge">MODULE 05 // PROCEDURAL VOTING</span>
-          <div class="module-title">VOTING ENGINE & P5 VETO</div>
-          <div class="module-desc">Instant voting modals, 2/3 majority calculation, and automatic P5 negative vote veto enforcement for Security Council sessions.</div>
-        </div>
-        <a href="/chamber.html" class="btn-un-outline">TEST VOTING ENGINE →</a>
-      </div>
-
-      <div class="module-card">
-        <div>
-          <span class="module-badge">MODULE 06 // DELEGATE PORTFOLIO</span>
-          <div class="module-title">PROFILE & HARDWARE SETTINGS</div>
-          <div class="module-desc">Track conference speech history, verified awards, country preferences, and hardware audio/video device selection.</div>
-        </div>
-        <a href="/settings.html" class="btn-un-outline">MANAGE SETTINGS →</a>
+        <a href="/muntube.html" class="btn-un-primary">OPEN MUNTUBE →</a>
       </div>
     </div>
   </div>
@@ -356,7 +416,7 @@
         <a href="/lobby.html">🌐 DEBATE LOBBY</a>
         <a href="/chamber.html">🏛️ LIVE CHAMBER</a>
         <a href="/muntube.html">🎬 MUNTUBE ARCHIVE</a>
-        <a href="/auth.html">🔑 DELEGATE LOGIN</a>
+        <a href="/auth.html">🔑 DELEGATE PASS</a>
         <a href="/settings.html">⚙️ SETTINGS</a>
         <a href="/terms.html">📜 TERMS OF SERVICE</a>
         <a href="/privacy.html">🛡️ PRIVACY POLICY</a>
@@ -391,6 +451,11 @@
       const u = new SpeechSynthesisUtterance("Welcome to MUNverse. The Delegate of France has the floor.");
       u.rate = 1.0; u.pitch = 1.0; u.volume = 1.0;
       window.speechSynthesis.speak(u);
+    }
+
+    function enterWithCountry(code, name, flag) {
+      const url = `/chamber.html?roomId=1&title=${encodeURIComponent('UNSC // South China Sea Crisis')}&committee=UNSC&name=${encodeURIComponent('Honorable Delegate')}&role=Delegate&code=${code}&country=${encodeURIComponent(name)}&flag=${encodeURIComponent(flag)}`;
+      window.location.href = url;
     }
 
     async function loadStats() {
