@@ -3,248 +3,222 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MUNVERSE // THE NEXT-GEN DIPLOMATIC DEBATE PLATFORM</title>
-  <meta name="description" content="MUNverse is the ultra-modern Model United Nations platform with real-time WebRTC video chambers, automated GSL speaker queues, dynamic voting engines, and MUNtube archives." />
+  <title>MUNVERSE // UNITED NATIONS DIGITAL DIPLOMACY PLATFORM</title>
+  <meta name="description" content="MUNverse is the enterprise Model United Nations platform featuring real-time WebRTC debate chambers, General Speakers List timers, procedural voting, and resolution archives." />
   
   <link rel="icon" type="image/png" href="/logo.png?v=2" />
   <link rel="shortcut icon" type="image/png" href="/logo.png?v=2" />
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Outfit:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;700;900&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg: #030712;
-      --bg-gradient: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.15) 0%, rgba(15, 23, 42, 0.8) 50%, #030712 100%);
-      --card-bg: rgba(15, 23, 42, 0.65);
-      --card-hover: rgba(30, 41, 59, 0.8);
-      --gold: #f59e0b;
-      --gold-glow: #fbbf24;
-      --cyan: #06b6d4;
-      --cyan-glow: #22d3ee;
-      --emerald: #10b981;
-      --indigo: #6366f1;
-      --crimson: #f43f5e;
-      --white: #ffffff;
-      --muted: #94a3b8;
-      --border-glow: 1px solid rgba(255, 255, 255, 0.1);
-      --border-gold: 1px solid rgba(245, 158, 11, 0.4);
-      --border-cyan: 1px solid rgba(6, 182, 212, 0.4);
-      --shadow-lg: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
-      --shadow-cyan: 0 10px 30px -10px rgba(6, 182, 212, 0.4);
-      --shadow-gold: 0 10px 30px -10px rgba(245, 158, 11, 0.4);
+      /* Official UN Diplomatic Palette */
+      --un-blue: #009edb;
+      --un-blue-dark: #006699;
+      --un-blue-deep: #003366;
+      --un-blue-light: #e6f4fb;
+      --un-gold: #b45309;
+      --un-gold-light: #fef3c7;
+      --bg: #f8fafc;
+      --panel: #ffffff;
+      --panel-subtle: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --border-blue: 2px solid #009edb;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(0, 102, 153, 0.08);
+      --shadow-lg: 0 20px 40px -10px rgba(0, 102, 153, 0.12);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html { scroll-behavior: smooth; background: var(--bg); color: var(--white); font-family: 'Outfit', 'Space Grotesk', sans-serif; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text-main); font-family: 'Plus Jakarta Sans', sans-serif; }
 
     body {
-      overflow-x: hidden; min-height: 100vh; background: var(--bg-gradient);
-      position: relative;
+      overflow-x: hidden; min-height: 100vh;
+      background-image: 
+        radial-gradient(circle at 100% 0%, rgba(0, 158, 219, 0.06) 0%, transparent 50%),
+        radial-gradient(circle at 0% 100%, rgba(180, 83, 9, 0.04) 0%, transparent 50%);
     }
 
-    /* Ambient Background Glow Orbs */
-    .bg-orb {
-      position: fixed; border-radius: 50%; filter: blur(120px); pointer-events: none; z-index: 0;
+    /* Top UN Official Announcement Bar */
+    .un-top-bar {
+      background: var(--un-blue-deep); color: #fff; padding: 8px 24px;
+      font-family: 'Space Mono', monospace; font-size: 0.78rem; text-align: center;
+      display: flex; justify-content: center; align-items: center; gap: 12px;
+      border-bottom: 2px solid var(--un-blue);
     }
-    .orb-1 { width: 500px; height: 500px; background: rgba(99, 102, 241, 0.18); top: -100px; left: -100px; }
-    .orb-2 { width: 600px; height: 600px; background: rgba(6, 182, 212, 0.15); top: 30%; right: -200px; }
-    .orb-3 { width: 450px; height: 450px; background: rgba(245, 158, 11, 0.12); bottom: 10%; left: 10%; }
+    .un-top-bar span.badge { background: var(--un-blue); color: #fff; padding: 2px 8px; border-radius: 4px; font-weight: 700; }
 
-    /* Sticky Glass Header */
-    .header-sticky {
-      position: sticky; top: 0; z-index: 1000;
-      background: rgba(3, 7, 18, 0.75); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    /* Header & Navigation */
+    header.header-nav {
+      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 1000;
     }
-    nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 40px; max-width: 1440px; margin: 0 auto; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 40px; max-width: 1400px; margin: 0 auto; }
     
     .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
-    .brand-logo-img {
-      width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(245, 158, 11, 0.5);
-      box-shadow: 0 0 20px rgba(245, 158, 11, 0.3); object-fit: cover; transition: transform 0.3s;
-    }
-    .brand-logo-img:hover { transform: scale(1.05) rotate(3deg); }
-    .brand-title { font-family: 'Syne', sans-serif; font-size: 1.7rem; font-weight: 900; color: var(--white); letter-spacing: -0.02em; }
-    .brand-title span { background: linear-gradient(135deg, var(--gold-glow), var(--cyan-glow)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .brand-logo-img { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--un-blue); object-fit: cover; }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-title { font-family: 'Cinzel', serif; font-size: 1.6rem; font-weight: 800; color: var(--un-blue-deep); letter-spacing: 0.02em; line-height: 1; }
+    .brand-sub { font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--un-blue); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 2px; }
 
-    .nav-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .nav-link-btn {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 700;
-      color: var(--muted); text-decoration: none; padding: 10px 18px; border-radius: 10px;
-      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: all 0.25s ease; display: flex; align-items: center; gap: 6px;
+    .nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-btn {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem; font-weight: 700;
+      color: var(--text-muted); text-decoration: none; padding: 10px 18px; border-radius: 8px;
+      transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 6px;
     }
-    .nav-link-btn:hover { color: var(--white); background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.2); transform: translateY(-1px); }
-    .nav-link-btn.active { color: var(--gold-glow); background: rgba(245, 158, 11, 0.12); border-color: var(--gold); box-shadow: 0 0 15px rgba(245, 158, 11, 0.2); }
-    
-    .btn-gradient {
-      background: linear-gradient(135deg, var(--indigo), var(--cyan)); color: #fff; border: none;
-      font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.85rem; padding: 10px 20px;
-      border-radius: 10px; cursor: pointer; text-decoration: none; box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
-      transition: all 0.25s ease; display: inline-flex; align-items: center; gap: 8px;
-    }
-    .btn-gradient:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(6, 182, 212, 0.6); }
+    .nav-btn:hover { color: var(--un-blue-dark); background: var(--un-blue-light); }
+    .nav-btn.active { color: var(--un-blue-deep); background: var(--un-blue-light); border-left: 3px solid var(--un-blue); }
 
-    .container { max-width: 1400px; margin: 0 auto; padding: 60px 40px; position: relative; z-index: 10; }
+    .btn-un-primary {
+      background: var(--un-blue); color: #fff; border: none; font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 800; padding: 12px 24px; border-radius: 8px; text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0, 158, 219, 0.3); transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-un-primary:hover { background: var(--un-blue-dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0, 102, 153, 0.4); }
+
+    .btn-un-outline {
+      background: #fff; color: var(--un-blue-deep); border: 2px solid var(--un-blue);
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.9rem; font-weight: 800; padding: 12px 24px;
+      border-radius: 8px; text-decoration: none; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-un-outline:hover { background: var(--un-blue-light); border-color: var(--un-blue-dark); }
+
+    /* Container */
+    .container { max-width: 1360px; margin: 0 auto; padding: 60px 40px; }
 
     /* HERO SECTION */
     .hero-section {
-      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: center; margin-bottom: 100px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: center; margin-bottom: 80px;
     }
     @media (max-width: 1024px) { .hero-section { grid-template-columns: 1fr; } }
 
     .hero-badge {
       display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(99, 102, 241, 0.12); border: 1px solid rgba(99, 102, 241, 0.3);
-      color: var(--cyan-glow); font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; font-weight: 700;
-      padding: 8px 18px; border-radius: 30px; margin-bottom: 24px; backdrop-filter: blur(10px);
+      background: var(--un-gold-light); color: var(--un-gold); border: 1px solid #fde68a;
+      font-family: 'Space Mono', monospace; font-size: 0.8rem; font-weight: 700;
+      padding: 6px 16px; border-radius: 30px; margin-bottom: 20px; text-transform: uppercase;
     }
-    .pulse-dot { width: 8px; height: 8px; background: var(--emerald); border-radius: 50%; box-shadow: 0 0 10px var(--emerald); animation: pulse 1.5s infinite; }
-    @keyframes pulse { 0% { opacity: 0.4; } 50% { opacity: 1; } 100% { opacity: 0.4; } }
 
     .hero-h1 {
-      font-family: 'Syne', sans-serif; font-size: clamp(3rem, 6.5vw, 5.5rem); font-weight: 900;
-      line-height: 0.96; letter-spacing: -0.03em; margin-bottom: 28px;
+      font-family: 'Cinzel', serif; font-size: clamp(2.8rem, 5.5vw, 4.8rem); font-weight: 900;
+      color: var(--un-blue-deep); line-height: 1.05; margin-bottom: 24px; letter-spacing: -0.01em;
     }
-    .gradient-text-gold {
-      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 50%, #d97706 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .gradient-text-cyan {
-      background: linear-gradient(135deg, #a5f3fc 0%, #06b6d4 50%, #0284c7 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
+    .hero-h1 span { color: var(--un-blue); }
 
     .hero-sub {
-      font-size: 1.15rem; color: var(--muted); line-height: 1.7; margin-bottom: 40px; max-width: 650px; font-weight: 400;
+      font-size: 1.15rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 36px; max-width: 650px;
     }
 
     .hero-cta-group { display: flex; gap: 16px; flex-wrap: wrap; }
-    .btn-hero-primary {
-      background: linear-gradient(135deg, var(--gold), #d97706); color: #000;
-      font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 800; padding: 18px 38px;
-      border-radius: 14px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
-      box-shadow: 0 10px 30px -5px rgba(245, 158, 11, 0.5); transition: all 0.25s ease;
-    }
-    .btn-hero-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 35px -5px rgba(245, 158, 11, 0.7); }
 
-    .btn-hero-secondary {
-      background: rgba(15, 23, 42, 0.8); color: var(--white); border: 1px solid rgba(255, 255, 255, 0.15);
-      font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 800; padding: 18px 38px;
-      border-radius: 14px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
-      backdrop-filter: blur(16px); transition: all 0.25s ease;
+    /* GENERAL ASSEMBLY PODIUM SIMULATOR CARD */
+    .ga-podium-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 20px;
+      box-shadow: var(--shadow-lg); overflow: hidden; position: relative; border-top: 6px solid var(--un-blue);
     }
-    .btn-hero-secondary:hover { background: rgba(30, 41, 59, 0.9); border-color: var(--cyan); transform: translateY(-3px); box-shadow: var(--shadow-cyan); }
-
-    /* HERO LIVE PREVIEW GLASS CARD */
-    .hero-glass-card {
-      background: var(--card-bg); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 24px; padding: 32px;
-      box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8); position: relative;
-    }
-    .hero-glass-card::before {
-      content: ''; position: absolute; inset: 0; border-radius: 24px; padding: 1px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent 50%, rgba(6, 182, 212, 0.3));
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+    .ga-podium-header {
+      background: var(--un-blue-deep); color: #fff; padding: 14px 24px;
+      font-family: 'Cinzel', serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.05em;
+      display: flex; justify-content: space-between; align-items: center;
     }
 
-    .sim-speaker-stage {
-      background: #000; border-radius: 16px; border: 1px solid rgba(6, 182, 212, 0.4);
-      height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      position: relative; overflow: hidden; box-shadow: inset 0 0 30px rgba(6, 182, 212, 0.2);
+    .ga-stage {
+      background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%); height: 240px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; padding: 20px; text-align: center; border-bottom: 1px solid #cbd5e1;
     }
-    .sim-avatar {
-      font-size: 3.5rem; width: 90px; height: 90px; border-radius: 50%; border: 3px solid var(--gold);
-      display: flex; align-items: center; justify-content: center; background: rgba(15, 23, 42, 0.9);
-      box-shadow: 0 0 30px rgba(245, 158, 11, 0.4); margin-bottom: 10px;
+    .ga-emblem { font-size: 3.8rem; margin-bottom: 8px; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.15)); }
+    .ga-delegate-title { font-family: 'Cinzel', serif; font-size: 1.3rem; font-weight: 800; color: var(--un-blue-deep); }
+    .ga-topic-badge { font-family: 'Space Mono', monospace; font-size: 0.78rem; color: var(--un-blue-dark); margin-top: 4px; font-weight: 700; }
+
+    .ga-hud {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 24px; background: #fff; border-top: 1px solid #e2e8f0;
+      font-family: 'Space Mono', monospace; font-size: 0.85rem;
     }
-    .sim-hud {
-      position: absolute; bottom: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between;
-      align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
-      background: rgba(3, 7, 18, 0.85); backdrop-filter: blur(10px); padding: 8px 16px; border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
+    .ga-timer { font-size: 1.4rem; font-weight: 700; color: var(--un-gold); background: var(--un-gold-light); padding: 4px 12px; border-radius: 6px; }
 
     /* STATS STRIP */
     .stats-bar {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px;
-      margin-bottom: 100px;
+      margin-bottom: 80px;
     }
     .stat-card {
-      background: var(--card-bg); backdrop-filter: blur(16px); border: var(--border-glow);
-      border-radius: 20px; padding: 32px; text-align: center; transition: transform 0.3s, border-color 0.3s;
+      background: var(--panel); border: 1px solid #e2e8f0; border-radius: 16px;
+      padding: 32px 24px; text-align: center; box-shadow: var(--shadow-sm); transition: transform 0.2s;
+      border-top: 4px solid var(--un-blue);
     }
-    .stat-card:hover { transform: translateY(-5px); border-color: var(--cyan); box-shadow: var(--shadow-cyan); }
-    .stat-num { font-family: 'Syne', sans-serif; font-size: 3.5rem; font-weight: 900; line-height: 1; margin-bottom: 8px; }
-    .stat-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .stat-num { font-family: 'Cinzel', serif; font-size: 3.2rem; font-weight: 800; color: var(--un-blue-deep); margin-bottom: 6px; }
+    .stat-lbl { font-family: 'Space Mono', monospace; font-size: 0.78rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
 
-    /* MODULES GRID */
-    .section-header { margin-bottom: 48px; text-align: center; }
-    .section-title { font-family: 'Syne', sans-serif; font-size: 2.8rem; font-weight: 900; text-transform: uppercase; margin-bottom: 12px; }
-    .section-sub { font-family: 'JetBrains Mono', monospace; color: var(--cyan-glow); font-size: 1rem; }
+    /* MODULE CARDS GRID */
+    .section-header { margin-bottom: 40px; text-align: center; }
+    .section-title { font-family: 'Cinzel', serif; font-size: 2.4rem; font-weight: 800; color: var(--un-blue-deep); text-transform: uppercase; }
+    .section-sub { font-family: 'Space Mono', monospace; color: var(--un-blue); font-size: 0.9rem; margin-top: 6px; }
 
-    .module-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 32px; margin-bottom: 100px; }
+    .module-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 32px; margin-bottom: 80px; }
     .module-card {
-      background: var(--card-bg); backdrop-filter: blur(20px); border: var(--border-glow);
-      border-radius: 24px; padding: 36px; display: flex; flex-direction: column; justify-content: space-between;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden;
+      background: var(--panel); border: 1px solid #e2e8f0; border-radius: 16px; padding: 36px;
+      box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between;
+      transition: all 0.25s ease; border-top: 4px solid var(--un-blue);
     }
-    .module-card:hover { transform: translateY(-8px); border-color: var(--gold); box-shadow: 0 20px 40px -10px rgba(245, 158, 11, 0.25); }
-    
-    .module-tag {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 800;
-      color: var(--gold-glow); background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3);
-      padding: 4px 12px; border-radius: 20px; display: inline-block; margin-bottom: 18px; width: fit-content;
-    }
-    .module-h3 { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 900; margin-bottom: 14px; text-transform: uppercase; }
-    .module-p { color: var(--muted); font-size: 1rem; line-height: 1.65; margin-bottom: 30px; font-weight: 400; }
+    .module-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-top-color: var(--un-gold); }
 
-    .module-link {
-      background: rgba(255, 255, 255, 0.05); color: var(--white); border: 1px solid rgba(255, 255, 255, 0.15);
-      font-family: 'Outfit', sans-serif; font-size: 0.95rem; font-weight: 700; padding: 14px 24px;
-      border-radius: 12px; text-decoration: none; text-align: center; transition: all 0.25s ease;
+    .module-badge {
+      font-family: 'Space Mono', monospace; font-size: 0.75rem; font-weight: 700;
+      color: var(--un-blue-dark); background: var(--un-blue-light); padding: 4px 12px; border-radius: 6px;
+      display: inline-block; margin-bottom: 16px; width: fit-content; text-transform: uppercase;
     }
-    .module-card:hover .module-link { background: var(--gold); color: #000; border-color: var(--gold); font-weight: 800; box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4); }
+    .module-title { font-family: 'Cinzel', serif; font-size: 1.4rem; font-weight: 800; color: var(--un-blue-deep); margin-bottom: 12px; }
+    .module-desc { color: var(--text-muted); font-size: 0.98rem; line-height: 1.65; margin-bottom: 28px; }
 
     /* FOOTER */
     footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.08); background: rgba(3, 7, 18, 0.9);
-      backdrop-filter: blur(20px); padding: 60px 40px 30px; position: relative; z-index: 10;
+      background: var(--un-blue-deep); color: #fff; padding: 60px 40px 30px; margin-top: 80px;
     }
-    .footer-inner { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; }
-    .footer-brand { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 900; }
-    .footer-brand span { color: var(--gold); }
-    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; }
-    .footer-links a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
-    .footer-links a:hover { color: var(--cyan-glow); }
-    .footer-bottom { max-width: 1400px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.05); text-align: center; color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
+    .footer-inner { max-width: 1360px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; }
+    .footer-brand { font-family: 'Cinzel', serif; font-size: 2rem; font-weight: 800; }
+    .footer-brand span { color: var(--un-blue); }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; font-family: 'Space Mono', monospace; font-size: 0.82rem; }
+    .footer-links a { color: #cbd5e1; text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: #fff; }
+    .footer-bottom { max-width: 1360px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; font-family: 'Space Mono', monospace; font-size: 0.78rem; color: #94a3b8; }
   </style>
 </head>
 <body>
 
-  <div class="bg-orb orb-1"></div>
-  <div class="bg-orb orb-2"></div>
-  <div class="bg-orb orb-3"></div>
+  <!-- UN Top Official Banner -->
+  <div class="un-top-bar">
+    <span class="badge">UN DIPLOMATIC PORTAL</span>
+    <span>UNITED NATIONS MODEL UN DIGITAL CONFERENCE HEADQUARTERS</span>
+  </div>
 
-  <!-- HEADER -->
-  <header class="header-sticky">
+  <!-- Header Navigation -->
+  <header class="header-nav">
     <nav>
       <a href="/" class="brand">
-        <img src="logo.png" alt="MUNverse Logo" class="brand-logo-img" />
-        <div class="brand-title">MUN<span>VERSE</span></div>
+        <img src="logo.png" alt="MUNverse Seal" class="brand-logo-img" />
+        <div class="brand-text">
+          <div class="brand-title">MUNVERSE</div>
+          <div class="brand-sub">UNITED NATIONS SIMULATION</div>
+        </div>
       </a>
 
-      <div class="nav-actions">
-        <a href="/" class="nav-link-btn active">🏠 HOME</a>
-        <a href="/lobby.html" class="nav-link-btn">🌐 DEBATE LOBBY</a>
-        <a href="/muntube.html" class="nav-link-btn">🎬 MUNTUBE ARCHIVE</a>
-        <a href="/chamber.html" class="nav-link-btn">🏛️ LIVE CHAMBERS</a>
-        <a href="/auth.html" class="btn-gradient">🔑 LOGIN / REGISTER</a>
-        <a href="/admin" class="nav-link-btn">🔐 ADMIN</a>
+      <div class="nav-links">
+        <a href="/" class="nav-btn active">🏠 HOME</a>
+        <a href="/lobby.html" class="nav-btn">🌐 DEBATE LOBBY</a>
+        <a href="/muntube.html" class="nav-btn">🎬 MUNTUBE ARCHIVE</a>
+        <a href="/chamber.html" class="nav-btn">🏛️ LIVE CHAMBER</a>
+        <a href="/auth.html" class="btn-un-primary">🔑 DELEGATE LOGIN</a>
+        <a href="/admin" class="nav-btn">🔐 SECRETARIAT ADMIN</a>
       </div>
     </nav>
   </header>
@@ -254,37 +228,39 @@
     <section class="hero-section">
       <div>
         <div class="hero-badge">
-          <span class="pulse-dot"></span> NEXT-GEN WEBRTC DIPLOMATIC PLATFORM
+          🏛️ OFFICIAL DIPLOMATIC CONFERENCE ENGINE
         </div>
         <h1 class="hero-h1">
-          REAL DIPLOMACY. <br />
-          <span class="gradient-text-gold">REAL-TIME</span> <span class="gradient-text-cyan">WEBRTC.</span>
+          DIPLOMACY. <br />
+          <span>REIMAGINED.</span>
         </h1>
         <p class="hero-sub">
-          Automated General Speakers List (GSL) queues, Web Speech voice synthesis out loud, Gavel shockwave controls, collaborative draft resolutions & public MUNtube debate archives.
+          Automated General Speakers List (GSL) timers, Web Speech synthesis out loud, Gavel shockwave decorum controls, collaborative draft resolution authoring & public UN debate archives.
         </p>
 
         <div class="hero-cta-group">
-          <a href="/lobby.html" class="btn-hero-primary">🌐 ENTER DEBATE LOBBY & 20 SCENARIOS →</a>
-          <a href="/chamber.html" class="btn-hero-secondary">🏛️ LAUNCH DEMO CHAMBER →</a>
+          <a href="/lobby.html" class="btn-un-primary">🌐 ENTER DEBATE LOBBY & 20 SCENARIOS →</a>
+          <a href="/chamber.html" class="btn-un-outline">🏛️ LAUNCH DEMO CHAMBER →</a>
         </div>
       </div>
 
-      <!-- INTERACTIVE PREVIEW GLASS CARD -->
-      <div class="hero-glass-card">
-        <div class="sim-speaker-stage">
-          <div class="sim-avatar">🇫🇷</div>
-          <div style="font-family:'Syne', sans-serif; font-weight:900; font-size:1.15rem; color:#fff;">DELEGATE OF FRANCE</div>
-          <div style="font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:var(--cyan-glow);">UNSC // SOUTH CHINA SEA CRISIS</div>
-          <div class="sim-hud">
-            <span style="color:var(--emerald);">🎙️ SPEAKING STAGE</span>
-            <span style="color:var(--gold-glow); font-weight:800;">01:30</span>
-          </div>
+      <!-- GENERAL ASSEMBLY PODIUM SIMULATOR CARD -->
+      <div class="ga-podium-card">
+        <div class="ga-podium-header">
+          <span>UNITED NATIONS SECURITY COUNCIL</span>
+          <span>CHAMBER #01</span>
         </div>
-
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px;">
-          <button class="nav-link-btn" style="justify-content:center; background:rgba(245,158,11,0.15); border-color:var(--gold); color:var(--gold-glow); font-weight:800;" onclick="demoGavel()">🔨 STRIKE GAVEL</button>
-          <button class="nav-link-btn" style="justify-content:center; background:rgba(6,182,212,0.15); border-color:var(--cyan); color:var(--cyan-glow); font-weight:800;" onclick="demoVoice()">🔊 TEST VOICE AUDIO</button>
+        <div class="ga-stage">
+          <div class="ga-emblem">🇫🇷</div>
+          <div class="ga-delegate-title">DELEGATE OF FRANCE</div>
+          <div class="ga-topic-badge">AGENDA: SOUTH CHINA SEA MARITIME EEZ</div>
+        </div>
+        <div class="ga-hud">
+          <div>
+            <button class="btn-un-outline" style="padding:6px 12px; font-size:0.78rem;" onclick="demoGavel()">🔨 STRIKE GAVEL</button>
+            <button class="btn-un-primary" style="padding:6px 12px; font-size:0.78rem; margin-left:6px;" onclick="demoVoice()">🔊 TEST VOICE AUDIO</button>
+          </div>
+          <div class="ga-timer">01:30</div>
         </div>
       </div>
     </section>
@@ -292,82 +268,82 @@
     <!-- STATS STRIP -->
     <div class="stats-bar">
       <div class="stat-card">
-        <div class="stat-num gradient-text-gold" id="statDelegates">2,940+</div>
+        <div class="stat-num" id="statDelegates">2,940+</div>
         <div class="stat-lbl">REGISTERED ALPHA DELEGATES</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num gradient-text-cyan">193</div>
-        <div class="stat-lbl">UN MEMBER STATE PORTFOLIOS</div>
+        <div class="stat-num">193</div>
+        <div class="stat-lbl">UN MEMBER NATION PORTFOLIOS</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num" style="color:var(--indigo);">20</div>
+        <div class="stat-num">20</div>
         <div class="stat-lbl">PRE-CONFIGURED SIMULATION SCENARIOS</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num" style="color:var(--emerald);">100%</div>
-        <div class="stat-lbl">WEBRTC ENCRYPTED MEDIA STREAMS</div>
+        <div class="stat-num">100%</div>
+        <div class="stat-lbl">ENCRYPTED DIPLOMATIC MEDIA STREAMS</div>
       </div>
     </div>
 
-    <!-- MODULE SHOWCASE -->
+    <!-- MODULES SHOWCASE -->
     <div class="section-header">
-      <h2 class="section-title">ENTERPRISE PLATFORM MODULES</h2>
-      <div class="section-sub">> BUILT FOR HIGH SCHOOLS, UNIVERSITIES & INSTITUTIONAL CONFERENCES</div>
+      <h2 class="section-title">DIPLOMATIC PLATFORM MODULES</h2>
+      <div class="section-sub">> DESIGNED FOR HIGH SCHOOLS, UNIVERSITIES & INSTITUTIONAL MUN CONFERENCES</div>
     </div>
 
     <div class="module-grid">
       <div class="module-card">
         <div>
-          <span class="module-tag">MODULE 01 // DEBATE CHAMBER</span>
-          <div class="module-h3">LIVE WEBRTC VIDEO CHAMBERS</div>
-          <div class="module-p">Spotlight video podiums, delegate matrix walls, Web Speech voice synthesis out loud, mic mute toggles, and Chair gavel strike controls.</div>
+          <span class="module-badge">MODULE 01 // WEBRTC CHAMBER</span>
+          <div class="module-title">LIVE WEBRTC VIDEO CHAMBERS</div>
+          <div class="module-desc">Spotlight speaker podiums, delegate matrix grids, Web Speech API voice synthesis out loud, mic toggles, and Chair gavel controls.</div>
         </div>
-        <a href="/chamber.html" class="module-link">LAUNCH CHAMBER →</a>
+        <a href="/chamber.html" class="btn-un-outline">LAUNCH CHAMBER →</a>
       </div>
 
       <div class="module-card">
         <div>
-          <span class="module-tag">MODULE 02 // SCENARIO LOBBY</span>
-          <div class="module-h3">20 SIMULATION & LARP SCENARIOS</div>
-          <div class="module-p">Instant-launch preset rooms for South China Sea, Autonomous Weapons, 1962 Cuban Missile Crisis, 2045 Orbital Grid, and Climate Refugees.</div>
+          <span class="module-badge">MODULE 02 // COMMITTEE LOBBY</span>
+          <div class="module-title">20 DYNAMIC SCENARIO CHAMBERS</div>
+          <div class="module-desc">Instant-launch pre-configured rooms for South China Sea, Autonomous Weapons, 1962 Cuban Missile Crisis, 2045 Orbital Grid, and Climate Refugees.</div>
         </div>
-        <a href="/lobby.html" class="module-link">BROWSE LOBBY →</a>
+        <a href="/lobby.html" class="btn-un-outline">BROWSE LOBBY →</a>
       </div>
 
       <div class="module-card">
         <div>
-          <span class="module-tag">MODULE 03 // DEBATE ARCHIVE</span>
-          <div class="module-h3">MUNTUBE PUBLIC ARCHIVE</div>
-          <div class="module-p">Searchable video library of passed resolutions, auto-synced stage timeline chapters, and side-by-side resolution document viewers.</div>
+          <span class="module-badge">MODULE 03 // DEBATE ARCHIVE</span>
+          <div class="module-title">MUNTUBE PUBLIC DEBATE ARCHIVE</div>
+          <div class="module-desc">Searchable video library of passed resolutions, auto-synced timeline chapters, and side-by-side resolution document viewers.</div>
         </div>
-        <a href="/muntube.html" class="module-link">OPEN MUNTUBE →</a>
+        <a href="/muntube.html" class="btn-un-outline">OPEN MUNTUBE →</a>
       </div>
 
       <div class="module-card">
         <div>
-          <span class="module-tag">MODULE 04 // DIGITAL CHITS</span>
-          <div class="module-h3">ENCRYPTED NOTE PASSING</div>
-          <div class="module-p">Private delegate-to-delegate note passing and direct Chair table Points of Order without breaking committee decorum.</div>
+          <span class="module-badge">MODULE 04 // DIGITAL CHITS</span>
+          <div class="module-title">ENCRYPTED NOTE PASSING</div>
+          <div class="module-desc">Private delegate-to-delegate note passing and direct Chair table Points of Order without breaking committee decorum.</div>
         </div>
-        <a href="/chamber.html" class="module-link">TEST DIGITAL CHITS →</a>
+        <a href="/chamber.html" class="btn-un-outline">TEST DIGITAL CHITS →</a>
       </div>
 
       <div class="module-card">
         <div>
-          <span class="module-tag">MODULE 05 // PROCEDURAL VOTING</span>
-          <div class="module-h3">VOTING ENGINE & P5 VETO</div>
-          <div class="module-p">Instant voting modals, 2/3 majority calculation, and automatic P5 negative vote veto enforcement for Security Council sessions.</div>
+          <span class="module-badge">MODULE 05 // PROCEDURAL VOTING</span>
+          <div class="module-title">VOTING ENGINE & P5 VETO</div>
+          <div class="module-desc">Instant voting modals, 2/3 majority calculation, and automatic P5 negative vote veto enforcement for Security Council sessions.</div>
         </div>
-        <a href="/chamber.html" class="module-link">TEST VOTING ENGINE →</a>
+        <a href="/chamber.html" class="btn-un-outline">TEST VOTING ENGINE →</a>
       </div>
 
       <div class="module-card">
         <div>
-          <span class="module-tag">MODULE 06 // ACCOUNT DASHBOARD</span>
-          <div class="module-h3">DELEGATE PROFILE & SETTINGS</div>
-          <div class="module-p">Track conference speech history, verified awards, country preferences, and hardware audio/video device selection.</div>
+          <span class="module-badge">MODULE 06 // DELEGATE PORTFOLIO</span>
+          <div class="module-title">PROFILE & HARDWARE SETTINGS</div>
+          <div class="module-desc">Track conference speech history, verified awards, country preferences, and hardware audio/video device selection.</div>
         </div>
-        <a href="/settings.html" class="module-link">MANAGE SETTINGS →</a>
+        <a href="/settings.html" class="btn-un-outline">MANAGE SETTINGS →</a>
       </div>
     </div>
   </div>
@@ -380,7 +356,7 @@
         <a href="/lobby.html">🌐 DEBATE LOBBY</a>
         <a href="/chamber.html">🏛️ LIVE CHAMBER</a>
         <a href="/muntube.html">🎬 MUNTUBE ARCHIVE</a>
-        <a href="/auth.html">🔑 AUTH PORTAL</a>
+        <a href="/auth.html">🔑 DELEGATE LOGIN</a>
         <a href="/settings.html">⚙️ SETTINGS</a>
         <a href="/terms.html">📜 TERMS OF SERVICE</a>
         <a href="/privacy.html">🛡️ PRIVACY POLICY</a>
@@ -389,7 +365,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      © 2026 MUNVERSE PLATFORM. ALL RIGHTS RESERVED. REAL DIPLOMACY. REAL-TIME WEBRTC.
+      © 2026 MUNVERSE PLATFORM. UNITED NATIONS MODEL UN DIGITAL CONFERENCE HEADQUARTERS.
     </div>
   </footer>
 
