@@ -234,7 +234,7 @@
         <a href="/lobby.html" class="nav-link">🌐 DEBATE LOBBY</a>
         <a href="/muntube.html" class="nav-link">🎬 MUNTUBE ARCHIVE</a>
         <a href="/chamber.html" class="nav-link">🏛️ LIVE CHAMBER</a>
-        <a href="/auth.html" class="btn-un-primary">🔑 DELEGATE PASS</a>
+        <div id="userNavContainer"><a href="/auth.html" class="btn-un-primary">🔑 DELEGATE PASS</a></div>
         <a href="/admin" class="nav-link">🔐 SECRETARIAT ADMIN</a>
       </div>
     </nav>
@@ -468,6 +468,11 @@
       } catch(e){}
     }
     loadStats();
+  </script>
+  <script src="/munverse-utils.js"></script>
+  <script>
+    loadUserNav();
+    initFeedbackWidget();
   </script>
 </body>
 </html>

@@ -191,7 +191,7 @@
         <a href="/lobby.html" class="nav-btn">🌐 DEBATE LOBBY</a>
         <a href="/muntube.html" class="nav-btn active">🎬 MUNTUBE ARCHIVE</a>
         <a href="/chamber.html" class="nav-btn">🏛️ LIVE CHAMBER</a>
-        <a href="/auth.html" class="nav-btn">🔑 LOGIN</a>
+        <div id="userNavContainer"><a href="/auth.html" class="nav-btn">🔑 LOGIN</a></div>
         <a href="/admin" class="nav-btn">🔐 ADMIN</a>
       </div>
     </nav>
@@ -332,9 +332,26 @@
     }
 
     let isPlaying = false;
+    let playInterval = null;
+    let playSeconds = 0;
     function togglePlay() {
       isPlaying = !isPlaying;
       document.getElementById('playBtn').textContent = isPlaying ? '⏸ PAUSE PLAYBACK' : '▶ PLAY PLAYBACK';
+      if (isPlaying) {
+        playInterval = setInterval(() => {
+          playSeconds++;
+          const m = String(Math.floor(playSeconds / 60)).padStart(2, '0');
+          const s = String(playSeconds % 60).padStart(2, '0');
+          document.getElementById('playerTime').textContent = `${m}:${s} / 45:20`;
+          // Auto-advance chapters
+          if (playSeconds === 320) seekTo('05:20', 'Philippines Opening GSL', '🇵🇭');
+          if (playSeconds === 1125) seekTo('18:45', 'USA Moderated Caucus', '🇺🇸');
+          if (playSeconds === 2290) seekTo('38:10', 'Voting Stage', '🇨🇳');
+          if (playSeconds === 2670) { seekTo('44:30', 'Final Result', '🇫🇷'); clearInterval(playInterval); isPlaying = false; document.getElementById('playBtn').textContent = '▶ PLAY PLAYBACK'; }
+        }, 1000);
+      } else {
+        clearInterval(playInterval);
+      }
     }
 
     function loadVideo(title, speaker, flag) {
@@ -363,6 +380,11 @@
     }
 
     loadDynamicArchives();
+  </script>
+  <script src="/munverse-utils.js"></script>
+  <script>
+    loadUserNav();
+    initFeedbackWidget();
   </script>
 </body>
 </html>

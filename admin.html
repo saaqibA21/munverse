@@ -110,6 +110,7 @@
           <label class="form-label">SECRETARIAT ACCESS PASSWORD</label>
           <input type="password" id="adminPwdInput" class="form-control" placeholder="Enter password (default: munverse2026)" required />
         </div>
+        <div id="adminAuthErr" style="display:none; background:#fee2e2; border:1px solid #dc2626; border-radius:8px; padding:10px 14px; margin-bottom:12px; font-family:'Space Mono',monospace; font-size:0.82rem; color:#b91c1c;"></div>
         <button type="submit" class="btn-admin" style="width:100%;">AUTHENTICATE DASHBOARD →</button>
       </form>
     </div>
@@ -142,29 +143,36 @@
     let adminPassword = '';
     let adminDataCache = { users: [], waitlist: [], feedback: [], contacts: [] };
 
+    function adminFetch(url) {
+      return fetch(url, { headers: { 'X-Admin-Password': adminPassword } }).then(r => r.json()).catch(() => null);
+    }
+
     async function handleAdminAuth(e) {
       e.preventDefault();
       adminPassword = document.getElementById('adminPwdInput').value;
 
       try {
-        const res = await fetch('/api/admin/users?password=' + encodeURIComponent(adminPassword));
-        if (res.status === 401) return alert('Incorrect Secretariat password.');
-
+        const res = await fetch('/api/admin/users', { headers: { 'X-Admin-Password': adminPassword } });
+        if (res.status === 401) {
+          const errDiv = document.getElementById('adminAuthErr');
+          if (errDiv) { errDiv.style.display = 'block'; errDiv.textContent = '❌ Incorrect Secretariat password.'; }
+          return;
+        }
         document.getElementById('loginModal').style.display = 'none';
         document.getElementById('adminPanel').style.display = 'block';
         loadAllAdminData();
       } catch (err) {
-        alert('Authentication error.');
+        alert('Authentication error: ' + err.message);
       }
     }
 
     async function loadAllAdminData() {
       try {
         const [uRes, wRes, fRes, cRes] = await Promise.all([
-          fetch('/api/admin/users?password=' + encodeURIComponent(adminPassword)).then(r => r.json()).catch(() => null),
-          fetch('/api/admin/waitlist?password=' + encodeURIComponent(adminPassword)).then(r => r.json()).catch(() => null),
-          fetch('/api/admin/feedback?password=' + encodeURIComponent(adminPassword)).then(r => r.json()).catch(() => null),
-          fetch('/api/admin/contacts?password=' + encodeURIComponent(adminPassword)).then(r => r.json()).catch(() => null)
+          adminFetch('/api/admin/users'),
+          adminFetch('/api/admin/waitlist'),
+          adminFetch('/api/admin/feedback'),
+          adminFetch('/api/admin/contacts')
         ]);
 
         if (uRes && uRes.data) adminDataCache.users = uRes.data;
@@ -213,5 +221,6 @@
       }
     }
   </script>
+  <script src="/munverse-utils.js"></script>
 </body>
 </html>

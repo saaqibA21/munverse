@@ -211,6 +211,15 @@
   </footer>
 
   <script>
+    // Redirect if already logged in
+    (function() {
+      const token = localStorage.getItem('munverseToken');
+      if (token) {
+        const returnTo = new URLSearchParams(window.location.search).get('returnTo');
+        window.location.href = returnTo || '/lobby.html';
+      }
+    })();
+
     function switchAuthTab(tab) {
       const banner = document.getElementById('statusBanner');
       banner.style.display = 'none';
@@ -251,7 +260,8 @@
           localStorage.setItem('munverseToken', json.token);
           localStorage.setItem('munverseUser', JSON.stringify(json.user));
           showBanner('Authentication successful! Redirecting to settings...', true);
-          setTimeout(() => window.location.href = '/settings.html', 1200);
+          const returnTo = new URLSearchParams(window.location.search).get('returnTo');
+          setTimeout(() => window.location.href = returnTo || '/lobby.html', 1200);
         } else {
           showBanner(json.message || 'Login failed.', false);
         }
@@ -280,7 +290,7 @@
           localStorage.setItem('munverseToken', json.token);
           localStorage.setItem('munverseUser', JSON.stringify(json.user));
           showBanner('Account created! Redirecting to profile setup...', true);
-          setTimeout(() => window.location.href = '/settings.html', 1200);
+          setTimeout(() => window.location.href = '/settings.html?onboard=1', 1200);
         } else {
           showBanner(json.message || 'Registration failed.', false);
         }
@@ -289,5 +299,6 @@
       }
     }
   </script>
+  <script src="/munverse-utils.js"></script>
 </body>
 </html>

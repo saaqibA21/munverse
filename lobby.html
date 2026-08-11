@@ -157,7 +157,7 @@
         <a href="/lobby.html" class="nav-btn active">🌐 DEBATE LOBBY</a>
         <a href="/muntube.html" class="nav-btn">🎬 MUNTUBE ARCHIVE</a>
         <a href="/chamber.html" class="nav-btn">🏛️ LIVE CHAMBER</a>
-        <a href="/auth.html" class="nav-btn">🔑 LOGIN</a>
+        <div id="userNavContainer"><a href="/auth.html" class="nav-btn">🔑 LOGIN</a></div>
         <a href="/admin" class="nav-btn">🔐 ADMIN</a>
       </div>
     </nav>
@@ -353,6 +353,12 @@
     }
 
     loadLobbyData();
+  </script>
+  <script src="/munverse-utils.js"></script>
+  <script>
+    requireAuth();
+    loadUserNav();
+    initFeedbackWidget();
   </script>
 </body>
 </html>

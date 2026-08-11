@@ -118,6 +118,7 @@
         <a href="/chamber.html" class="nav-btn">🏛️ LIVE CHAMBER</a>
         <a href="/settings.html" class="nav-btn active">⚙️ SETTINGS</a>
         <a href="/admin" class="nav-btn">🔐 ADMIN</a>
+        <div id="userNavContainer"></div>
       </div>
     </nav>
   </header>
@@ -201,48 +202,102 @@
   </footer>
 
   <script>
-    function loadSavedProfile() {
-      const stored = localStorage.getItem('munverseUser');
-      if (stored) {
-        try {
-          const user = JSON.parse(stored);
+async function loadSavedProfile() {
+  const token = localStorage.getItem('munverseToken');
+  // Try server first
+  if (token) {
+    try {
+      const res = await fetch('/api/auth/me', { headers: { 'Authorization': 'Bearer ' + token } });
+      if (res.ok) {
+        const json = await res.json();
+        if (json.success) {
+          const user = json.user;
+          localStorage.setItem('munverseUser', JSON.stringify(user));
           if (user.name) document.getElementById('profName').value = user.name;
           if (user.role) document.getElementById('profRole').value = user.role;
           if (user.country) document.getElementById('profCountry').value = user.country;
           if (user.institution) document.getElementById('profInstitution').value = user.institution;
           if (user.bio) document.getElementById('profBio').value = user.bio;
-        } catch(e){}
-      }
-    }
-
-    async function saveProfileSettings(e) {
-      e.preventDefault();
-      const token = localStorage.getItem('munverseToken');
-      const profile = {
-        token: token,
-        name: document.getElementById('profName').value,
-        role: document.getElementById('profRole').value,
-        country: document.getElementById('profCountry').value,
-        institution: document.getElementById('profInstitution').value,
-        bio: document.getElementById('profBio').value
-      };
-
-      try {
-        if (token) {
-          await fetch('/api/user/profile', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(profile)
-          });
+          return;
         }
-        localStorage.setItem('munverseUser', JSON.stringify(profile));
-        alert('Profile settings saved successfully!');
-      } catch(err) {
-        alert('Saved locally!');
       }
-    }
+    } catch(e) {}
+  }
+  // Fallback to localStorage
+  const stored = localStorage.getItem('munverseUser');
+  if (stored) {
+    try {
+      const user = JSON.parse(stored);
+      if (user.name) document.getElementById('profName').value = user.name;
+      if (user.role) document.getElementById('profRole').value = user.role;
+      if (user.country) document.getElementById('profCountry').value = user.country;
+      if (user.institution) document.getElementById('profInstitution').value = user.institution;
+      if (user.bio) document.getElementById('profBio').value = user.bio;
+    } catch(e) {}
+  }
+}
 
-    loadSavedProfile();
+async function saveProfileSettings(e) {
+  e.preventDefault();
+  const token = localStorage.getItem('munverseToken');
+  const profile = {
+    token: token,
+    name: document.getElementById('profName').value,
+    role: document.getElementById('profRole').value,
+    country: document.getElementById('profCountry').value,
+    institution: document.getElementById('profInstitution').value,
+    bio: document.getElementById('profBio').value
+  };
+
+  try {
+    if (token) {
+      const res = await fetch('/api/user/profile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+        body: JSON.stringify(profile)
+      });
+      const json = await res.json();
+      if (json.success) { localStorage.setItem('munverseUser', JSON.stringify(json.user)); }
+    } else {
+      localStorage.setItem('munverseUser', JSON.stringify(profile));
+    }
+    showSaveSuccess();
+  } catch(err) {
+    localStorage.setItem('munverseUser', JSON.stringify(profile));
+    showSaveSuccess();
+  }
+}
+
+function showSaveSuccess() {
+  const btn = document.querySelector('.btn-save');
+  const original = btn.textContent;
+  btn.textContent = '✅ PROFILE SAVED SUCCESSFULLY!';
+  btn.style.background = '#16a34a';
+  setTimeout(() => { btn.textContent = original; btn.style.background = ''; }, 2500);
+
+  // If first onboard, redirect to lobby after save
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('onboard') === '1') {
+    setTimeout(() => window.location.href = '/lobby.html', 2800);
+  }
+}
+
+loadSavedProfile();
+
+// Show onboarding banner if ?onboard=1
+if (new URLSearchParams(window.location.search).get('onboard') === '1') {
+  const banner = document.createElement('div');
+  banner.style.cssText = 'background:#e0f2fe; border:1px solid #009edb; border-left:4px solid #009edb; border-radius:10px; padding:14px 20px; margin-bottom:24px; font-family:"Space Mono",monospace; font-size:0.82rem; color:#002b49; display:flex; justify-content:space-between; align-items:center;';
+  banner.innerHTML = '<span>👋 WELCOME TO MUNVERSE! Complete your diplomatic profile below, then proceed to the Debate Lobby.</span><a href="/lobby.html" style="background:#009edb; color:#fff; text-decoration:none; padding:6px 14px; border-radius:6px; font-weight:700; margin-left:12px; white-space:nowrap;">ENTER LOBBY →</a>';
+  const container = document.querySelector('.container');
+  if (container) container.insertBefore(banner, container.firstChild);
+}
   </script>
+<script src="/munverse-utils.js"></script>
+<script>
+  requireAuth();
+  loadUserNav();
+  initFeedbackWidget();
+</script>
 </body>
 </html>

@@ -690,7 +690,118 @@
       window.location.href = `/muntube.html?savedTitle=${encodeURIComponent(roomTitle)}`;
     }
 
+    // ─── SOCKET.IO REAL-TIME CHAMBER ─────────────────────────────────
+    let socket = null;
+
+    function initSocketIO() {
+      try {
+        socket = io({ transports: ['websocket', 'polling'], reconnection: true });
+
+        socket.on('connect', () => {
+          console.log('[Chamber] Socket connected:', socket.id);
+          socket.emit('join_chamber', {
+            roomId,
+            delegateName,
+            countryCode: userCountryCode,
+            countryName: userCountryName,
+            role: userRole
+          });
+        });
+
+        socket.on('chamber_updated', (data) => {
+          console.log('[Chamber] State updated:', data.delegates?.length, 'delegates');
+        });
+
+        socket.on('gavel_struck', () => {
+          // Another delegate struck the gavel — play locally
+          try {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(140, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(30, audioCtx.currentTime + 0.25);
+            gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.25);
+          } catch(e) {}
+          const flash = document.getElementById('gavelFlash');
+          if (flash) { flash.classList.add('active'); setTimeout(() => flash.classList.remove('active'), 200); }
+        });
+
+        socket.on('placard_raised', ({ countryCode }) => {
+          const d = roomDelegates.find(x => x.code === countryCode);
+          if (d) { d.placard = true; renderDelegateWall(); }
+        });
+
+        socket.on('chit_received', (chit) => {
+          const box = document.getElementById('chitsBox');
+          if (box && (chit.recipient === 'All Committee' || chit.recipient === userCountryName || chit.sender === userCountryName)) {
+            box.innerHTML += `<div class="chat-msg" style="border-left:3px solid var(--un-blue); padding-left:6px;"><span class="sender">[LIVE] ${chit.senderFlag} ${chit.senderName}:</span> To <span class="recipient">[${chit.recipient}]</span>: <span class="text">${chit.text}</span></div>`;
+            box.scrollTop = box.scrollHeight;
+          }
+        });
+
+        socket.on('vote_recorded', ({ vote, countryCode }) => {
+          const box = document.getElementById('chitsBox');
+          if (box) {
+            box.innerHTML += `<div class="chat-msg" style="color:#d97706;">🗳️ ${countryCode} voted: ${vote}</div>`;
+            box.scrollTop = box.scrollHeight;
+          }
+        });
+
+        socket.on('disconnect', () => { console.log('[Chamber] Socket disconnected'); });
+
+      } catch(e) { console.warn('[Chamber] Socket.IO unavailable — running in offline mode.', e); }
+    }
+
+    // Override sendChit to also broadcast over socket
+    const _originalSendChit = sendChit;
+    function sendChit() {
+      const text = document.getElementById('chitInput').value;
+      const recipient = document.getElementById('chitRecipient').value;
+      if (!text.trim()) return;
+      const box = document.getElementById('chitsBox');
+      box.innerHTML += `<div class="chat-msg"><span class="sender">${userCountryFlag} ${userCountryName}:</span> To <span class="recipient">[${recipient}]</span>: <span class="text">${text}</span></div>`;
+      document.getElementById('chitInput').value = '';
+      box.scrollTop = box.scrollHeight;
+      if (socket) socket.emit('send_chit', { roomId, chit: { senderFlag: userCountryFlag, senderName: userCountryName, recipient, text } });
+    }
+
+    // Override strikeGavel to broadcast
+    const _origStrikeGavel = strikeGavel;
+    const _strikeGavelLocal = strikeGavel;
+    function strikeGavelBroadcast() {
+      _strikeGavelLocal();
+      if (socket) socket.emit('gavel_strike', { roomId });
+    }
+
+    // Override raisePlacard to broadcast
+    function raisePlacard() {
+      const d = roomDelegates.find(x => x.code === userCountryCode);
+      if (d) d.placard = !d.placard;
+      renderDelegateWall();
+      if (socket) socket.emit('raise_placard', { roomId, countryCode: userCountryCode });
+    }
+
+    // Override castVote to broadcast
+    const _originalCastVote = castVote;
+    function castVote(voteType) {
+      _originalCastVote(voteType);
+      if (socket) socket.emit('cast_vote', { roomId, vote: voteType, countryCode: userCountryCode });
+    }
+
     initChamberDynamicData();
+    initSocketIO();
+  </script>
+
+  <!-- Socket.IO Client -->
+  <script src="/socket.io/socket.io.js" onerror="console.warn('Socket.IO offline mode')"></script>
+  <script src="/munverse-utils.js"></script>
+  <script>
+    requireAuth();
+    loadUserNav();
+    initFeedbackWidget();
   </script>
 </body>
 </html>

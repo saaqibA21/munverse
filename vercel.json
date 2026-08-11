@@ -12,5 +12,11 @@
     { "source": "/privacy", "destination": "/privacy.html" },
     { "source": "/contact", "destination": "/contact.html" },
     { "source": "/coming-soon", "destination": "/coming-soon.html" }
+  ],
+  "headers": [
+    {
+      "source": "/munverse-utils.js",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
+    }
   ]
 }

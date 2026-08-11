@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MUNVERSE // PAGE NOT FOUND</title>
+  <link rel="icon" type="image/png" href="/logo.png?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --un-blue: #009edb; --un-blue-deep: #002b49; --un-blue-soft: #e0f2fe;
+      --gold: #d97706; --bg: #f8fafc; --panel: #ffffff;
+      --text: #0f172a; --muted: #475569; --border: #cbd5e1;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); }
+    body { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 24px; text-align: center; }
+
+    .seal { font-size: 5rem; margin-bottom: 20px; animation: float 3s ease-in-out infinite; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+    .code { font-family: 'Space Mono', monospace; font-size: 0.85rem; color: var(--un-blue); font-weight: 700; margin-bottom: 16px; letter-spacing: 0.2em; }
+    h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 900; color: var(--un-blue-deep); margin-bottom: 16px; }
+    p { color: var(--muted); font-size: 1.05rem; max-width: 480px; margin-bottom: 36px; line-height: 1.7; }
+
+    .links { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .btn-home { background: var(--un-blue); color: #fff; text-decoration: none; font-weight: 800; font-family: 'Plus Jakarta Sans', sans-serif; padding: 14px 28px; border-radius: 8px; font-size: 0.95rem; box-shadow: 0 4px 15px rgba(0,158,219,0.3); transition: all 0.2s; }
+    .btn-home:hover { background: #006699; transform: translateY(-1px); }
+    .btn-lobby { background: #fff; color: var(--un-blue-deep); text-decoration: none; font-weight: 800; font-family: 'Plus Jakarta Sans', sans-serif; padding: 14px 28px; border-radius: 8px; font-size: 0.95rem; border: 1.5px solid var(--border); transition: all 0.2s; }
+    .btn-lobby:hover { border-color: var(--un-blue); background: var(--un-blue-soft); }
+
+    .footer-note { margin-top: 60px; font-family: 'Space Mono', monospace; font-size: 0.75rem; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="seal">🌐</div>
+  <div class="code">RESOLUTION 404 — PAGE NOT FOUND</div>
+  <h1>This Page Has Been <em>Vetoed</em></h1>
+  <p>The committee record you are looking for does not exist or has been moved. Please return to the official diplomatic headquarters.</p>
+
+  <div class="links">
+    <a href="/" class="btn-home">🏠 RETURN TO HEADQUARTERS</a>
+    <a href="/lobby.html" class="btn-lobby">🌐 GO TO DEBATE LOBBY</a>
+  </div>
+
+  <div class="footer-note">MUNVERSE // UNITED NATIONS DIGITAL CONFERENCE HEADQUARTERS</div>
+</body>
+</html>
